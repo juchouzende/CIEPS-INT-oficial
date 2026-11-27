@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | CIEPS INT</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/painel.css') }}">
+</head>
+
+<body class="tela-login">
+
+    <main class="login-container">
+
+        <div class="login-marca">
+            <div class="login-logo">
+                <img
+                    src="{{ url_for('static', filename='img/logo-cieps.png') }}"
+                    alt="Logo CIEPS INT"
+                >
+            </div>
+
+            <h1>CIEPS <span>INT</span></h1>
+
+            <p>Educação, tecnologia e inovação.</p>
+        </div>
+
+        {% if perfil == "aluno" %}
+
+            <div class="login-identificacao login-aluno">
+                <span class="login-perfil-icone"></span>
+                <h2>Bem-vindo, estudante!</h2>
+                <p>Acesse sua área e acompanhe sua jornada escolar!</p>
+            </div>
+
+        {% elif perfil == "professor" %}
+
+            <div class="login-identificacao login-professor">
+                <span class="login-perfil-icone"></span>
+                <h2>Bem-vindo, professor!</h2>
+                <p>Acesse suas ferramentas de ensino!</p>
+            </div>
+
+        {% else %}
+
+            <div class="login-identificacao">
+                <h2>Acesse sua conta</h2>
+                <p>Entre na plataforma CIEPS INT.</p>
+            </div>
+
+        {% endif %}
+
+        <p class="login-erro">
+            {% if erro %}
+                {{ erro }}
+            {% endif %}
+        </p>
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <input type="hidden" name="perfil" value="{{ perfil }}">
+
+            <label for="email">E-mail</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Digite seu e-mail"
+                required
+            >
+
+            <label for="senha">Senha</label>
+
+            <input
+                type="password"
+                id="senha"
+                name="senha"
+                placeholder="Digite sua senha"
+                required
+            >
+
+            <button type="submit">Entrar</button>
+
+        </form>
+
+    </main>
+
+    <script>
+        window.addEventListener("pageshow", function () {
+            const email = document.getElementById("email");
+            const senha = document.getElementById("senha");
+
+            if (email) {
+                email.value = "";
+            }
+
+            if (senha) {
+                senha.value = "";
+            }
+        });
+    </script>
+
+</body>
+</html>

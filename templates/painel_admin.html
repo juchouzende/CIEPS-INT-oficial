@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel Administrativo | CIEPS INT</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/painel.css') }}">
+</head>
+<body class="painel-admin">
+
+    <header class="inicio-topo painel-header">
+        <a href="{{ url_for('inicio') }}" class="inicio-marca">
+            <div class="inicio-logo">
+                <img src="{{ url_for('static', filename='img/logo-cieps.png') }}" alt="Logo CIEPS INT">
+            </div>
+            <div class="inicio-marca-texto">
+                <h1>CIEPS <span>INT</span></h1>
+                <small>PLATAFORMA EDUCACIONAL</small>
+            </div>
+        </a>
+        <nav class="inicio-menu painel-menu-superior">
+            <a href="#inicio" data-area="inicio"><span>⌂</span> Início</a>
+            <a href="#meu-perfil" data-area="meu-perfil"><span>♙</span> Meu perfil</a>
+        </nav>
+    </header>
+
+    <aside class="sidebar">
+
+        <h2>CIEPS INT</h2>
+        <p class="tipo">Painel Administrativo</p>
+
+        <nav>
+            <a href="#inicio" data-area="inicio">Início</a>
+            <a href="#meu-perfil" data-area="meu-perfil">Meu perfil</a>
+            <a href="#usuarios" data-area="usuarios">Usuários</a>
+            <a href="#permissoes" data-area="permissoes">Permissões</a>
+            <a href="#turmas" data-area="turmas">Turmas</a>
+            <a href="#materias" data-area="materias">Matérias</a>
+            <a href="#esporte" data-area="esporte">Esporte</a>
+            <a href="#cultura" data-area="cultura">Cultura</a>
+            <a href="#biblioteca" data-area="biblioteca">Biblioteca</a>
+            <a href="#cantina" data-area="cantina">Cantina</a>
+            <a href="#ciencia" data-area="ciencia">Ciência</a>
+            <a href="#avisos" data-area="avisos">Avisos</a>
+            <a href="#agendamentos" data-area="agendamentos">Agendamentos</a>
+        </nav>
+
+        <a class="sair" href="{{ url_for('sair') }}">Sair</a>
+
+    </aside>
+
+
+    <main class="conteudo">
+
+        {% set mensagens = get_flashed_messages(with_categories=true) %}
+        {% if mensagens %}
+            <div id="mensagens-globais" class="mensagens-globais" role="status" aria-live="polite">
+                {% for categoria, mensagem in mensagens %}
+                    <p class="mensagem {{ categoria }}">{{ mensagem }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+
+        <!-- INÍCIO -->
+        <section id="inicio" class="boas-vindas">
+            <div class="banner-boas-vindas">
+                <div>
+                    <h1>Olá, {{ administrador.nome }}!</h1>
+                    <h2>Bem-vindo ao CIEPS INT</h2>
+                    <p>Gerencie a plataforma e mantenha as áreas escolares organizadas.</p>
+                </div>
+            </div>
+
+            <div class="painel-inicio">
+                <h2 class="titulo-secao">Gerenciamento da plataforma</h2>
+                <p class="descricao-painel">Acesse os recursos administrativos para organizar usuários, conteúdos e atividades.</p>
+
+                <div class="grade-atividades">
+                    <a href="#usuarios" data-area="usuarios" class="card-atividade card-esporte">
+                        <span class="icone-atividade">👥</span><h3>Usuários</h3>
+                        <p>{{ usuarios|length }} usuário(s) cadastrado(s)</p>
+                    </a>
+                    <a href="#permissoes" data-area="permissoes" class="card-atividade card-cultura">
+                        <span class="icone-atividade">🔐</span><h3>Permissões</h3>
+                        <p>Controle os acessos dos professores</p>
+                    </a>
+                    <a href="#turmas" data-area="turmas" class="card-atividade card-biblioteca">
+                        <span class="icone-atividade">🏫</span><h3>Turmas</h3>
+                        <p>{{ turmas|length }} turma(s) cadastrada(s)</p>
+                    </a>
+                    <a href="#materias" data-area="materias" class="card-atividade card-cantina">
+                        <span class="icone-atividade">📚</span><h3>Matérias</h3>
+                        <p>{{ materias|length }} matéria(s) cadastrada(s)</p>
+                    </a>
+                    <a href="#esporte" data-area="esporte" class="card-atividade card-esporte">
+                        <span class="icone-atividade">⚽</span><h3>Esporte</h3>
+                        <p>{{ espacos|length }} espaço(s) esportivo(s)</p>
+                    </a>
+                    <a href="#cultura" data-area="cultura" class="card-atividade card-cultura">
+                        <span class="icone-atividade">🎭</span><h3>Cultura</h3>
+                        <p>{{ publicacoes|length }} publicação(ões)</p>
+                    </a>
+                    <a href="#biblioteca" data-area="biblioteca" class="card-atividade card-biblioteca">
+                        <span class="icone-atividade">📖</span><h3>Biblioteca</h3>
+                        <p>{{ livros|length }} livro(s) cadastrado(s)</p>
+                    </a>
+                        <a href="#cantina" data-area="cantina" class="card-atividade card-cantina">
+                        <span class="icone-atividade">🍎</span><h3>Cantina</h3>
+                        <p>Cardápio semanal da escola</p>
+                    </a>
+                    <a href="#ciencia" data-area="ciencia" class="card-atividade card-ciencia">
+                        <span class="icone-atividade">🔬</span><h3>Ciência</h3>
+                        <p>{{ projetos|length }} projeto(s) cadastrado(s)</p>
+                    </a>
+                    <a href="#avisos" data-area="avisos" class="card-atividade card-esporte">
+                        <span class="icone-atividade">📢</span><h3>Avisos</h3>
+                        <p>Publique comunicados escolares</p>
+                    </a>
+                    <a href="#agendamentos" data-area="agendamentos" class="card-atividade card-cultura">
+                        <span class="icone-atividade">📅</span><h3>Agendamentos</h3>
+                        <p>{{ agendamentos|length }} agendamento(s)</p>
+                    </a>
+                </div>
+
+                <div class="resumo-gerencial">
+                    <div><strong>{{ usuarios|length }}</strong><span>Usuários cadastrados</span></div>
+                    <div><strong>{{ professores|length }}</strong><span>Professores ativos</span></div>
+                    <div><strong>{{ turmas|length }}</strong><span>Turmas</span></div>
+                    <div><strong>{{ materias|length }}</strong><span>Matérias</span></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- MEU PERFIL -->
+        <section id="meu-perfil" class="area">
+
+            <h2>Meu perfil</h2>
+
+            <p><strong>Nome completo:</strong> {{ administrador.nome }}</p>
+            <p><strong>E-mail:</strong> {{ administrador.email }}</p>
+            <p><strong>Tipo de usuário:</strong> Administrador</p>
+            <p><strong>Código do usuário:</strong> {{ administrador.id }}</p>
+
+        </section>
+
+
+        <!-- USUÁRIOS -->
+        <section id="usuarios" class="area">
+
+            <h2>Gerenciamento de usuários</h2>
+
+            <p>
+                Cadastre, consulte, edite e controle
+                os usuários da plataforma CIEPS INT.
+            </p>
+
+<h3>Cadastrar novo usuário</h3>
+
+            <form action="{{ url_for('cadastrar_usuario') }}" method="POST">
+
+                <div>
+                    <label for="nome">Nome completo:</label>
+                    <input type="text" id="nome" name="nome" maxlength="150" required>
+                </div>
+
+                <br>
+
+                <div>
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" maxlength="150" required>
+                </div>
+
+                <br>
+
+                <div>
+                    <label for="senha">Senha inicial:</label>
+                    <input type="password" id="senha" name="senha" minlength="8" required>
+                </div>
+
+                <br>
+
+                <div>
+                    <label for="tipo">Tipo de usuário:</label>
+                    <select id="tipo" name="tipo" required>
+                        <option value="">Selecione</option>
+                        <option value="aluno">Aluno</option>
+                        <option value="professor">Professor</option>
+                    </select>
+                </div>
+
+                <br>
+
+                <div>
+                    <label for="matricula">Matrícula (opcional):</label>
+                    <input type="text" id="matricula" name="matricula" maxlength="30">
+                </div>
+
+                <br>
+
+                <button type="submit">Cadastrar usuário</button>
+
+            </form>
+
+            <hr>
+
+            <h3>Usuários cadastrados</h3>
+
+            <p>Pesquise pelo nome ou e-mail para localizar uma pessoa cadastrada.</p>
+
+            <br>
+
+            <input
+                type="search"
+                id="pesquisaUsuarios"
+                placeholder="Pesquisar usuário..."
+                style="width: 100%; max-width: 400px; padding: 10px;"
+            >
+
+            <br><br>
+
+            {% if usuarios %}
+
+                <div style="overflow-x: auto;">
+
+                    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Tipo</th>
+                                <th>Matrícula</th>
+                                <th>Situação</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tabelaUsuarios">
+
+                            {% for usuario in usuarios %}
+
+                                <tr class="linha-usuario">
+
+                                    <td>{{ usuario.id }}</td>
+                                    <td class="dado-nome">{{ usuario.nome }}</td>
+                                    <td class="dado-email">{{ usuario.email }}</td>
+                                    <td>{{ usuario.tipo|capitalize }}</td>
+                                    <td>{{ usuario.matricula or "Não informada" }}</td>
+
+                                    <td>
+                                        {% if usuario.ativo %}
+                                            Ativo
+                                        {% else %}
+                                            Inativo
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+
+                                        <details>
+                                            <summary>Editar dados</summary>
+
+                                            <form
+                                                action="{{ url_for('editar_usuario', usuario_id=usuario.id) }}"
+                                                method="POST"
+                                            >
+
+                                                <br>
+
+                                                <label>Nome:</label>
+                                                <input
+                                                    type="text"
+                                                    name="nome"
+                                                    value="{{ usuario.nome }}"
+                                                    maxlength="150"
+                                                    required
+                                                >
+
+                                                <br><br>
+
+                                                <label>E-mail:</label>
+                                                <input
+                                                    type="email"
+                                                    name="email"
+                                                    value="{{ usuario.email }}"
+                                                    maxlength="150"
+                                                    required
+                                                >
+
+                                                <br><br>
+
+                                                <label>Matrícula:</label>
+                                                <input
+                                                    type="text"
+                                                    name="matricula"
+                                                    value="{{ usuario.matricula or '' }}"
+                                                    maxlength="30"
+                                                >
+
+                                                <br><br>
+
+                                                <button type="submit">Salvar alterações</button>
+
+                                            </form>
+                                        </details>
+
+                                        <br>
+
+                                        {% if usuario.id == administrador.id %}
+
+                                            <span>Conta atual</span>
+
+                                        {% else %}
+
+                                            <form
+                                                action="{{ url_for('alterar_situacao_usuario', usuario_id=usuario.id) }}"
+                                                method="POST"
+                                            >
+
+                                                {% if usuario.ativo %}
+                                                    <button type="submit">Desativar</button>
+                                                {% else %}
+                                                    <button type="submit">Reativar</button>
+                                                {% endif %}
+
+                                            </form>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="nenhumUsuarioEncontrado" style="display: none;">
+                    Nenhum usuário encontrado.
+                </p>
+
+            {% else %}
+
+                <p>Nenhum usuário cadastrado.</p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- PERMISSÕES -->
+        <section id="permissoes" class="area">
+
+            <h2>Gerenciamento de permissões</h2>
+
+            <p>
+                Defina quais áreas cada professor poderá gerenciar
+                dentro da plataforma CIEPS INT.
+            </p>
+
+{% if professores %}
+
+                <div class="lista-professores-permissoes">
+                    {% for professor in professores %}
+                        <article class="professor-permissao-item">
+                            <div class="professor-permissao-identificacao">
+                                <strong>{{ professor.nome }}</strong>
+                                <span>{{ professor.email }}</span>
+                            </div>
+
+                            <form
+                                action="{{ url_for('salvar_permissoes_professor', professor_id=professor.id) }}"
+                                method="POST"
+                                class="form-permissoes-compacto"
+                            >
+                                <div class="opcoes-permissoes-compactas">
+                                    {% for area in areas_disponiveis %}
+                                        <label>
+                                            <input
+                                                type="checkbox"
+                                                name="areas"
+                                                value="{{ area.valor }}"
+                                                {% if area.valor in permissoes_por_professor[professor.id] %}checked{% endif %}
+                                            >
+                                            {{ area.nome }}
+                                        </label>
+                                    {% endfor %}
+                                </div>
+                                <button type="submit">Salvar</button>
+                            </form>
+                        </article>
+                    {% endfor %}
+                </div>
+
+            {% else %}
+                <p>Nenhum professor ativo cadastrado no sistema.</p>
+            {% endif %}
+        </section>
+
+
+        <!-- TURMAS -->
+        <section id="turmas" class="area">
+
+            <h2>Gerenciamento de turmas</h2>
+
+            <p>Cadastre turmas, defina professores responsáveis e matricule alunos.</p>
+
+<hr>
+
+            <h3>Cadastrar nova turma</h3>
+
+            <form action="{{ url_for('cadastrar_turma') }}" method="POST">
+
+                <label for="nome_turma">Nome da turma:</label>
+                <input
+                    type="text"
+                    id="nome_turma"
+                    name="nome"
+                    maxlength="100"
+                    placeholder="Ex.: 1º Ano A"
+                    required
+                >
+
+                <br><br>
+
+                <label for="ano_turma">Ano letivo:</label>
+                <input
+                    type="number"
+                    id="ano_turma"
+                    name="ano_letivo"
+                    min="2000"
+                    max="2100"
+                    value="2026"
+                    required
+                >
+
+                <br><br>
+
+                <label for="professor_titular">Professor titular:</label>
+
+                <select id="professor_titular" name="professor_id">
+                    <option value="">Sem professor titular</option>
+
+                    {% for professor in professores %}
+                        <option value="{{ professor.id }}">
+                            {{ professor.nome }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+                <br><br>
+
+                <button type="submit">Cadastrar turma</button>
+
+            </form>
+
+            <hr>
+
+            <h3>Turmas cadastradas</h3>
+
+            {% if turmas %}
+
+                <div style="overflow-x: auto;">
+
+                    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Turma</th>
+                                <th>Ano letivo</th>
+                                <th>Professor titular</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for turma in turmas %}
+
+                                <tr>
+
+                                    <td>{{ turma.id }}</td>
+                                    <td>{{ turma.nome }}</td>
+                                    <td>{{ turma.ano_letivo }}</td>
+                                    <td>{{ turma.professor or "Não definido" }}</td>
+
+                                    <td>
+
+                                        <details>
+                                            <summary>Editar turma</summary>
+
+                                            <form
+                                                action="{{ url_for('editar_turma', turma_id=turma.id) }}"
+                                                method="POST"
+                                            >
+
+                                                <br>
+
+                                                <label>Nome:</label>
+                                                <input
+                                                    type="text"
+                                                    name="nome"
+                                                    value="{{ turma.nome }}"
+                                                    maxlength="100"
+                                                    required
+                                                >
+
+                                                <br><br>
+
+                                                <label>Ano letivo:</label>
+                                                <input
+                                                    type="number"
+                                                    name="ano_letivo"
+                                                    value="{{ turma.ano_letivo }}"
+                                                    min="2000"
+                                                    max="2100"
+                                                    required
+                                                >
+
+                                                <br><br>
+
+                                                <label>Professor titular:</label>
+
+                                                <select name="professor_id">
+
+                                                    <option value="">Sem professor titular</option>
+
+                                                    {% for professor in professores %}
+                                                        <option
+                                                            value="{{ professor.id }}"
+                                                            {% if turma.professor_id == professor.id %}
+                                                                selected
+                                                            {% endif %}
+                                                        >
+                                                            {{ professor.nome }}
+                                                        </option>
+                                                    {% endfor %}
+
+                                                </select>
+
+                                                <br><br>
+
+                                                <button type="submit">Salvar turma</button>
+
+                                            </form>
+
+                                        </details>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p>Nenhuma turma cadastrada.</p>
+
+            {% endif %}
+
+            <hr>
+
+            <h3>Matricular aluno em uma turma</h3>
+
+            <form action="{{ url_for('cadastrar_matricula') }}" method="POST">
+
+                <label for="aluno_matricula">Aluno:</label>
+
+                <select id="aluno_matricula" name="aluno_id" required>
+                    <option value="">Selecione um aluno</option>
+
+                    {% for aluno in alunos %}
+                        <option value="{{ aluno.id }}">
+                            {{ aluno.nome }} — {{ aluno.email }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+                <br><br>
+
+                <label for="turma_matricula">Turma:</label>
+
+                <select id="turma_matricula" name="turma_id" required>
+                    <option value="">Selecione uma turma</option>
+
+                    {% for turma in turmas %}
+                        <option value="{{ turma.id }}">
+                            {{ turma.nome }} — {{ turma.ano_letivo }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+                <br><br>
+
+                <button type="submit">Matricular aluno</button>
+
+            </form>
+
+            <hr>
+
+            <h3>Alunos matriculados</h3>
+
+            {% if matriculas %}
+
+                <div style="overflow-x: auto;">
+
+                    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+                        <thead>
+                            <tr>
+                                <th>Aluno</th>
+                                <th>E-mail</th>
+                                <th>Turma</th>
+                                <th>Ano letivo</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for matricula in matriculas %}
+
+                                <tr>
+
+                                    <td>{{ matricula.aluno }}</td>
+                                    <td>{{ matricula.email }}</td>
+                                    <td>{{ matricula.turma }}</td>
+                                    <td>{{ matricula.ano_letivo }}</td>
+
+                                    <td>
+                                        <form
+                                            action="{{ url_for('remover_matricula', matricula_id=matricula.id) }}"
+                                            method="POST"
+                                            onsubmit="return confirm('Deseja realmente remover este aluno da turma?')"
+                                        >
+                                            <button type="submit">Remover vínculo</button>
+                                        </form>
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p>Nenhum aluno matriculado em uma turma.</p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- MATÉRIAS -->
+        <section id="materias" class="area">
+
+            <h2>Gerenciamento de matérias</h2>
+
+            <p>Cadastre matérias e atribua professores às disciplinas de cada turma.</p>
+
+<hr>
+
+            <h3>Cadastrar nova matéria</h3>
+
+            <form action="{{ url_for('cadastrar_materia') }}" method="POST">
+
+                <label for="nome_materia">Nome da matéria:</label>
+
+                <input
+                    type="text"
+                    id="nome_materia"
+                    name="nome"
+                    maxlength="100"
+                    placeholder="Ex.: Matemática"
+                    required
+                >
+
+                <br><br>
+
+                <label for="descricao_materia">Descrição:</label>
+
+                <textarea
+                    id="descricao_materia"
+                    name="descricao"
+                    rows="4"
+                    style="width: 100%; max-width: 500px;"
+                ></textarea>
+
+                <br><br>
+
+                <button type="submit">Cadastrar matéria</button>
+
+            </form>
+
+            <hr>
+
+            <h3>Matérias cadastradas</h3>
+
+            {% if materias %}
+
+                <div style="overflow-x: auto;">
+
+                    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Matéria</th>
+                                <th>Descrição</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for materia in materias %}
+
+                                <tr>
+
+                                    <td>{{ materia.id }}</td>
+                                    <td>{{ materia.nome }}</td>
+                                    <td>{{ materia.descricao or "Sem descrição" }}</td>
+
+                                    <td>
+
+                                        <details>
+                                            <summary>Editar matéria</summary>
+
+                                            <form
+                                                action="{{ url_for('editar_materia', materia_id=materia.id) }}"
+                                                method="POST"
+                                            >
+
+                                                <br>
+
+                                                <label>Nome:</label>
+                                                <input
+                                                    type="text"
+                                                    name="nome"
+                                                    value="{{ materia.nome }}"
+                                                    maxlength="100"
+                                                    required
+                                                >
+
+                                                <br><br>
+
+                                                <label>Descrição:</label>
+                                                <textarea
+                                                    name="descricao"
+                                                    rows="3"
+                                                >{{ materia.descricao or '' }}</textarea>
+
+                                                <br><br>
+
+                                                <button type="submit">Salvar matéria</button>
+
+                                            </form>
+
+                                        </details>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p>Nenhuma matéria cadastrada.</p>
+
+            {% endif %}
+
+            <hr>
+
+            <h3>Atribuir matéria a uma turma e professor</h3>
+
+            <form action="{{ url_for('cadastrar_atribuicao') }}" method="POST">
+
+                <label for="atribuicao_turma">Turma:</label>
+
+                <select id="atribuicao_turma" name="turma_id" required>
+                    <option value="">Selecione uma turma</option>
+
+                    {% for turma in turmas %}
+                        <option value="{{ turma.id }}">
+                            {{ turma.nome }} — {{ turma.ano_letivo }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+                <br><br>
+
+                <label for="atribuicao_materia">Matéria:</label>
+
+                <select id="atribuicao_materia" name="materia_id" required>
+                    <option value="">Selecione uma matéria</option>
+
+                    {% for materia in materias %}
+                        <option value="{{ materia.id }}">
+                            {{ materia.nome }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+                <br><br>
+
+                <label for="atribuicao_professor">Professor responsável:</label>
+
+                <select id="atribuicao_professor" name="professor_id">
+                    <option value="">Sem professor definido</option>
+
+                    {% for professor in professores %}
+                        <option value="{{ professor.id }}">
+                            {{ professor.nome }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+                <br><br>
+
+                <button type="submit">Salvar atribuição</button>
+
+            </form>
+
+            <hr>
+
+            <h3>Matérias atribuídas</h3>
+
+            {% if atribuicoes %}
+
+                <div style="overflow-x: auto;">
+
+                    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+                        <thead>
+                            <tr>
+                                <th>Turma</th>
+                                <th>Ano letivo</th>
+                                <th>Matéria</th>
+                                <th>Professor</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for atribuicao in atribuicoes %}
+
+                                <tr>
+                                    <td>{{ atribuicao.turma }}</td>
+                                    <td>{{ atribuicao.ano_letivo }}</td>
+                                    <td>{{ atribuicao.materia }}</td>
+                                    <td>{{ atribuicao.professor or "Não definido" }}</td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p>Nenhuma matéria atribuída a uma turma.</p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- ESPORTE -->
+        <section id="esporte" class="area">
+            <div class="cabecalho-area faixa-esporte">
+                <span class="icone-cabecalho">⚽</span>
+                <div><h1>Esporte</h1><p>Gerencie os espaços esportivos disponíveis na escola.</p></div>
+            </div>
+
+<hr>
+
+            <h3>Cadastrar espaço esportivo</h3>
+
+            <form action="{{ url_for('cadastrar_espaco') }}" method="POST">
+
+                <label for="nome_espaco">Nome do espaço:</label>
+                <input
+                    type="text"
+                    id="nome_espaco"
+                    name="nome"
+                    maxlength="150"
+                    placeholder="Ex.: Quadra poliesportiva"
+                    required
+                >
+
+                <br><br>
+
+                <label for="tipo_espaco">Tipo de espaço:</label>
+
+                <select id="tipo_espaco" name="tipo" required>
+                    <option value="">Selecione</option>
+                    <option value="Quadra">Quadra</option>
+                    <option value="Ginásio">Ginásio</option>
+                    <option value="Campo">Campo</option>
+                    <option value="Piscina">Piscina</option>
+                    <option value="Pista de atletismo">Pista de atletismo</option>
+                    <option value="Outro">Outro</option>
+                </select>
+
+                <br><br>
+
+                <label for="descricao_espaco">Descrição:</label>
+                <textarea
+                    id="descricao_espaco"
+                    name="descricao"
+                    rows="3"
+                ></textarea>
+
+                <br><br>
+
+                <label for="capacidade_espaco">Capacidade:</label>
+                <input
+                    type="number"
+                    id="capacidade_espaco"
+                    name="capacidade"
+                    min="0"
+                >
+
+                <br><br>
+
+                <button type="submit">Cadastrar espaço</button>
+
+            </form>
+
+            <hr>
+
+            <h3>Espaços esportivos cadastrados</h3>
+
+            {% if espacos %}
+
+                <div style="overflow-x: auto;">
+
+                    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Nome</th>
+                                <th>Tipo</th>
+                                <th>Capacidade</th>
+                                <th>Situação</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for espaco in espacos %}
+
+                                <tr>
+
+                                    <td>{{ espaco.id }}</td>
+                                    <td>{{ espaco.nome }}</td>
+                                    <td>{{ espaco.tipo }}</td>
+                                    <td>{{ espaco.capacidade or "Não informada" }}</td>
+
+                                    <td>
+                                        {% if espaco.ativo %}
+                                            Ativo
+                                        {% else %}
+                                            Inativo
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+
+                                        <details>
+                                            <summary>Editar espaço</summary>
+
+                                            <form
+                                                action="{{ url_for('editar_espaco', espaco_id=espaco.id) }}"
+                                                method="POST"
+                                            >
+
+                                                <br>
+
+                                                <label>Nome:</label>
+                                                <input
+                                                    type="text"
+                                                    name="nome"
+                                                    value="{{ espaco.nome }}"
+                                                    required
+                                                >
+
+                                                <br><br>
+
+                                                <label>Tipo:</label>
+                                                <input
+                                                    type="text"
+                                                    name="tipo"
+                                                    value="{{ espaco.tipo }}"
+                                                    required
+                                                >
+
+                                                <br><br>
+
+                                                <label>Descrição:</label>
+                                                <textarea name="descricao" rows="3">{{ espaco.descricao or '' }}</textarea>
+
+                                                <br><br>
+
+                                                <label>Capacidade:</label>
+                                                <input
+                                                    type="number"
+                                                    name="capacidade"
+                                                    min="0"
+                                                    value="{{ espaco.capacidade or '' }}"
+                                                >
+
+                                                <br><br>
+
+                                                <button type="submit">Salvar alterações</button>
+
+                                            </form>
+                                        </details>
+
+                                        <br>
+
+                                        <form
+                                            action="{{ url_for('situacao_espaco', espaco_id=espaco.id) }}"
+                                            method="POST"
+                                        >
+                                            {% if espaco.ativo %}
+                                                <button type="submit">Desativar</button>
+                                            {% else %}
+                                                <button type="submit">Ativar</button>
+                                            {% endif %}
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p>Nenhum espaço esportivo cadastrado.</p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- CULTURA -->
+        <section id="cultura" class="area">
+            <div class="cabecalho-area faixa-cultura">
+                <span class="icone-cabecalho">🎭</span>
+                <div><h1>Cultura</h1><p>Gerencie as publicações culturais compartilhadas na plataforma.</p></div>
+            </div>
+
+<hr>
+
+            <h3>Cadastrar publicação cultural</h3>
+
+            <form action="{{ url_for('cadastrar_publicacao') }}" method="POST">
+
+                <label for="titulo_publicacao">Título:</label>
+                <input
+                    type="text"
+                    id="titulo_publicacao"
+                    name="titulo"
+                    maxlength="150"
+                    required
+                >
+
+                <br><br>
+
+                <label for="descricao_publicacao">Descrição:</label>
+                <textarea
+                    id="descricao_publicacao"
+                    name="descricao"
+                    rows="4"
+                ></textarea>
+
+                <br><br>
+
+                <label for="tipo_publicacao">Tipo de publicação:</label>
+
+                <select id="tipo_publicacao" name="tipo" required>
+                    <option value="arte">Arte</option>
+                    <option value="musica">Música</option>
+                    <option value="literatura">Literatura</option>
+                    <option value="fotografia">Fotografia</option>
+                    <option value="outro">Outro</option>
+                </select>
+
+                <br><br>
+
+                <label for="arquivo_publicacao">Link do arquivo (opcional):</label>
+                <input
+                    type="url"
+                    id="arquivo_publicacao"
+                    name="arquivo_url"
+                    placeholder="https://..."
+                >
+
+                <br><br>
+
+                <button type="submit">Cadastrar publicação</button>
+
+            </form>
+
+            <hr>
+
+            <h3>Publicações cadastradas</h3>
+
+            {% if publicacoes %}
+
+                <div style="overflow-x: auto;">
+
+                    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Título</th>
+                                <th>Tipo</th>
+                                <th>Autor</th>
+                                <th>Descrição</th>
+                                <th>Arquivo</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for publicacao in publicacoes %}
+
+                                <tr>
+
+                                    <td>{{ publicacao.id }}</td>
+                                    <td>{{ publicacao.titulo }}</td>
+                                    <td>{{ publicacao.tipo|capitalize }}</td>
+                                    <td>{{ publicacao.autor or "Não informado" }}</td>
+                                    <td>{{ publicacao.descricao or "Sem descrição" }}</td>
+
+                                    <td>
+                                        {% if publicacao.arquivo_url %}
+                                            <a href="{{ publicacao.arquivo_url }}" target="_blank" rel="noopener noreferrer">
+                                                Abrir arquivo
+                                            </a>
+                                        {% else %}
+                                            Sem arquivo
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+
+                                        <details>
+                                            <summary>Editar publicação</summary>
+
+                                            <form
+                                                action="{{ url_for('editar_publicacao', publicacao_id=publicacao.id) }}"
+                                                method="POST"
+                                            >
+
+                                                <br>
+
+                                                <label>Título:</label>
+                                                <input
+                                                    type="text"
+                                                    name="titulo"
+                                                    value="{{ publicacao.titulo }}"
+                                                    required
+                                                >
+
+                                                <br><br>
+
+                                                <label>Descrição:</label>
+                                                <textarea name="descricao" rows="3">{{ publicacao.descricao or '' }}</textarea>
+
+                                                <br><br>
+
+                                                <label>Tipo:</label>
+                                                <select name="tipo" required>
+                                                    <option value="arte" {% if publicacao.tipo == "arte" %}selected{% endif %}>Arte</option>
+                                                    <option value="musica" {% if publicacao.tipo == "musica" %}selected{% endif %}>Música</option>
+                                                    <option value="literatura" {% if publicacao.tipo == "literatura" %}selected{% endif %}>Literatura</option>
+                                                    <option value="fotografia" {% if publicacao.tipo == "fotografia" %}selected{% endif %}>Fotografia</option>
+                                                    <option value="outro" {% if publicacao.tipo == "outro" %}selected{% endif %}>Outro</option>
+                                                </select>
+
+                                                <br><br>
+
+                                                <label>Link do arquivo:</label>
+                                                <input
+                                                    type="url"
+                                                    name="arquivo_url"
+                                                    value="{{ publicacao.arquivo_url or '' }}"
+                                                >
+
+                                                <br><br>
+
+                                                <button type="submit">Salvar alterações</button>
+
+                                            </form>
+                                        </details>
+
+                                        <br>
+
+                                        <form
+                                            action="{{ url_for('excluir_publicacao', publicacao_id=publicacao.id) }}"
+                                            method="POST"
+                                            onsubmit="return confirm('Deseja realmente excluir esta publicação?')"
+                                        >
+                                            <button type="submit">Excluir publicação</button>
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p>Nenhuma publicação cultural cadastrada.</p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- BIBLIOTECA -->
+        <section id="biblioteca" class="area">
+            <div class="cabecalho-area faixa-biblioteca">
+                <span class="icone-cabecalho">📚</span>
+                <div><h1>Biblioteca</h1><p>Cadastre livros e organize empréstimos e devoluções.</p></div>
+            </div>
+
+<hr>
+
+            <h3>Cadastrar livro</h3>
+
+            <form action="{{ url_for('cadastrar_livro') }}" method="POST">
+
+                <label for="titulo_livro">Título do livro:</label>
+                <input
+                    type="text"
+                    id="titulo_livro"
+                    name="titulo"
+                    maxlength="150"
+                    required
+                >
+
+                <br><br>
+
+                <label for="autor_livro">Autor:</label>
+                <input
+                    type="text"
+                    id="autor_livro"
+                    name="autor"
+                    maxlength="150"
+                >
+
+                <br><br>
+
+                <label for="categoria_livro">Categoria:</label>
+                <input
+                    type="text"
+                    id="categoria_livro"
+                    name="categoria"
+                    maxlength="100"
+                >
+
+                <br><br>
+
+                <label for="quantidade_livro">Quantidade de exemplares:</label>
+                <input
+                    type="number"
+                    id="quantidade_livro"
+                    name="quantidade"
+                    min="0"
+                    required
+                >
+
+                <br><br>
+
+                <button type="submit">Cadastrar livro</button>
+
+            </form>
+
+            <hr>
+
+            <h3>Livros cadastrados</h3>
+
+            {% if livros %}
+
+                <div style="overflow-x: auto;">
+
+                    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Título</th>
+                                <th>Autor</th>
+                                <th>Categoria</th>
+                                <th>Quantidade</th>
+                                <th>Disponíveis</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for livro in livros %}
+
+                                <tr>
+
+                                    <td>{{ livro.id }}</td>
+                                    <td>{{ livro.titulo }}</td>
+                                    <td>{{ livro.autor or "Não informado" }}</td>
+                                    <td>{{ livro.categoria or "Não informada" }}</td>
+                                    <td>{{ livro.quantidade }}</td>
+                                    <td>{{ livro.disponiveis }}</td>
+
+                                    <td>
+
+                                        <details>
+                                            <summary>Editar livro</summary>
+
+                                            <form
+                                                action="{{ url_for('editar_livro', livro_id=livro.id) }}"
+                                                method="POST"
+                                            >
+
+                                                <br>
+
+                                                <label>Título:</label>
+                                                <input
+                                                    type="text"
+                                                    name="titulo"
+                                                    value="{{ livro.titulo }}"
+                                                    required
+                                                >
+
+                                                <br><br>
+
+                                                <label>Autor:</label>
+                                                <input
+                                                    type="text"
+                                                    name="autor"
+                                                    value="{{ livro.autor or '' }}"
+                                                >
+
+                                                <br><br>
+
+                                                <label>Categoria:</label>
+                                                <input
+                                                    type="text"
+                                                    name="categoria"
+                                                    value="{{ livro.categoria or '' }}"
+                                                >
+
+                                                <br><br>
+
+                                                <label>Quantidade:</label>
+                                                <input
+                                                    type="number"
+                                                    name="quantidade"
+                                                    min="0"
+                                                    value="{{ livro.quantidade }}"
+                                                    required
+                                                >
+
+                                                <br><br>
+
+                                                <button type="submit">Salvar alterações</button>
+
+                                            </form>
+                                        </details>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p>Nenhum livro cadastrado.</p>
+
+            {% endif %}
+
+            <hr>
+
+            <hr>
+
+            <!-- SUGESTÕES DE LIVROS DOS ALUNOS -->
+            <hr>
+
+            <h3>📚 Sugestões de livros dos alunos</h3>
+
+            <p>Consulte os livros que os alunos gostariam de encontrar na biblioteca.</p>
+
+            {% if sugestoes_livros %}
+
+                <div class="grade-espacos">
+
+                    {% for sugestao in sugestoes_livros %}
+
+                        <article class="espaco-esportivo">
+
+                            <div class="icone-espaco">📖</div>
+
+                            <h3>{{ sugestao.titulo_livro }}</h3>
+
+                            <p>
+                                <strong>Aluno:</strong>
+                                {{ sugestao.aluno }}
+                            </p>
+
+                            <p>
+                                <strong>E-mail:</strong>
+                                {{ sugestao.email_aluno }}
+                            </p>
+
+                            <p>
+                                <strong>Autor:</strong>
+                                {{ sugestao.autor or 'Não informado' }}
+                            </p>
+
+                            <p>
+                                <strong>Justificativa:</strong>
+                                {{ sugestao.justificativa or 'Não informada' }}
+                            </p>
+
+                            <p>
+                                <strong>Data:</strong>
+                                {{ sugestao.criado_em.strftime('%d/%m/%Y %H:%M') if sugestao.criado_em else '—' }}
+                            </p>
+
+                            <form action="{{ url_for('analisar_sugestao_livro', sugestao_id=sugestao.id) }}" method="POST" class="form-marcar-analisada">
+                                <button type="submit">✓ Marcar como analisada</button>
+                            </form>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p>Nenhuma sugestão de livro recebida até o momento.</p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- CANTINA -->
+        <section id="cantina" class="area">
+            <div class="cabecalho-area faixa-cantina">
+                <span class="icone-cabecalho">🍎</span>
+                <div><h1>Cantina</h1><p>Organize os produtos disponíveis na cantina escolar.</p></div>
+            </div>
+
+<hr>
+            
+            <h2>Calendário semanal da cantina</h2>
+
+            <p>
+                Organize o cardápio de cada dia da semana.
+                Você pode salvar como rascunho ou publicar para os alunos.
+            </p>
+
+            <div class="cartao-conteudo">
+
+                <h3>
+                    Semana de {{ inicio_semana.strftime('%d/%m/%Y') }}
+                    a {{ dias_cardapio[-1].data.strftime('%d/%m/%Y') }}
+                </h3>
+
+                <form action="{{ url_for('salvar_cardapio_semanal') }}" method="POST">
+
+                    <input
+                        type="hidden"
+                        name="inicio_semana"
+                        value="{{ inicio_semana.isoformat() }}"
+                    >
+
+                    {% for dia in dias_cardapio %}
+
+                        <div class="cartao-conteudo">
+
+                            <h3>{{ dia.nome }}</h3>
+
+                            <p>
+                                Data: {{ dia.data.strftime('%d/%m/%Y') }}
+                            </p>
+
+                            <label for="cardapio_{{ dia.data.isoformat() }}">
+                                Cardápio do dia:
+                            </label>
+
+                            <textarea
+                                id="cardapio_{{ dia.data.isoformat() }}"
+                                name="cardapio_{{ dia.data.isoformat() }}"
+                                rows="3"
+                                maxlength="3000"
+                                placeholder="Digite as refeições deste dia..."
+                            >{{ dia.descricao }}</textarea>
+
+                            <p>
+                                Situação:
+                                {% if dia.publicado %}
+                                    Publicado
+                                {% elif dia.descricao %}
+                                    Rascunho
+                                {% else %}
+                                    Não preenchido
+                                {% endif %}
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                    <button type="submit" name="acao" value="rascunho">
+                        Salvar rascunho
+                    </button>
+
+                    <button type="submit" name="acao" value="publicar">
+                        Publicar semana
+                    </button>
+
+                </form>
+
+            </div>
+
+            
+            
+            
+            <!-- SUGESTÕES DOS ALUNOS PARA A CANTINA -->
+            <hr>
+
+            <h3>🍎 Sugestões dos alunos</h3>
+
+            <p>Consulte as ideias enviadas pelos alunos para melhorar a cantina.</p>
+
+            {% if sugestoes_cantina %}
+
+                <div class="grade-espacos">
+
+                    {% for sugestao in sugestoes_cantina %}
+
+                        <article class="espaco-esportivo">
+
+                            <div class="icone-espaco">💡</div>
+
+                            <h3>Sugestão #{{ sugestao.id }}</h3>
+
+                            <p>
+                                <strong>Aluno:</strong>
+                                {{ sugestao.aluno }}
+                            </p>
+
+                            <p>
+                                <strong>E-mail:</strong>
+                                {{ sugestao.email_aluno }}
+                            </p>
+
+                            <p>
+                                <strong>Mensagem:</strong>
+                                {{ sugestao.mensagem }}
+                            </p>
+
+                            <p>
+                                <strong>Data:</strong>
+                                {{ sugestao.criado_em.strftime('%d/%m/%Y %H:%M') if sugestao.criado_em else '—' }}
+                            </p>
+
+                            <form action="{{ url_for('analisar_sugestao_cantina', sugestao_id=sugestao.id) }}" method="POST" class="form-marcar-analisada">
+                                <button type="submit">✓ Marcar como analisada</button>
+                            </form>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p>Nenhuma sugestão para a cantina recebida até o momento.</p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- CIÊNCIA -->
+        <section id="ciencia" class="area">
+            <div class="cabecalho-area faixa-ciencia">
+                <span class="icone-cabecalho">🔬</span>
+                <div><h1>Ciência</h1><p>Organize os projetos científicos da comunidade escolar.</p></div>
+            </div>
+
+<hr>
+
+            <h3>Cadastrar projeto científico</h3>
+
+            <form action="{{ url_for('cadastrar_projeto') }}" method="POST">
+
+                <label for="titulo_projeto">Título do projeto:</label>
+                <input
+                    type="text"
+                    id="titulo_projeto"
+                    name="titulo"
+                    maxlength="150"
+                    required
+                >
+
+                <br><br>
+
+                <label for="descricao_projeto">Descrição:</label>
+                <textarea
+                    id="descricao_projeto"
+                    name="descricao"
+                    rows="4"
+                ></textarea>
+
+                <br><br>
+
+                <label for="turma_projeto">Turma relacionada:</label>
+
+                <select id="turma_projeto" name="turma_id">
+                    <option value="">Sem turma definida</option>
+
+                    {% for turma in turmas %}
+                        <option value="{{ turma.id }}">
+                            {{ turma.nome }} — {{ turma.ano_letivo }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+                <br><br>
+
+                <button type="submit">Cadastrar projeto</button>
+
+            </form>
+
+            <hr>
+
+            <h3>Projetos científicos cadastrados</h3>
+
+            {% if projetos %}
+
+                <div style="overflow-x: auto;">
+
+                    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Projeto</th>
+                                <th>Autor</th>
+                                <th>Turma</th>
+                                <th>Descrição</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for projeto in projetos %}
+
+                                <tr>
+
+                                    <td>{{ projeto.id }}</td>
+                                    <td>{{ projeto.titulo }}</td>
+                                    <td>{{ projeto.autor or "Não informado" }}</td>
+                                    <td>{{ projeto.turma or "Não definida" }}</td>
+                                    <td>{{ projeto.descricao or "Sem descrição" }}</td>
+                                    <td>
+                                        {% if projeto.status == "em_andamento" %}
+                                            Em andamento
+                                        {% else %}
+                                            Concluído
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+
+                                        <details>
+                                            <summary>Editar projeto</summary>
+
+                                            <form
+                                                action="{{ url_for('editar_projeto', projeto_id=projeto.id) }}"
+                                                method="POST"
+                                            >
+
+                                                <br>
+
+                                                <label>Título:</label>
+                                                <input
+                                                    type="text"
+                                                    name="titulo"
+                                                    value="{{ projeto.titulo }}"
+                                                    required
+                                                >
+
+                                                <br><br>
+
+                                                <label>Descrição:</label>
+                                                <textarea name="descricao" rows="3">{{ projeto.descricao or '' }}</textarea>
+
+                                                <br><br>
+
+                                                <label>Status:</label>
+                                                <select name="status" required>
+                                                    <option
+                                                        value="em_andamento"
+                                                        {% if projeto.status == "em_andamento" %}selected{% endif %}
+                                                    >
+                                                        Em andamento
+                                                    </option>
+
+                                                    <option
+                                                        value="concluido"
+                                                        {% if projeto.status == "concluido" %}selected{% endif %}
+                                                    >
+                                                        Concluído
+                                                    </option>
+                                                </select>
+
+                                                <br><br>
+
+                                                <button type="submit">Salvar alterações</button>
+
+                                            </form>
+                                        </details>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p>Nenhum projeto científico cadastrado.</p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- AVISOS -->
+        <section id="avisos" class="area">
+
+            <h2>Gerenciamento de Avisos</h2>
+
+            <p>
+                Publique comunicados para alunos, professores
+                ou toda a comunidade escolar.
+            </p>
+
+<hr>
+
+            <h3>Publicar novo aviso</h3>
+
+            <form action="{{ url_for('cadastrar_aviso') }}" method="POST">
+
+                <label for="titulo_aviso">Título:</label>
+                <input
+                    type="text"
+                    id="titulo_aviso"
+                    name="titulo"
+                    maxlength="150"
+                    required
+                >
+
+                <br><br>
+
+                <label for="mensagem_aviso">Mensagem:</label>
+                <textarea
+                    id="mensagem_aviso"
+                    name="mensagem"
+                    rows="5"
+                    required
+                ></textarea>
+
+                <br><br>
+
+                <label for="publico_aviso">Público:</label>
+
+                <select id="publico_aviso" name="publico" required>
+                    <option value="">Selecione</option>
+                    <option value="aluno">Alunos</option>
+                    <option value="professor">Professores</option>
+                    <option value="todos">Todos</option>
+                </select>
+
+                <br><br>
+
+                <label for="area_aviso">Área relacionada:</label>
+
+                <select id="area_aviso" name="area" required>
+                    <option value="">Selecione</option>
+                    <option value="geral">Geral</option>
+                    <option value="esporte">Esporte</option>
+                    <option value="cultura">Cultura</option>
+                    <option value="biblioteca">Biblioteca</option>
+                    <option value="cantina">Cantina</option>
+                    <option value="ciencia">Ciência</option>
+                    <option value="ensino">Ensino</option>
+                </select>
+
+                <br><br>
+
+                <button type="submit">Publicar aviso</button>
+
+            </form>
+
+            <hr>
+
+            <h3>Avisos publicados</h3>
+
+            {% if avisos %}
+
+                <div style="overflow-x: auto;">
+
+                    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Título</th>
+                                <th>Mensagem</th>
+                                <th>Público</th>
+                                <th>Área</th>
+                                <th>Autor</th>
+                                <th>Data</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for aviso in avisos %}
+
+                                <tr>
+
+                                    <td>{{ aviso.id }}</td>
+                                    <td>{{ aviso.titulo }}</td>
+                                    <td>{{ aviso.mensagem }}</td>
+                                    <td>{{ aviso.publico|capitalize }}</td>
+                                    <td>{{ aviso.area|capitalize }}</td>
+                                    <td>{{ aviso.autor or "Não informado" }}</td>
+                                    <td>{{ aviso.data_publicacao }}</td>
+
+                                    <td>
+
+                                        <details>
+                                            <summary>Editar aviso</summary>
+
+                                            <form
+                                                action="{{ url_for('editar_aviso', aviso_id=aviso.id) }}"
+                                                method="POST"
+                                            >
+
+                                                <br>
+
+                                                <label>Título:</label>
+                                                <input
+                                                    type="text"
+                                                    name="titulo"
+                                                    value="{{ aviso.titulo }}"
+                                                    required
+                                                >
+
+                                                <br><br>
+
+                                                <label>Mensagem:</label>
+                                                <textarea name="mensagem" rows="4" required>{{ aviso.mensagem }}</textarea>
+
+                                                <br><br>
+
+                                                <label>Público:</label>
+                                                <select name="publico" required>
+                                                    <option value="aluno" {% if aviso.publico == "aluno" %}selected{% endif %}>Alunos</option>
+                                                    <option value="professor" {% if aviso.publico == "professor" %}selected{% endif %}>Professores</option>
+                                                    <option value="todos" {% if aviso.publico == "todos" %}selected{% endif %}>Todos</option>
+                                                </select>
+
+                                                <br><br>
+
+                                                <label>Área:</label>
+                                                <select name="area" required>
+                                                    <option value="geral" {% if aviso.area == "geral" %}selected{% endif %}>Geral</option>
+                                                    <option value="esporte" {% if aviso.area == "esporte" %}selected{% endif %}>Esporte</option>
+                                                    <option value="cultura" {% if aviso.area == "cultura" %}selected{% endif %}>Cultura</option>
+                                                    <option value="biblioteca" {% if aviso.area == "biblioteca" %}selected{% endif %}>Biblioteca</option>
+                                                    <option value="cantina" {% if aviso.area == "cantina" %}selected{% endif %}>Cantina</option>
+                                                    <option value="ciencia" {% if aviso.area == "ciencia" %}selected{% endif %}>Ciência</option>
+                                                    <option value="ensino" {% if aviso.area == "ensino" %}selected{% endif %}>Ensino</option>
+                                                </select>
+
+                                                <br><br>
+
+                                                <button type="submit">Salvar alterações</button>
+
+                                            </form>
+                                        </details>
+
+                                        <br>
+
+                                        <form
+                                            action="{{ url_for('excluir_aviso', aviso_id=aviso.id) }}"
+                                            method="POST"
+                                            onsubmit="return confirm('Deseja realmente excluir este aviso?')"
+                                        >
+                                            <button type="submit">Excluir aviso</button>
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p>Nenhum aviso publicado.</p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- AGENDAMENTOS -->
+        <section id="agendamentos" class="area">
+
+            <h2>Gerenciamento de Agendamentos</h2>
+
+            <p>
+                Analise as solicitações enviadas pelos professores. Ao aprovar, o agendamento ficará disponível no painel do professor solicitante.
+            </p>
+
+<hr>
+
+            <h3>Solicitações dos professores</h3>
+
+            {% if agendamentos %}
+
+                <div style="overflow-x: auto;">
+
+                    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Solicitante</th>
+                                <th>Título</th>
+                                <th>Descrição</th>
+                                <th>Local</th>
+                                <th>Data</th>
+                                <th>Horário inicial</th>
+                                <th>Horário final</th>
+                                <th>Status</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for agendamento in agendamentos %}
+
+                                <tr>
+
+                                    <td>{{ agendamento.id }}</td>
+                                    <td>{{ agendamento.usuario or "Não identificado" }}</td>
+                                    <td>{{ agendamento.titulo }}</td>
+                                    <td>{{ agendamento.descricao or "Sem descrição" }}</td>
+                                    <td>{{ agendamento.local or "Não informado" }}</td>
+                                    <td>{{ agendamento.data_agendamento }}</td>
+                                    <td>{{ agendamento.horario_inicio }}</td>
+                                    <td>{{ agendamento.horario_fim }}</td>
+                                    <td>{{ agendamento.status|capitalize }}</td>
+
+                                    <td>
+
+                                        <form
+                                            action="{{ url_for('atualizar_status_agendamento', agendamento_id=agendamento.id) }}"
+                                            method="POST"
+                                        >
+
+                                            <label>Status:</label>
+
+                                            <select name="status" required>
+
+                                                <option
+                                                    value="pendente"
+                                                    {% if agendamento.status == "pendente" %}selected{% endif %}
+                                                >
+                                                    Pendente
+                                                </option>
+
+                                                <option
+                                                    value="aprovado"
+                                                    {% if agendamento.status == "aprovado" %}selected{% endif %}
+                                                >
+                                                    Aprovado
+                                                </option>
+
+                                                <option
+                                                    value="recusado"
+                                                    {% if agendamento.status == "recusado" %}selected{% endif %}
+                                                >
+                                                    Recusado
+                                                </option>
+
+                                                <option
+                                                    value="cancelado"
+                                                    {% if agendamento.status == "cancelado" %}selected{% endif %}
+                                                >
+                                                    Cancelado
+                                                </option>
+
+                                            </select>
+
+                                            <br><br>
+
+                                            <button type="submit">Atualizar status</button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p>Nenhum agendamento registrado.</p>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/painel.js') }}"></script>
+
+
+    <!-- PESQUISA DE USUÁRIOS -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const campoPesquisa = document.getElementById("pesquisaUsuarios");
+            const linhas = document.querySelectorAll(".linha-usuario");
+
+            const mensagemVazia = document.getElementById(
+                "nenhumUsuarioEncontrado"
+            );
+
+            if (!campoPesquisa) {
+                return;
+            }
+
+            campoPesquisa.addEventListener("input", function () {
+
+                const pesquisa = this.value.toLowerCase().trim();
+
+                let encontrados = 0;
+
+                linhas.forEach(function (linha) {
+
+                    const nome = linha.querySelector(
+                        ".dado-nome"
+                    ).textContent.toLowerCase();
+
+                    const email = linha.querySelector(
+                        ".dado-email"
+                    ).textContent.toLowerCase();
+
+                    const corresponde =
+                        nome.includes(pesquisa) ||
+                        email.includes(pesquisa);
+
+                    linha.style.display = corresponde ? "" : "none";
+
+                    if (corresponde) {
+                        encontrados++;
+                    }
+
+                });
+
+                if (mensagemVazia) {
+                    mensagemVazia.style.display =
+                        encontrados === 0 ? "block" : "none";
+                }
+
+            });
+
+        });
+
+    </script>
+
+    <script>
+        // Mensagens flash do Flask sao consumidas uma unica vez no servidor.
+        // Aqui apenas retiramos o aviso da tela apos alguns segundos.
+        document.addEventListener("DOMContentLoaded", function () {
+            const mensagens = document.getElementById("mensagens-globais");
+            if (!mensagens) return;
+
+            window.setTimeout(function () {
+                mensagens.classList.add("mensagens-ocultando");
+                window.setTimeout(function () {
+                    mensagens.remove();
+                }, 350);
+            }, 3200);
+        });
+    </script>
+
+</body>
+</html>

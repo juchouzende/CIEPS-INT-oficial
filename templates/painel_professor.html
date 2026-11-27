@@ -1,0 +1,772 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel do Professor | CIEPS INT</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/painel.css') }}">
+</head>
+
+<body class="painel-professor">
+
+
+    <!-- =================================
+         CABEÇALHO SUPERIOR
+    ================================== -->
+
+    <header class="inicio-topo painel-header">
+        <a href="{{ url_for('inicio') }}" class="inicio-marca">
+            <div class="inicio-logo">
+                <img src="{{ url_for('static', filename='img/logo-cieps.png') }}" alt="Logo CIEPS INT">
+            </div>
+            <div class="inicio-marca-texto">
+                <h1>CIEPS <span>INT</span></h1>
+                <small>PLATAFORMA EDUCACIONAL</small>
+            </div>
+        </a>
+        <nav class="inicio-menu painel-menu-superior">
+            <a href="#inicio" data-area="inicio"><span>⌂</span> Início</a>
+            <a href="#perfil" data-area="perfil"><span>♙</span> Meu perfil</a>
+        </nav>
+    </header>
+
+
+
+    <!-- =================================
+         MENU LATERAL
+    ================================== -->
+
+    <aside class="sidebar">
+
+        <div class="identificacao-sidebar">
+            <h2>Área do professor</h2>
+            <p class="tipo">Painel do Professor</p>
+        </div>
+
+        <nav>
+
+            <a href="#inicio" data-area="inicio" class="ativo">
+                <span class="icone-menu">⌂</span>
+                Início
+            </a>
+
+            <a href="#perfil" data-area="perfil">
+                <span class="icone-menu">♙</span>
+                Meu perfil
+            </a>
+
+            <a href="#turmas" data-area="turmas">
+                <span class="icone-menu">▤</span>
+                Turmas
+            </a>
+
+            <a href="#materias" data-area="materias">
+                <span class="icone-menu">📚</span>
+                Matérias
+            </a>
+            {% if professor_educacao_fisica %}
+            <a href="#esporte" data-area="esporte">
+                <span class="icone-menu">⚽</span>
+                Esporte
+            </a>
+            {% endif %}
+
+            <a href="#agendamentos" data-area="agendamentos">
+                <span class="icone-menu">▣</span>
+                Agendamentos
+            </a>
+
+        </nav>
+
+        <a href="{{ url_for('logout') }}" class="sair">
+            <span class="icone-menu">⇥</span>
+            Sair
+        </a>
+
+    </aside>
+
+
+
+    <!-- =================================
+         CONTEÚDO PRINCIPAL
+    ================================== -->
+
+    <main class="conteudo">
+
+
+        <!-- =================================
+             INÍCIO
+        ================================== -->
+
+        <section class="boas-vindas" id="inicio">
+
+            <div class="banner-boas-vindas">
+
+                <div>
+                    <h1>Olá, {{ professor.nome }}!</h1>
+
+                    <h2>Que bom ter você por aqui!</h2>
+
+                    <p>
+                        Gerencie suas atividades e acompanhe
+                        sua organização escolar.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="painel-inicio">
+
+                <h2 class="titulo-secao">Resumo geral</h2>
+
+                <div class="grade-atividades">
+
+                    <a href="#turmas" data-area="turmas"
+                       class="card-atividade card-esporte">
+
+                        <span class="icone-atividade">🏫</span>
+
+                        <h3>Turmas</h3>
+
+                        <p>{{ turmas|length }} turma(s) atribuída(s)</p>
+
+                    </a>
+
+
+                    <a href="#materias" data-area="materias"
+                       class="card-atividade card-cultura">
+
+                        <span class="icone-atividade">📚</span>
+
+                        <h3>Matérias</h3>
+
+                        <p>{{ materias|length }} matéria(s) atribuída(s)</p>
+
+                    </a>
+
+
+                    <a href="#perfil" data-area="perfil"
+                       class="card-atividade card-biblioteca">
+
+                        <span class="icone-atividade">👤</span>
+
+                        <h3>Meu perfil</h3>
+
+                        <p>Consulte seus dados pessoais</p>
+
+                    </a>
+
+
+                    <a href="#agendamentos" data-area="agendamentos"
+                       class="card-atividade card-cantina">
+
+                        <span class="icone-atividade">📅</span>
+
+                        <h3>Agendamentos</h3>
+
+                        <p>Consulte suas atividades</p>
+
+                    </a>
+
+                    {% if professor_educacao_fisica %}
+                    <a href="#esporte" data-area="esporte"
+                       class="card-atividade card-ciencia">
+                        <span class="icone-atividade">⚽</span>
+                        <h3>Esporte</h3>
+                        <p>Gerencie desempenho e eventos esportivos</p>
+                    </a>
+                    {% endif %}
+
+                </div>
+
+
+                <h2 class="titulo-secao titulo-permissoes">
+                    Minhas permissões
+                </h2>
+
+
+                <div class="bloco-informativo">
+
+                    <div>
+
+                        <h2>Gerenciamento de áreas</h2>
+
+                        {% if permissoes %}
+
+                            <p>
+                                Você possui {{ permissoes|length }}
+                                permissão(ões) de gerenciamento.
+                            </p>
+
+                            <ul class="lista-permissoes">
+
+                                {% for permissao in permissoes %}
+
+                                    <li>{{ permissao.area }}</li>
+
+                                {% endfor %}
+
+                            </ul>
+
+                        {% else %}
+
+                            <p>
+                                Você ainda não possui permissões
+                                de gerenciamento.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                    <span class="icone-informativo">🔐</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             MEU PERFIL
+        ================================== -->
+
+        <section class="area" id="perfil">
+
+            <div class="cabecalho-area">
+
+                <span class="icone-cabecalho">♙</span>
+
+                <div>
+                    <h1>Meu perfil</h1>
+                    <p>Consulte suas informações pessoais.</p>
+                </div>
+
+            </div>
+
+
+            <div class="cartao-conteudo">
+
+                <h2>Informações pessoais</h2>
+
+                <div class="grade-dados">
+
+                    <div class="item-dado">
+                        <span>Nome completo</span>
+                        <strong>{{ professor.nome }}</strong>
+                    </div>
+
+                    <div class="item-dado">
+                        <span>E-mail</span>
+                        <strong>{{ professor.email }}</strong>
+                    </div>
+
+                    <div class="item-dado">
+                        <span>Tipo de usuário</span>
+                        <strong>Professor</strong>
+                    </div>
+
+                    <div class="item-dado">
+                        <span>Código do usuário</span>
+                        <strong>{{ professor.id }}</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="cartao-conteudo">
+
+                <h2>Minhas permissões</h2>
+
+                {% if permissoes %}
+
+                    <div class="lista-permissoes">
+
+                        {% for permissao in permissoes %}
+
+                            <div class="item-permissao">
+                                <span>✓</span>
+                                {{ permissao.area }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="mensagem-vazia">
+
+                        <span>🔒</span>
+
+                        <h3>Nenhuma permissão adicional</h3>
+
+                        <p>
+                            Você ainda não possui permissões
+                            de gerenciamento.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             TURMAS
+        ================================== -->
+
+        <section class="area" id="turmas">
+
+            <div class="cabecalho-area">
+
+                <span class="icone-cabecalho">🏫</span>
+
+                <div>
+                    <h1>Minhas turmas</h1>
+                    <p>Consulte as turmas vinculadas ao seu perfil.</p>
+                </div>
+
+            </div>
+
+
+            <div class="cartao-conteudo">
+
+                <h2>Turmas atribuídas</h2>
+
+                {% if turmas %}
+
+                    <div class="grade-espacos">
+
+                        {% for turma in turmas %}
+
+                            <div class="cartao-info">
+
+                                <div class="icone-espaco">🏫</div>
+
+                                <h3>{{ turma.nome }}</h3>
+
+                                <p>
+                                    <strong>Ano letivo:</strong>
+                                    {{ turma.ano_letivo }}
+                                </p>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="mensagem-vazia">
+
+                        <span>🏫</span>
+
+                        <h3>Nenhuma turma atribuída</h3>
+
+                        <p>
+                            Nenhuma turma foi atribuída
+                            ao seu perfil ainda.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             MATÉRIAS
+        ================================== -->
+
+        <section class="area" id="materias">
+
+            <div class="cabecalho-area">
+
+                <span class="icone-cabecalho">📚</span>
+
+                <div>
+                    <h1>Minhas matérias</h1>
+                    <p>Confira suas matérias e respectivas turmas.</p>
+                </div>
+
+            </div>
+
+
+            <div class="cartao-conteudo">
+
+                <h2>Matérias atribuídas</h2>
+
+                {% if materias %}
+
+                    <div class="grade-espacos">
+
+                        {% for materia in materias %}
+
+                            <div class="cartao-info">
+
+                                <div class="icone-espaco">📖</div>
+
+                                <h3>{{ materia.nome }}</h3>
+
+                                {% if materia.descricao %}
+
+                                    <p>{{ materia.descricao }}</p>
+
+                                {% endif %}
+
+                                {% if materia.turma_nome %}
+
+                                    <p>
+                                        <strong>Turma:</strong>
+                                        {{ materia.turma_nome }}
+                                    </p>
+
+                                {% endif %}
+
+                                {% if materia.ano_letivo %}
+
+                                    <p>
+                                        <strong>Ano letivo:</strong>
+                                        {{ materia.ano_letivo }}
+                                    </p>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="mensagem-vazia">
+
+                        <span>📚</span>
+
+                        <h3>Nenhuma matéria atribuída</h3>
+
+                        <p>
+                            Nenhuma matéria foi atribuída
+                            ao seu perfil ainda.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+              
+<!-- =================================
+     ESPORTE - DESEMPENHO E EVENTOS
+================================== -->
+
+        {% if professor_educacao_fisica %}
+
+        <section class="area" id="esporte">
+
+            <div class="cabecalho-area">
+                <span class="icone-cabecalho">🏅</span>
+
+                <div>
+                    <h2>Esporte</h2>
+                    <p>Gerencie o desempenho dos alunos e os eventos esportivos da escola.</p>
+                </div>
+            </div>
+
+            <!-- REGISTRAR DESEMPENHO -->
+
+            <div class="bloco-conteudo">
+
+                <h3>Registrar desempenho esportivo</h3>
+
+                <form action="{{ url_for('cadastrar_desempenho_esportivo') }}" method="POST">
+
+                    <div class="campo-formulario">
+                        <label for="aluno_id">Aluno</label>
+
+                        <select name="aluno_id" id="aluno_id" required>
+                            <option value="">Selecione um aluno</option>
+
+                            {% for aluno in alunos_esporte %}
+                                <option value="{{ aluno.id }}">
+                                    {{ aluno.nome }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="modalidade">Modalidade esportiva</label>
+                        <input
+                            type="text"
+                            name="modalidade"
+                            id="modalidade"
+                            placeholder="Ex.: Atletismo, futebol, vôlei..."
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="atividade">Atividade</label>
+                        <input
+                            type="text"
+                            name="atividade"
+                            id="atividade"
+                            placeholder="Ex.: Corrida de 100 metros"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="resultado">Resultado</label>
+                        <input
+                            type="text"
+                            name="resultado"
+                            id="resultado"
+                            placeholder="Ex.: 15 segundos"
+                        >
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="observacoes">Observações</label>
+                        <textarea
+                            name="observacoes"
+                            id="observacoes"
+                            placeholder="Registre observações sobre o desempenho do aluno."
+                        ></textarea>
+                    </div>
+
+                    <button type="submit">
+                        Registrar desempenho
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- CADASTRAR EVENTO -->
+
+            <div class="bloco-conteudo">
+
+                <h3>Cadastrar próximo evento esportivo</h3>
+
+                <form action="{{ url_for('cadastrar_evento_esportivo') }}" method="POST">
+
+                    <div class="campo-formulario">
+                        <label for="titulo_evento">Nome do evento</label>
+                        <input
+                            type="text"
+                            name="titulo"
+                            id="titulo_evento"
+                            placeholder="Ex.: Campeonato Interclasse"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="descricao_evento">Descrição</label>
+                        <textarea
+                            name="descricao"
+                            id="descricao_evento"
+                            placeholder="Descreva o evento esportivo."
+                        ></textarea>
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="data_evento">Data</label>
+                        <input
+                            type="date"
+                            name="data_evento"
+                            id="data_evento"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="horario_evento">Horário</label>
+                        <input
+                            type="time"
+                            name="horario"
+                            id="horario_evento"
+                        >
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="local_evento">Local</label>
+                        <input
+                            type="text"
+                            name="local"
+                            id="local_evento"
+                            placeholder="Ex.: Quadra poliesportiva"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit">
+                        Cadastrar evento
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- EVENTOS CADASTRADOS -->
+
+            <div class="bloco-conteudo">
+
+                <h3>Eventos esportivos cadastrados</h3>
+
+                {% if eventos_esportivos %}
+
+                    {% for evento in eventos_esportivos %}
+
+                        <div class="item-lista">
+
+                            <h4>{{ evento.titulo }}</h4>
+
+                            <p>{{ evento.descricao or 'Sem descrição.' }}</p>
+
+                            <p>
+                                <strong>Data:</strong>
+                                {{ evento.data_evento.strftime('%d/%m/%Y') if evento.data_evento else '' }}
+                            </p>
+
+                            <p>
+                                <strong>Horário:</strong>
+                                {{ evento.horario or 'Não informado' }}
+                            </p>
+
+                            <p>
+                                <strong>Local:</strong>
+                                {{ evento.local }}
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>Nenhum evento esportivo cadastrado.</p>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+        <!-- =================================
+             AGENDAMENTOS
+        ================================== -->
+
+        <section class="area" id="agendamentos">
+
+            <div class="cabecalho-area">
+
+                <span class="icone-cabecalho">📅</span>
+
+                <div>
+                    <h1>Agendamentos</h1>
+                    <p>Organize e acompanhe suas atividades escolares.</p>
+                </div>
+
+            </div>
+
+
+            <div class="cartao-conteudo">
+
+                <h2>Meus agendamentos</h2>
+
+                <form class="formulario-sugestao" action="{{ url_for('professor_cadastrar_agendamento') }}" method="POST">
+                    <h3>Solicitar novo agendamento</h3>
+                    <label for="ag-titulo">Título da solicitação</label>
+                    <input id="ag-titulo" type="text" name="titulo" maxlength="150" required placeholder="Ex.: Uso da quadra para atividade">
+
+                    <label for="ag-descricao">Descrição</label>
+                    <textarea id="ag-descricao" name="descricao" rows="3" placeholder="Explique a finalidade do agendamento"></textarea>
+
+                    <label for="ag-local">Local</label>
+                    <input id="ag-local" type="text" name="local" maxlength="100" required placeholder="Ex.: Quadra ou laboratório">
+
+                    <label for="ag-data">Data</label>
+                    <input id="ag-data" type="date" name="data_agendamento" required>
+
+                    <label for="ag-inicio">Horário inicial</label>
+                    <input id="ag-inicio" type="time" name="horario_inicio" required>
+
+                    <label for="ag-fim">Horário final</label>
+                    <input id="ag-fim" type="time" name="horario_fim" required>
+
+                    <button type="submit">Enviar solicitação</button>
+                    <p>A solicitação ficará pendente até a análise do administrador.</p>
+                </form>
+
+                <h3>Minhas solicitações</h3>
+                {% if agendamentos_professor %}
+                    <div class="tabela-responsiva">
+                        <table class="tabela-painel">
+                            <thead><tr><th>Título</th><th>Local</th><th>Data</th><th>Horário</th><th>Status</th></tr></thead>
+                            <tbody>
+                            {% for ag in agendamentos_professor %}
+                                <tr>
+                                    <td>{{ ag.titulo }}</td>
+                                    <td>{{ ag.local }}</td>
+                                    <td>{{ ag.data_agendamento.strftime('%d/%m/%Y') if ag.data_agendamento else '' }}</td>
+                                    <td>{{ ag.horario_inicio }} – {{ ag.horario_fim }}</td>
+                                    <td><strong>{{ ag.status|capitalize }}</strong></td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="mensagem-vazia">Você ainda não enviou solicitações de agendamento.</p>
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             RODAPÉ
+        ================================== -->
+
+        <footer class="rodape-painel">
+            <p>CIEPS INT — Educação, tecnologia e inovação.</p>
+        </footer>
+
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/painel.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CIEPS INT | Plataforma Educacional</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/painel.css') }}">
+</head>
+
+<body class="pagina-inicial">
+
+    <!-- CABEÇALHO -->
+    <header class="inicio-topo">
+
+        <a href="{{ url_for('inicio') }}" class="inicio-marca">
+
+            <!-- ESPAÇO RESERVADO PARA A LOGO -->
+            <div class="inicio-logo">
+                <img src="{{ url_for('static', filename='img/logo-cieps.png') }}"
+                     alt="Logo CIEPS INT">
+            </div>
+
+            <div class="inicio-marca-texto">
+                <h1>CIEPS <span>INT</span></h1>
+                <small>PLATAFORMA EDUCACIONAL</small>
+            </div>
+
+        </a>
+
+        <nav class="inicio-menu">
+
+            <a href="#inicio">
+                <span class="menu-icone">⌂</span>
+                Início
+            </a>
+
+            <a href="#rodape">
+                <span class="menu-icone">✉</span>
+                Contato
+            </a>
+
+            <a href="{{ url_for('login') }}" class="botao-entrar">
+                Acessar <span>›</span>
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- BANNER PRINCIPAL -->
+        <section class="inicio-hero" id="inicio">
+
+            <div class="hero-conteudo">
+
+                <h2>
+                    Um espaço<br>
+                    para aprender,<br>
+                    criar e<br>
+                    transformar.
+                </h2>
+
+                <p>
+                    Informação, cultura e oportunidades reunidas
+                    em um só lugar para toda a comunidade escolar.
+                </p>
+
+                <a href="#acessos" class="hero-botao">
+                    Entrar no portal
+                    <span>›</span>
+                </a>
+
+            </div>
+
+
+            <div class="hero-identificacao">
+                CIEPS INT
+            </div>
+
+        </section>
+
+
+        <!-- ACESSO ÀS ÁREAS -->
+        <section class="inicio-acessos" id="acessos">
+
+            <div class="acessos-introducao">
+
+                <span class="secao-etiqueta">
+                    AMBIENTE EDUCACIONAL
+                </span>
+
+                <h2>
+                    Acesse sua área
+                </h2>
+
+                <p>
+                    Escolha seu perfil para entrar na plataforma
+                    e utilizar os recursos disponíveis.
+                </p>
+
+            </div>
+
+
+            <div class="acessos-cartoes">
+
+                <!-- ÁREA DO ALUNO -->
+                <a href="{{ url_for('login', perfil='aluno') }}"
+                   class="acesso-card acesso-aluno">
+
+                    <div class="acesso-card-topo">
+
+                        <div class="acesso-icone">
+                            <span>🎓</span>
+                        </div>
+
+                        <span class="acesso-seta">↗</span>
+
+                    </div>
+
+                    <div class="acesso-texto">
+
+                        <span class="acesso-categoria">
+                            ACESSO DO ESTUDANTE
+                        </span>
+
+                        <h3>Área do aluno</h3>
+
+                        <p>
+                            Acesse suas informações, recursos,
+                            atividades e experiências escolares.
+                        </p>
+
+                    </div>
+
+                    <div class="acesso-card-rodape">
+                        <span>Entrar na área do aluno</span>
+                        <span>→</span>
+                    </div>
+
+                </a>
+
+
+                <!-- ÁREA DO PROFESSOR -->
+                <a href="{{ url_for('login', perfil='professor') }}"
+                   class="acesso-card acesso-professor">
+
+                    <div class="acesso-card-topo">
+
+                        <div class="acesso-icone">
+                            <span>📘</span>
+                        </div>
+
+                        <span class="acesso-seta">↗</span>
+
+                    </div>
+
+                    <div class="acesso-texto">
+
+                        <span class="acesso-categoria">
+                            ACESSO DO EDUCADOR
+                        </span>
+
+                        <h3>Área do professor</h3>
+
+                        <p>
+                            Acesse ferramentas de aulas, turmas,
+                            matérias e organização escolar.
+                        </p>
+
+                    </div>
+
+                    <div class="acesso-card-rodape">
+                        <span>Entrar na área do professor</span>
+                        <span>→</span>
+                    </div>
+
+                </a>
+
+
+                <!-- ÁREA DO ADMINISTRADOR -->
+                <a href="{{ url_for('login', perfil='administrador') }}"
+                   class="acesso-card acesso-administrador">
+
+                    <div class="acesso-card-topo">
+
+                        <div class="acesso-icone">
+                            <span>⚙</span>
+                        </div>
+
+                        <span class="acesso-seta">↗</span>
+
+                    </div>
+
+                    <div class="acesso-texto">
+
+                        <span class="acesso-categoria">
+                            ACESSO ADMINISTRATIVO
+                        </span>
+
+                        <h3>Área do administrador</h3>
+
+                        <p>
+                            Gerencie usuários, acompanhe informações
+                            e administre os recursos da plataforma.
+                        </p>
+
+                    </div>
+
+                    <div class="acesso-card-rodape">
+                        <span>Entrar na área administrativa</span>
+                        <span>→</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="inicio-rodape" id="rodape">
+
+        <div class="rodape-conteudo">
+
+            <a href="{{ url_for('inicio') }}" class="rodape-identidade">
+
+                <!-- ESPAÇO RESERVADO PARA A LOGO -->
+                <div class="rodape-logo">
+                    <img src="{{ url_for('static', filename='img/logo-cieps.png') }}"
+                         alt="Logo CIEPS INT">
+                </div>
+
+                <div>
+                    <strong>CIEPS <span>INT</span></strong>
+                    <p>Plataforma Educacional</p>
+                </div>
+
+            </a>
+
+            <div class="rodape-frase">
+                <strong>Aprender. Participar. Transformar.</strong>
+                <span>Tecnologia e conhecimento a favor da educação.</span>
+            </div>
+
+            <div class="rodape-direitos">
+                <span>CIEPS INT</span>
+                <small>© 2026 · Todos os direitos reservados</small>
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

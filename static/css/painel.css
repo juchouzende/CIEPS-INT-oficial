@@ -1,0 +1,6728 @@
+
+/* =========================================
+   CIEPS INT — IDENTIDADE VISUAL
+========================================= */
+
+:root {
+    --azul-escuro: #073477;
+    --azul-principal: #1261ad;
+    --azul-claro: #eaf2fc;
+    --azul-hover: #174f91;
+    --laranja: #f28b45;
+    --fundo: #f4f7fc;
+    --branco: #ffffff;
+    --texto: #26354a;
+    --texto-suave: #748197;
+    --borda: #e5eaf2;
+    --sombra: 0 4px 18px rgba(22, 49, 88, 0.07);
+    --raio: 13px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* =========================================
+   PAINÉIS — ESTRUTURA GERAL
+========================================= */
+
+body:not(.tela-login) {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    padding: 27px 17px 20px;
+    background: var(--azul-escuro);
+    color: white;
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 0 12px;
+}
+
+.sidebar h2 span {
+    color: var(--laranja);
+}
+
+.tipo {
+    color: #c3d4ed;
+    font-size: 13px;
+    margin: 7px 12px 30px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar nav a,
+.sidebar .sair {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    color: #dbe7f7;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.sidebar nav a:hover,
+.sidebar .sair:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+}
+
+.sidebar nav a.ativo {
+    background: var(--azul-principal);
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.13);
+}
+
+.icone-menu {
+    width: 22px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.sidebar .sair {
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 0;
+    padding-top: 20px;
+}
+
+/* =========================================
+   CONTEÚDO PRINCIPAL
+========================================= */
+
+.conteudo {
+    width: calc(100% - 255px);
+    min-height: 100vh;
+    margin-left: 255px;
+    padding: 35px 38px;
+    overflow-x: hidden;
+}
+
+.conteudo > header {
+    margin-bottom: 25px;
+}
+
+.conteudo h1 {
+    font-size: 27px;
+    font-weight: 750;
+    color: var(--azul-escuro);
+}
+
+.conteudo h2 {
+    color: var(--azul-escuro);
+    font-size: 21px;
+    margin-bottom: 13px;
+}
+
+.conteudo h3 {
+    color: var(--azul-escuro);
+    font-size: 16px;
+    margin: 20px 0 12px;
+}
+
+.conteudo p {
+    line-height: 1.65;
+    color: var(--texto-suave);
+}
+
+/* Mantém o funcionamento do menu e das seções */
+.conteudo > .area {
+    display: none;
+}
+
+.conteudo > .boas-vindas {
+    display: block;
+}
+
+.conteudo > .area,
+.conteudo > .boas-vindas {
+    background: var(--branco);
+    padding: 30px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    margin-bottom: 25px;
+    scroll-margin-top: 25px;
+    animation: aparecer 0.25s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   CABEÇALHO SUPERIOR DO ALUNO
+========================================= */
+
+.painel-aluno {
+    display: block !important;
+    padding-top: 75px;
+}
+
+.topo-painel {
+    height: 75px;
+    position: fixed;
+    z-index: 30;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+    background: white;
+    border-bottom: 1px solid var(--borda);
+    box-shadow: 0 2px 10px rgba(20, 45, 80, 0.04);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-cieps {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--azul-escuro);
+    color: white;
+    font-weight: 800;
+    font-size: 11px;
+}
+
+.marca h2 {
+    color: var(--azul-escuro);
+    font-size: 21px;
+    margin: 0;
+}
+
+.marca h2 span {
+    color: var(--laranja);
+}
+
+.menu-superior {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+    margin-right: 25px;
+}
+
+.menu-superior a {
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: var(--texto);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.menu-superior a:hover {
+    background: var(--azul-claro);
+    color: var(--azul-principal);
+}
+
+.menu-superior a span {
+    margin-right: 5px;
+}
+
+.perfil-topo {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    background: var(--azul-claro);
+    border-radius: 50%;
+    text-decoration: none;
+}
+
+.painel-aluno .sidebar {
+    top: 75px;
+    height: calc(100vh - 75px);
+}
+
+.painel-aluno .conteudo {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    padding-top: 30px;
+}
+
+/* =========================================
+   BANNER DE BOAS-VINDAS
+========================================= */
+
+.banner-boas-vindas {
+    display: flex;
+    align-items: center;
+    min-height: 210px;
+    padding: 35px;
+    margin-bottom: 30px;
+    border-radius: 15px;
+    color: white;
+    background: linear-gradient(115deg, #073477, #1768b5);
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-boas-vindas::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    right: -55px;
+    top: -65px;
+    border: 35px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+}
+
+.banner-boas-vindas h1,
+.banner-boas-vindas h2,
+.banner-boas-vindas p {
+    color: white;
+}
+
+.banner-boas-vindas h1 {
+    font-size: 30px;
+    margin-bottom: 9px;
+}
+
+.banner-boas-vindas h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.banner-boas-vindas p {
+    color: #dceaff;
+    max-width: 560px;
+}
+
+/* =========================================
+   CARDS DO ALUNO
+========================================= */
+
+.painel-inicio {
+    padding: 5px 0;
+}
+
+.titulo-secao {
+    margin-bottom: 20px !important;
+}
+
+.grade-atividades {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 18px;
+}
+
+.card-atividade {
+    min-height: 155px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    border: 1px solid var(--borda);
+    border-radius: 13px;
+    background: white;
+    text-decoration: none;
+    box-shadow: var(--sombra);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-atividade:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(22, 49, 88, 0.12);
+}
+
+.icone-atividade {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.card-atividade h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+}
+
+.card-atividade p {
+    font-size: 13px;
+}
+
+.card-esporte {
+    border-top: 4px solid #3d9bdf;
+}
+
+.card-cultura {
+    border-top: 4px solid #9b78d1;
+}
+
+.card-biblioteca {
+    border-top: 4px solid #40a889;
+}
+
+.card-ciencia {
+    border-top: 4px solid #e1a348;
+}
+
+.card-cantina {
+    border-top: 4px solid #e77969;
+}
+
+.bloco-informativo {
+    margin-top: 25px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-radius: 13px;
+    background: var(--azul-claro);
+}
+
+.bloco-informativo h2 {
+    font-size: 19px;
+}
+
+.bloco-informativo p {
+    max-width: 650px;
+}
+
+.icone-informativo {
+    font-size: 38px;
+}
+
+/* =========================================
+   CABEÇALHOS INTERNOS DAS ÁREAS
+========================================= */
+
+.cabecalho-area {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 28px;
+}
+
+.cabecalho-area h1 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.cabecalho-area p {
+    font-size: 14px;
+}
+
+.icone-cabecalho {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--azul-claro);
+    font-size: 25px;
+}
+
+.cartao-conteudo {
+    padding: 25px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: white;
+}
+
+.grade-dados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.item-dado {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 17px;
+    border-radius: 9px;
+    background: #f6f8fc;
+}
+
+.item-dado span {
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+.item-dado strong {
+    color: var(--azul-escuro);
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   ESPAÇOS ESPORTIVOS E CARDS INFORMATIVOS
+========================================= */
+
+.grade-espacos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 17px;
+    margin-top: 20px;
+}
+
+.espaco-esportivo,
+.cartao-info,
+.professor-permissoes {
+    padding: 22px;
+    margin: 15px 0;
+    border: 1px solid var(--borda);
+    border-radius: 11px;
+    background: white;
+    box-shadow: var(--sombra);
+}
+
+.espaco-esportivo h3,
+.cartao-info h3 {
+    margin: 8px 0;
+}
+
+.icone-espaco {
+    font-size: 27px;
+}
+
+.mensagem-vazia {
+    margin-top: 20px;
+    padding: 35px 20px;
+    text-align: center;
+    border-radius: 12px;
+    background: #f6f8fc;
+}
+
+.mensagem-vazia > span {
+    display: block;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.mensagem-vazia h3 {
+    margin: 0 0 8px;
+}
+
+.rodape-painel {
+    padding: 20px 5px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* =========================================
+   FORMULÁRIOS
+========================================= */
+
+.conteudo form {
+    margin-top: 15px;
+}
+
+.conteudo label {
+    display: inline-block;
+    margin-bottom: 7px;
+    color: #35465e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.conteudo input:not([type="checkbox"]),
+.conteudo input:not([type="radio"]),
+.conteudo select,
+.conteudo textarea {
+    max-width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #d9e1ed;
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    color: var(--texto);
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.conteudo input:not([type="checkbox"]):focus,
+.conteudo select:focus,
+.conteudo textarea:focus {
+    border-color: var(--azul-principal);
+    box-shadow: 0 0 0 3px rgba(18, 97, 173, 0.1);
+}
+
+.conteudo textarea {
+    width: 100%;
+    max-width: 550px;
+    resize: vertical;
+}
+
+.conteudo input[type="checkbox"] {
+    accent-color: var(--azul-principal);
+    margin-right: 6px;
+}
+
+.conteudo button {
+    padding: 10px 17px;
+    border: none;
+    border-radius: 8px;
+    background: var(--azul-principal);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.conteudo button:hover {
+    background: var(--azul-hover);
+    transform: translateY(-1px);
+}
+
+.conteudo form button {
+    margin-top: 5px;
+}
+
+.conteudo hr {
+    border: none;
+    border-top: 1px solid var(--borda);
+    margin: 27px 0;
+}
+
+.conteudo details {
+    margin: 8px 0;
+}
+
+.conteudo summary {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 7px;
+    background: var(--azul-claro);
+    color: var(--azul-escuro);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* =========================================
+   TABELAS
+========================================= */
+
+.conteudo table {
+    width: 100%;
+    min-width: 650px;
+    margin: 15px 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+    font-size: 13px;
+}
+
+.conteudo table th {
+    padding: 14px 12px;
+    background: #edf3fb;
+    color: var(--azul-escuro);
+    text-align: left;
+    font-weight: 700;
+    border: none;
+    white-space: nowrap;
+}
+
+.conteudo table td {
+    padding: 13px 12px;
+    border: none;
+    border-top: 1px solid var(--borda);
+    color: #536176;
+    vertical-align: top;
+}
+
+.conteudo table tr:hover td {
+    background: #f8faff;
+}
+
+.conteudo table form {
+    margin: 5px 0;
+}
+
+.conteudo table button {
+    padding: 8px 11px;
+    font-size: 12px;
+}
+
+.conteudo table input,
+.conteudo table select,
+.conteudo table textarea {
+    width: 100%;
+    min-width: 120px;
+    margin: 5px 0;
+}
+
+/* =========================================
+   MENSAGENS
+========================================= */
+
+.mensagem {
+    padding: 13px 16px;
+    margin: 15px 0;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.mensagem.sucesso,
+.mensagem.permissao_sucesso {
+    background: #e7f7ed;
+    color: #207345;
+}
+
+.mensagem.erro,
+.mensagem.permissao_erro {
+    background: #fff0ef;
+    color: #b43c35;
+}
+
+/* =========================================
+   LOGIN
+========================================= */
+
+body.tela-login {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #073477, #1768b5);
+}
+
+.login-container {
+    width: 100%;
+    max-width: 440px;
+    padding: 42px;
+    border-radius: 17px;
+    background: white;
+    box-shadow: 0 15px 45px rgba(0, 20, 55, 0.2);
+}
+
+.login-marca {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-logo {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 14px;
+    border-radius: 15px;
+    background: var(--azul-escuro);
+    color: white;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.login-marca h1 {
+    color: var(--azul-escuro);
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.login-marca h1 span {
+    color: var(--laranja);
+}
+
+.login-marca p {
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.login-container h2 {
+    color: var(--azul-escuro);
+    font-size: 21px;
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.login-container label {
+    color: #35465e;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.login-container input {
+    width: 100%;
+    height: 47px;
+    padding: 12px 14px;
+    border: 1px solid #d9e1ed;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.login-container input:focus {
+    border-color: var(--azul-principal);
+    box-shadow: 0 0 0 3px rgba(18, 97, 173, 0.1);
+}
+
+.login-container button {
+    height: 47px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 8px;
+    background: var(--azul-principal);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.login-container button:hover {
+    background: var(--azul-hover);
+}
+
+.login-erro {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background: #fff0ef;
+    color: #b43c35;
+    font-size: 14px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .conteudo,
+    .painel-aluno .conteudo {
+        width: calc(100% - 220px);
+        margin-left: 220px;
+        padding: 25px 20px;
+    }
+
+    .painel-aluno .sidebar {
+        width: 220px;
+    }
+}
+
+@media (max-width: 650px) {
+    body:not(.tela-login) {
+        display: block;
+    }
+
+    .sidebar,
+    .painel-aluno .sidebar {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        padding: 18px;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .sidebar nav a {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .sidebar .sair {
+        margin-top: 15px;
+        padding-top: 12px;
+    }
+
+    .conteudo,
+    .painel-aluno .conteudo {
+        width: 100%;
+        margin-left: 0;
+        padding: 18px 13px;
+    }
+
+    .conteudo > .area,
+    .conteudo > .boas-vindas {
+        padding: 18px;
+    }
+
+    .topo-painel {
+        position: relative;
+        height: auto;
+        min-height: 70px;
+        padding: 12px 16px;
+        flex-wrap: wrap;
+    }
+
+    .painel-aluno {
+        padding-top: 0;
+    }
+
+    .menu-superior {
+        margin: 10px 0;
+    }
+
+    .painel-aluno .sidebar {
+        top: auto;
+        height: auto;
+    }
+
+    .banner-boas-vindas {
+        padding: 25px 20px;
+    }
+
+    .banner-boas-vindas h1 {
+        font-size: 24px;
+    }
+
+    .grade-atividades,
+    .grade-espacos {
+        grid-template-columns: 1fr;
+    }
+
+    .login-container {
+        padding: 28px 22px;
+    }
+}
+
+/* ==========================================
+   NOVA IDENTIDADE VISUAL — CIEPS INT
+   ========================================== */
+
+:root {
+    --azul-escuro: #07518A;
+    --azul-principal: #218DB7;
+    --azul-claro: #DCE3F2;
+    --azul-hover: #C5D5EA;
+
+    --turquesa: #39B6C6;
+    --amarelo: #FBC63C;
+    --vermelho: #BC3E3B;
+    --roxo: #7054B5;
+
+    --fundo: #F5F7FB;
+    --branco: #FFFFFF;
+    --texto: #26354A;
+    --texto-suave: #748197;
+    --borda: #E5EAF2;
+
+    --sombra: 0 5px 18px rgba(22, 49, 88, 0.08);
+    --raio: 16px;
+}
+
+/* FUNDO GERAL */
+
+body:not(.tela-login) {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+}
+
+/* CABEÇALHO SUPERIOR */
+
+.topo-painel {
+    background: var(--branco);
+    border-bottom: 1px solid var(--borda);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.marca h2 {
+    color: var(--azul-escuro);
+    font-weight: 800;
+}
+
+.marca h2 span {
+    color: var(--turquesa);
+}
+
+.logo-cieps {
+    background: var(--azul-escuro);
+    color: var(--branco);
+    border-radius: 12px;
+}
+
+.menu-superior a {
+    color: var(--azul-escuro);
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.menu-superior a:hover,
+.menu-superior a.ativo {
+    color: var(--turquesa);
+}
+
+.perfil-topo {
+    background: var(--azul-claro);
+    color: var(--azul-escuro);
+    border-radius: 50%;
+}
+
+/* MENU LATERAL */
+
+.sidebar {
+    background: var(--azul-claro);
+    border-right: 1px solid #CFD9EA;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.03);
+}
+
+.identificacao-sidebar h2 {
+    color: var(--azul-escuro);
+    font-weight: 800;
+}
+
+.identificacao-sidebar p {
+    color: #62758F;
+}
+
+.sidebar nav a {
+    color: var(--azul-escuro);
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.sidebar nav a:hover {
+    background: rgba(33, 141, 183, 0.12);
+    color: var(--azul-principal);
+}
+
+.sidebar nav a.ativo {
+    background: var(--azul-principal);
+    color: var(--branco);
+    box-shadow: 0 4px 10px rgba(33, 141, 183, 0.2);
+}
+
+.sidebar nav a span {
+    color: inherit;
+}
+
+.sidebar .sair {
+    color: var(--vermelho);
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.sidebar .sair:hover {
+    background: rgba(188, 62, 59, 0.10);
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.conteudo {
+    background: var(--fundo);
+}
+
+.titulo-secao {
+    color: var(--azul-escuro);
+    font-weight: 800;
+}
+
+.cabecalho-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.cabecalho-area h1 {
+    color: var(--azul-escuro);
+    font-weight: 800;
+}
+
+.cabecalho-area p {
+    color: var(--texto-suave);
+}
+
+.icone-cabecalho {
+    background: #D9F2F4;
+    color: var(--azul-principal);
+    border-radius: 14px;
+    padding: 15px;
+}
+
+/* BANNER DE BOAS-VINDAS */
+
+.banner-boas-vindas {
+    background: linear-gradient(120deg, #218DB7, #39B6C6);
+    color: var(--branco);
+    border-radius: 20px;
+    box-shadow: var(--sombra);
+}
+
+.banner-boas-vindas h1,
+.banner-boas-vindas h2,
+.banner-boas-vindas p {
+    color: var(--branco);
+}
+
+/* CARTÕES DA TELA INICIAL */
+
+.card-atividade {
+    border: none;
+    border-radius: 18px;
+    box-shadow: var(--sombra);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-atividade:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(22, 49, 88, 0.13);
+}
+
+.card-atividade h3 {
+    font-weight: 800;
+}
+
+.card-esporte {
+    background: #D9F2F4;
+    color: #176C82;
+}
+
+.card-cultura {
+    background: #E9E0FA;
+    color: #7054B5;
+}
+
+.card-biblioteca {
+    background: #FFF0C7;
+    color: #8C6810;
+}
+
+.card-ciencia {
+    background: #DDE9FA;
+    color: #285C9B;
+}
+
+.card-cantina {
+    background: #F9DEDC;
+    color: #A83D39;
+}
+
+/* BLOCOS DE CONTEÚDO */
+
+.cartao-conteudo,
+.bloco-informativo {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.cartao-conteudo h2,
+.bloco-informativo h2 {
+    color: var(--azul-escuro);
+    font-weight: 800;
+}
+
+.bloco-informativo {
+    border-left: 5px solid var(--turquesa);
+}
+
+/* ESPAÇOS E CARTÕES */
+
+.espaco-esportivo {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    transition: transform 0.2s;
+}
+
+.espaco-esportivo:hover {
+    transform: translateY(-3px);
+}
+
+.espaco-esportivo h3 {
+    color: var(--azul-escuro);
+}
+
+/* MENSAGENS VAZIAS */
+
+.mensagem-vazia {
+    background: #F7F9FC;
+    border: 1px dashed #C9D5E5;
+    border-radius: var(--raio);
+    color: var(--texto-suave);
+}
+
+.mensagem-vazia h3 {
+    color: var(--azul-escuro);
+}
+
+/* DADOS E INFORMAÇÕES */
+
+.item-dado {
+    background: #F7F9FC;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+}
+
+.item-dado span {
+    color: var(--texto-suave);
+}
+
+.item-dado strong {
+    color: var(--azul-escuro);
+}
+
+/* FORMULÁRIOS */
+
+input,
+select,
+textarea {
+    border: 1px solid #CFD9E7;
+    border-radius: 10px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--turquesa);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(57, 182, 198, 0.13);
+}
+
+/* BOTÕES */
+
+button,
+.botao {
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+button:hover,
+.botao:hover {
+    filter: brightness(0.94);
+}
+
+/* TABELAS */
+
+table {
+    border-collapse: collapse;
+    background: var(--branco);
+}
+
+table th {
+    background: #E8F1F8;
+    color: var(--azul-escuro);
+}
+
+table td,
+table th {
+    border-bottom: 1px solid var(--borda);
+}
+
+/* RODAPÉ */
+
+.rodape-painel {
+    color: var(--texto-suave);
+    border-top: 1px solid var(--borda);
+}
+
+/* LOGIN */
+
+.tela-login {
+    background: linear-gradient(135deg, #07518A, #218DB7, #39B6C6);
+}
+
+.login-container {
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+.login-marca h1 {
+    color: var(--azul-escuro);
+}
+
+.login-marca h1 span {
+    color: var(--turquesa);
+}
+
+.login-container button {
+    background: var(--azul-principal);
+    color: var(--branco);
+}
+
+.login-container button:hover {
+    background: var(--azul-escuro);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+    .cabecalho-area {
+        flex-wrap: wrap;
+    }
+
+    .cartao-conteudo {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 650px) {
+    .banner-boas-vindas {
+        border-radius: 14px;
+    }
+
+    .card-atividade {
+        border-radius: 14px;
+    }
+
+    .cabecalho-area h1 {
+        font-size: 24px;
+    }
+}
+
+/* ==========================================
+   PÁGINA INICIAL PÚBLICA — CIEPS INT
+   ========================================== */
+
+.pagina-inicial {
+    display: block !important;
+    min-height: 100vh;
+    margin: 0;
+    background: #F7F9FC;
+    color: #26354A;
+    font-family: Arial, sans-serif;
+}
+
+.pagina-inicial * {
+    box-sizing: border-box;
+}
+
+.inicio-topo {
+    width: 100%;
+    min-height: 86px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E7ECF3;
+    position: relative;
+    z-index: 10;
+}
+
+.inicio-marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.inicio-logo {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #07518A;
+    color: #FFFFFF;
+    font-size: 25px;
+    font-weight: 900;
+    border-radius: 13px;
+}
+
+.inicio-marca h2 {
+    margin: 0;
+    color: #07518A;
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.inicio-marca h2 span {
+    color: #39B6C6;
+}
+
+.inicio-marca p {
+    margin: 3px 0 0;
+    color: #748197;
+    font-size: 11px;
+}
+
+.inicio-menu {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.inicio-menu a {
+    color: #43536B;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.inicio-menu a:hover {
+    color: #218DB7;
+}
+
+.botao-entrar {
+    padding: 13px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #07518A;
+    color: #FFFFFF;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.botao-entrar:hover {
+    background: #218DB7;
+    transform: translateY(-2px);
+}
+
+/* HERO */
+
+.inicio-hero {
+    min-height: 590px;
+    padding: 75px 10%;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 55px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(57,182,198,0.13), transparent 28%),
+        linear-gradient(120deg, #F7F9FC, #EDF5FA);
+}
+
+.hero-conteudo {
+    max-width: 610px;
+}
+
+.hero-etiqueta {
+    display: inline-block;
+    padding: 9px 14px;
+    background: #DDF2F4;
+    color: #167B91;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.hero-conteudo h1 {
+    margin: 25px 0 20px;
+    color: #07518A;
+    font-size: clamp(38px, 4.5vw, 61px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    font-weight: 900;
+}
+
+.hero-conteudo h1 span {
+    color: #218DB7;
+}
+
+.hero-conteudo > p {
+    max-width: 510px;
+    color: #68788D;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.hero-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.botao-hero-principal,
+.botao-hero-secundario {
+    min-height: 50px;
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.botao-hero-principal {
+    background: #07518A;
+    color: #FFFFFF;
+    box-shadow: 0 5px 14px rgba(7,81,138,0.18);
+}
+
+.botao-hero-principal:hover {
+    background: #218DB7;
+    transform: translateY(-3px);
+}
+
+.botao-hero-secundario {
+    border: 1px solid #CBD9E8;
+    color: #07518A;
+    background: #FFFFFF;
+}
+
+.botao-hero-secundario:hover {
+    border-color: #218DB7;
+    background: #F0F8FB;
+}
+
+.hero-informacao {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #748197;
+    font-size: 12px;
+}
+
+.hero-ponto {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #39B6A0;
+}
+
+/* ILUSTRAÇÃO DO HERO */
+
+.hero-visual {
+    min-height: 400px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.visual-fundo {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #CDEDF0, #DCE3F2);
+}
+
+.visual-cartao-principal {
+    width: min(350px, 85%);
+    min-height: 310px;
+    padding: 30px;
+    position: relative;
+    z-index: 2;
+    background: #FFFFFF;
+    border: 1px solid #E8EEF5;
+    border-radius: 22px;
+    box-shadow: 0 18px 45px rgba(7,81,138,0.13);
+}
+
+.visual-icone {
+    width: 55px;
+    height: 55px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #DDF2F4;
+    border-radius: 15px;
+    font-size: 28px;
+}
+
+.visual-cartao-principal > span {
+    color: #218DB7;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.visual-cartao-principal h2 {
+    margin: 12px 0;
+    color: #07518A;
+    font-size: 26px;
+    line-height: 1.25;
+}
+
+.visual-cartao-principal p {
+    color: #748197;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.visual-linha {
+    height: 1px;
+    margin: 23px 0 15px;
+    background: #E7ECF3;
+}
+
+.visual-assinatura {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.visual-assinatura strong {
+    color: #07518A;
+    font-size: 13px;
+}
+
+.visual-assinatura span {
+    color: #8A97A9;
+    font-size: 10px;
+}
+
+.visual-destaque {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 17px;
+    background: #FFFFFF;
+    border: 1px solid #E7ECF3;
+    border-radius: 13px;
+    box-shadow: 0 8px 25px rgba(7,81,138,0.10);
+}
+
+.visual-destaque > span {
+    font-size: 24px;
+}
+
+.visual-destaque div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.visual-destaque strong {
+    color: #07518A;
+    font-size: 12px;
+}
+
+.visual-destaque small {
+    color: #8793A4;
+    font-size: 10px;
+}
+
+.visual-destaque-um {
+    top: 35px;
+    right: -15px;
+}
+
+.visual-destaque-dois {
+    bottom: 35px;
+    left: -20px;
+}
+
+/* SEÇÕES */
+
+.inicio-sobre,
+.inicio-areas {
+    padding: 85px 10%;
+}
+
+.inicio-sobre {
+    background: #FFFFFF;
+}
+
+.inicio-titulo {
+    max-width: 650px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.inicio-titulo > span {
+    color: #218DB7;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.inicio-titulo h2 {
+    margin: 14px 0;
+    color: #07518A;
+    font-size: clamp(27px, 3vw, 38px);
+    line-height: 1.25;
+}
+
+.inicio-titulo p {
+    color: #748197;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.sobre-cartoes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.sobre-cartao {
+    padding: 28px;
+    background: #FFFFFF;
+    border: 1px solid #E7ECF3;
+    border-radius: 17px;
+    box-shadow: 0 5px 18px rgba(22,49,88,0.05);
+    transition: 0.2s;
+}
+
+.sobre-cartao:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(22,49,88,0.09);
+}
+
+.sobre-icone {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 25px;
+}
+
+.sobre-icone.azul {
+    background: #DCEBFA;
+}
+
+.sobre-icone.amarelo {
+    background: #FFF0C7;
+}
+
+.sobre-icone.roxo {
+    background: #E9E0FA;
+}
+
+.sobre-cartao h3 {
+    margin: 20px 0 10px;
+    color: #07518A;
+    font-size: 18px;
+}
+
+.sobre-cartao p {
+    margin: 0;
+    color: #748197;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ÁREAS */
+
+.inicio-areas {
+    background: #F4F7FB;
+}
+
+.areas-grade {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+.area-publica {
+    min-height: 220px;
+    padding: 24px 18px;
+    border: 1px solid transparent;
+    border-radius: 17px;
+    transition: 0.2s;
+}
+
+.area-publica:hover {
+    transform: translateY(-5px);
+}
+
+.area-publica > span {
+    font-size: 32px;
+}
+
+.area-publica h3 {
+    margin: 20px 0 9px;
+    font-size: 17px;
+}
+
+.area-publica p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.area-publica.esporte {
+    background: #D9F2F4;
+    color: #176C82;
+}
+
+.area-publica.cultura {
+    background: #E9E0FA;
+    color: #7054B5;
+}
+
+.area-publica.biblioteca {
+    background: #FFF0C7;
+    color: #8C6810;
+}
+
+.area-publica.cantina {
+    background: #F9DEDC;
+    color: #A83D39;
+}
+
+.area-publica.ciencia {
+    background: #DDE9FA;
+    color: #285C9B;
+}
+
+/* CHAMADA FINAL */
+
+.inicio-chamada {
+    margin: 75px 10%;
+    padding: 45px 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background: linear-gradient(120deg, #07518A, #218DB7);
+    border-radius: 20px;
+    color: #FFFFFF;
+}
+
+.inicio-chamada div > span {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    color: #BDECF0;
+}
+
+.inicio-chamada h2 {
+    max-width: 530px;
+    margin: 12px 0;
+    font-size: 28px;
+    line-height: 1.3;
+}
+
+.inicio-chamada p {
+    margin: 0;
+    color: #E0F1F7;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.inicio-chamada > a {
+    flex-shrink: 0;
+    padding: 15px 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #FBC63C;
+    color: #07518A;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    transition: 0.2s;
+}
+
+.inicio-chamada > a:hover {
+    background: #FFD86E;
+    transform: translateY(-2px);
+}
+
+/* RODAPÉ */
+
+.inicio-rodape {
+    padding: 30px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #FFFFFF;
+    border-top: 1px solid #E7ECF3;
+}
+
+.rodape-marca strong {
+    color: #07518A;
+    font-size: 17px;
+}
+
+.rodape-marca strong span {
+    color: #39B6C6;
+}
+
+.rodape-marca p,
+.inicio-rodape > p {
+    margin: 6px 0 0;
+    color: #8793A4;
+    font-size: 11px;
+}
+
+/* RESPONSIVIDADE DA PÁGINA INICIAL */
+
+@media (max-width: 1000px) {
+    .inicio-hero {
+        padding: 65px 6%;
+        gap: 25px;
+    }
+
+    .inicio-sobre,
+    .inicio-areas {
+        padding: 70px 6%;
+    }
+
+    .areas-grade {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    .inicio-topo {
+        padding: 16px 5%;
+        flex-wrap: wrap;
+    }
+
+    .inicio-menu {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 22px;
+    }
+
+    .inicio-hero {
+        grid-template-columns: 1fr;
+        padding: 55px 7%;
+    }
+
+    .hero-visual {
+        min-height: 380px;
+    }
+
+    .sobre-cartoes {
+        grid-template-columns: 1fr;
+    }
+
+    .areas-grade {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .inicio-chamada {
+        margin: 45px 6%;
+        padding: 30px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .inicio-rodape {
+        padding: 25px 6%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 450px) {
+    .botao-entrar {
+        padding: 11px 13px;
+        font-size: 11px;
+    }
+
+    .inicio-menu {
+        gap: 14px;
+    }
+
+    .inicio-menu a {
+        font-size: 12px;
+    }
+
+    .hero-conteudo h1 {
+        font-size: 39px;
+    }
+
+    .areas-grade {
+        grid-template-columns: 1fr;
+    }
+
+    .visual-destaque-um {
+        right: -5px;
+    }
+
+    .visual-destaque-dois {
+        left: -5px;
+    }
+}
+
+/* ==========================================
+   CIEPS INT — NOVA PÁGINA INICIAL
+   ========================================== */
+
+.pagina-inicial {
+    display: block !important;
+    min-height: 100vh;
+    margin: 0;
+    background: #F6F8FC;
+    color: #26354A;
+    font-family: Arial, sans-serif;
+}
+
+.pagina-inicial * {
+    box-sizing: border-box;
+}
+
+.pagina-inicial a {
+    text-decoration: none;
+}
+
+/* CABEÇALHO */
+
+.pagina-inicial .inicio-topo {
+    min-height: 82px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E6ECF3;
+}
+
+.inicio-marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.inicio-logo {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #07518A;
+    color: #FFFFFF;
+    border-radius: 12px;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.inicio-marca h2 {
+    margin: 0;
+    color: #07518A;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.inicio-marca h2 span {
+    color: #39B6C6;
+}
+
+.inicio-marca p {
+    margin: 4px 0 0;
+    color: #7C899B;
+    font-size: 11px;
+}
+
+.pagina-inicial .inicio-menu {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.pagina-inicial .inicio-menu a {
+    color: #43536B;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.pagina-inicial .inicio-menu a:hover {
+    color: #218DB7;
+}
+
+.pagina-inicial .botao-entrar {
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #07518A;
+    color: #FFFFFF;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.pagina-inicial .botao-entrar:hover {
+    background: #218DB7;
+}
+
+/* APRESENTAÇÃO PRINCIPAL */
+
+.pagina-inicial .inicio-hero {
+    min-height: 610px;
+    padding: 65px 9%;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 45px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(57,182,198,0.13), transparent 28%),
+        linear-gradient(120deg, #F7F9FC, #EDF5FA);
+}
+
+.pagina-inicial .hero-conteudo {
+    max-width: 590px;
+}
+
+.pagina-inicial .hero-etiqueta {
+    display: inline-block;
+    padding: 9px 13px;
+    background: #DDF2F4;
+    color: #167B91;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.pagina-inicial .hero-conteudo h1 {
+    margin: 23px 0 18px;
+    color: #07518A;
+    font-size: clamp(39px, 4.5vw, 59px);
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+    font-weight: 900;
+}
+
+.pagina-inicial .hero-conteudo h1 span {
+    color: #218DB7;
+}
+
+.pagina-inicial .hero-conteudo > p {
+    max-width: 500px;
+    color: #68788D;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ACESSOS DE ALUNO E PROFESSOR */
+
+.hero-acessos {
+    max-width: 490px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    margin-top: 28px;
+}
+
+.acesso-card {
+    min-height: 83px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: #FFFFFF;
+    border: 1px solid #E2EAF2;
+    border-radius: 13px;
+    box-shadow: 0 4px 14px rgba(22,49,88,0.05);
+    transition: 0.2s;
+}
+
+.acesso-card:hover {
+    transform: translateY(-4px);
+    border-color: #80C9D4;
+    box-shadow: 0 8px 20px rgba(22,49,88,0.10);
+}
+
+.acesso-icone {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #DDF2F4;
+    border-radius: 11px;
+    font-size: 21px;
+}
+
+.acesso-professor .acesso-icone {
+    background: #E9E0FA;
+}
+
+.acesso-texto {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.acesso-texto strong {
+    color: #07518A;
+    font-size: 13px;
+}
+
+.acesso-texto small {
+    color: #7C899B;
+    font-size: 10px;
+}
+
+.acesso-seta {
+    margin-left: auto;
+    color: #218DB7;
+    font-size: 19px;
+}
+
+.pagina-inicial .hero-informacao {
+    margin-top: 23px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #748197;
+    font-size: 11px;
+}
+
+.pagina-inicial .hero-ponto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #39B6A0;
+}
+
+/* CARTÃO VISUAL */
+
+.pagina-inicial .hero-visual {
+    min-height: 420px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pagina-inicial .visual-fundo {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #CDEDF0, #DCE3F2);
+}
+
+.pagina-inicial .visual-cartao-principal {
+    width: min(360px, 85%);
+    padding: 27px;
+    position: relative;
+    z-index: 2;
+    background: #FFFFFF;
+    border: 1px solid #E8EEF5;
+    border-radius: 19px;
+    box-shadow: 0 18px 45px rgba(7,81,138,0.13);
+}
+
+.visual-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.visual-marca-mini {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #07518A;
+    color: #FFFFFF;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.visual-cabecalho div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.visual-cabecalho strong {
+    color: #07518A;
+    font-size: 12px;
+}
+
+.visual-cabecalho small {
+    color: #8995A5;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.visual-divisor {
+    height: 1px;
+    margin: 19px 0;
+    background: #E7ECF3;
+}
+
+.visual-etiqueta {
+    color: #218DB7;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.visual-cartao-principal h2 {
+    margin: 12px 0;
+    color: #07518A;
+    font-size: 26px;
+    line-height: 1.25;
+}
+
+.visual-cartao-principal p {
+    color: #748197;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.visual-areas {
+    margin-top: 19px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.visual-areas div {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #F3F7FA;
+    border-radius: 8px;
+    color: #40546C;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.visual-areas span {
+    font-size: 15px;
+}
+
+.pagina-inicial .visual-assinatura {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.pagina-inicial .visual-assinatura strong {
+    color: #07518A;
+    font-size: 11px;
+}
+
+.pagina-inicial .visual-assinatura span {
+    color: #8995A5;
+    font-size: 9px;
+}
+
+.pagina-inicial .visual-destaque {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #FFFFFF;
+    border: 1px solid #E7ECF3;
+    border-radius: 12px;
+    box-shadow: 0 8px 22px rgba(7,81,138,0.10);
+}
+
+.pagina-inicial .visual-destaque > span {
+    font-size: 22px;
+}
+
+.pagina-inicial .visual-destaque div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.pagina-inicial .visual-destaque strong {
+    color: #07518A;
+    font-size: 11px;
+}
+
+.pagina-inicial .visual-destaque small {
+    color: #8793A4;
+    font-size: 9px;
+}
+
+.pagina-inicial .visual-destaque-um {
+    top: 35px;
+    right: -8px;
+}
+
+.pagina-inicial .visual-destaque-dois {
+    bottom: 35px;
+    left: -12px;
+}
+
+/* ÁREAS DA PLATAFORMA */
+
+.inicio-plataforma {
+    padding: 65px 9%;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 55px;
+    background: #FFFFFF;
+}
+
+.plataforma-texto > span {
+    color: #218DB7;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.plataforma-texto h2 {
+    margin: 14px 0;
+    color: #07518A;
+    font-size: 30px;
+    line-height: 1.3;
+}
+
+.plataforma-texto p {
+    color: #748197;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.plataforma-areas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.plataforma-area {
+    min-height: 78px;
+    padding: 13px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #F8FAFC;
+    border: 1px solid #E8EDF3;
+    border-radius: 12px;
+}
+
+.area-icone {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 20px;
+}
+
+.area-azul { background: #D9F2F4; }
+.area-roxa { background: #E9E0FA; }
+.area-amarela { background: #FFF0C7; }
+.area-verde { background: #DDF1E5; }
+.area-ciencia { background: #DDE9FA; }
+
+.plataforma-area div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.plataforma-area strong {
+    color: #07518A;
+    font-size: 12px;
+}
+
+.plataforma-area small {
+    color: #7C899B;
+    font-size: 10px;
+}
+
+/* RODAPÉ */
+
+.pagina-inicial .inicio-rodape {
+    padding: 23px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #F7F9FC;
+    border-top: 1px solid #E7ECF3;
+}
+
+.pagina-inicial .rodape-marca strong {
+    color: #07518A;
+    font-size: 15px;
+}
+
+.pagina-inicial .rodape-marca strong span {
+    color: #39B6C6;
+}
+
+.pagina-inicial .rodape-marca p,
+.pagina-inicial .inicio-rodape > p {
+    margin: 5px 0 0;
+    color: #8793A4;
+    font-size: 10px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 950px) {
+    .pagina-inicial .inicio-hero {
+        padding: 55px 6%;
+        gap: 20px;
+    }
+
+    .inicio-plataforma {
+        padding: 55px 6%;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 750px) {
+    .pagina-inicial .inicio-topo {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+    }
+
+    .pagina-inicial .inicio-menu {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 22px;
+    }
+
+    .pagina-inicial .inicio-hero {
+        grid-template-columns: 1fr;
+        padding: 48px 7%;
+    }
+
+    .pagina-inicial .hero-visual {
+        min-height: 390px;
+    }
+
+    .inicio-plataforma {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-inicial .inicio-rodape {
+        padding: 22px 6%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .pagina-inicial .botao-entrar {
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+
+    .pagina-inicial .inicio-menu {
+        gap: 17px;
+    }
+
+    .pagina-inicial .inicio-menu a {
+        font-size: 11px;
+    }
+
+    .pagina-inicial .hero-conteudo h1 {
+        font-size: 39px;
+    }
+
+    .hero-acessos {
+        grid-template-columns: 1fr;
+    }
+
+    .plataforma-areas {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-inicial .visual-destaque-um {
+        right: -3px;
+    }
+
+    .pagina-inicial .visual-destaque-dois {
+        left: -3px;
+    }
+}
+
+/* ==========================================
+   CIEPS INT - PÁGINA INICIAL
+   ========================================== */
+
+.pagina-inicial {
+    display: block !important;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: #F3F6FA;
+    color: #173B5B;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.pagina-inicial * {
+    box-sizing: border-box;
+}
+
+.pagina-inicial a {
+    text-decoration: none;
+}
+
+
+/* CABEÇALHO */
+
+.inicio-topo {
+    width: 100%;
+    min-height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E8EDF3;
+}
+
+.inicio-marca {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #0877A8;
+}
+
+.inicio-logo {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #087EAD;
+    color: #FFFFFF;
+    font-size: 25px;
+}
+
+.inicio-marca-texto h1 {
+    margin: 0;
+    color: #0877A8;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.inicio-marca-texto h1 span,
+.rodape-identidade strong span {
+    color: #D64B48;
+}
+
+.inicio-marca-texto small {
+    display: block;
+    margin-top: 3px;
+    color: #718399;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.inicio-menu {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.inicio-menu a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #17476D;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.inicio-menu a:hover {
+    color: #0785B8;
+}
+
+.inicio-menu a span {
+    font-size: 18px;
+}
+
+.inicio-menu .botao-entrar {
+    padding: 13px 22px;
+    border-radius: 10px;
+    background: #0877A8;
+    color: #FFFFFF;
+    box-shadow: 0 5px 13px rgba(8, 119, 168, 0.2);
+}
+
+.inicio-menu .botao-entrar:hover {
+    background: #075E87;
+    color: #FFFFFF;
+}
+
+
+/* BANNER PRINCIPAL */
+
+.inicio-hero {
+    position: relative;
+    min-height: 465px;
+    padding: 55px 8%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(3, 48, 78, 0.96) 0%,
+            rgba(3, 65, 103, 0.88) 42%,
+            rgba(3, 65, 103, 0.40) 100%
+        ),
+        url("../img/banner-escola.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-conteudo {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+    color: #FFFFFF;
+}
+
+.hero-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.13);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hero-etiqueta span {
+    font-size: 17px;
+}
+
+.hero-conteudo h2 {
+    max-width: 510px;
+    margin: 0;
+    color: #FFFFFF;
+    font-size: clamp(38px, 5vw, 54px);
+    line-height: 1.06;
+    font-weight: 800;
+    letter-spacing: -1.8px;
+}
+
+.hero-conteudo p {
+    max-width: 390px;
+    margin: 20px 0 23px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.hero-botao {
+    min-height: 43px;
+    padding: 0 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    border-radius: 10px;
+    background: #FFBF24;
+    color: #173B5B;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.hero-botao:hover {
+    background: #F5AC00;
+    transform: translateY(-2px);
+}
+
+.hero-botao span {
+    font-size: 20px;
+}
+
+.hero-indicador {
+    position: absolute;
+    right: 7%;
+    bottom: 35px;
+    z-index: 2;
+    min-width: 145px;
+    padding: 16px 19px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.13);
+}
+
+.hero-indicador strong {
+    color: #07517B;
+    font-size: 19px;
+}
+
+.hero-indicador span {
+    color: #718399;
+    font-size: 11px;
+}
+
+
+/* ÁREAS ALUNO E PROFESSOR */
+
+.inicio-acessos {
+    padding: 55px 8% 65px;
+    background: #FFFFFF;
+}
+
+.acessos-introducao {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.acessos-introducao > span {
+    color: #0877A8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.acessos-introducao h2 {
+    margin: 9px 0;
+    color: #173B5B;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+}
+
+.acessos-introducao p {
+    max-width: 490px;
+    margin: 0 auto;
+    color: #718399;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.acessos-cartoes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.acesso-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 190px;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 25px 27px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid transparent;
+    border-radius: 19px;
+    transition: 0.25s;
+}
+
+.acesso-texto {
+    flex: 1;
+}
+
+.acesso-aluno {
+    background: #E5EDFF;
+    border-color: #D5E1FF;
+}
+
+.acesso-professor {
+    background: #FFF5D8;
+    border-color: #F8EAC0;
+}
+
+.acesso-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(28, 64, 103, 0.10);
+}
+
+.acesso-card-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.acesso-icone {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.75);
+    font-size: 22px;
+}
+
+.acesso-seta {
+    color: #0877A8;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.acesso-texto > span {
+    color: #66819A;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.acesso-texto h3 {
+    margin: 7px 0;
+    color: #07517B;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.acesso-texto p {
+    max-width: 340px;
+    margin: 0;
+    color: #365B79;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+
+/* RODAPÉ */
+
+.inicio-rodape {
+    min-height: 100px;
+    padding: 22px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #073B61;
+    color: #FFFFFF;
+}
+
+.rodape-identidade {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.rodape-logo {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #087EAD;
+    font-size: 22px;
+}
+
+.rodape-identidade strong {
+    font-size: 17px;
+}
+
+.rodape-identidade p {
+    margin: 3px 0 0;
+    color: #B9D0E0;
+    font-size: 11px;
+}
+
+.rodape-frase {
+    color: #D4E4EF;
+    font-size: 12px;
+}
+
+.rodape-direitos {
+    color: #B9D0E0;
+    font-size: 11px;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 750px) {
+
+    .inicio-topo {
+        padding: 14px 5%;
+    }
+
+    .inicio-menu {
+        gap: 15px;
+    }
+
+    .inicio-menu a {
+        font-size: 12px;
+    }
+
+    .inicio-menu .botao-entrar {
+        padding: 11px 14px;
+    }
+
+    .inicio-hero {
+        min-height: 440px;
+        padding: 45px 7%;
+        background-position: 58% center;
+    }
+
+    .hero-conteudo h2 {
+        font-size: 43px;
+    }
+
+    .hero-indicador {
+        right: 5%;
+        bottom: 20px;
+    }
+
+    .inicio-acessos {
+        padding: 45px 6%;
+    }
+
+    .acessos-cartoes {
+        gap: 16px;
+    }
+
+    .acesso-card {
+        padding: 20px;
+    }
+
+    .inicio-rodape {
+        padding: 22px 5%;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .inicio-topo {
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .inicio-marca-texto h1 {
+        font-size: 18px;
+    }
+
+    .inicio-menu {
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 10px;
+        border-top: 1px solid #EDF0F4;
+    }
+
+    .inicio-hero {
+        min-height: 470px;
+        padding: 42px 7%;
+        background-position: 58% center;
+    }
+
+    .hero-conteudo h2 {
+        font-size: 39px;
+    }
+
+    .hero-conteudo p {
+        max-width: 310px;
+        font-size: 14px;
+    }
+
+    .hero-indicador {
+        display: none;
+    }
+
+    .acessos-introducao h2 {
+        font-size: 24px;
+    }
+
+    .acessos-cartoes {
+        grid-template-columns: 1fr;
+    }
+
+    .acesso-card {
+        min-height: 175px;
+    }
+
+    .inicio-rodape {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 13px;
+    }
+
+    .rodape-frase {
+        margin: 0;
+    }
+}
+
+/* ==========================================
+   CORREÇÃO DEFINITIVA DO BANNER INICIAL
+   ========================================== */
+
+.pagina-inicial .inicio-hero {
+    position: relative !important;
+    min-height: 465px !important;
+    padding: 55px 8% !important;
+    display: flex !important;
+    align-items: center !important;
+    overflow: hidden !important;
+
+    /* Fundo azul de segurança */
+    background-color: #073B61 !important;
+
+    /* Fotografia com sobreposição azul */
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(3, 48, 78, 0.96) 0%,
+            rgba(3, 65, 103, 0.86) 43%,
+            rgba(3, 65, 103, 0.30) 100%
+        ),
+        url("../img/banner-escola.png") !important;
+
+    background-position: center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+}
+
+.pagina-inicial .hero-conteudo {
+    position: relative !important;
+    z-index: 2 !important;
+    max-width: 520px !important;
+}
+
+.pagina-inicial .hero-conteudo h2 {
+    color: #FFFFFF !important;
+    font-size: clamp(40px, 5vw, 54px) !important;
+    line-height: 1.06 !important;
+    font-weight: 800 !important;
+}
+
+.pagina-inicial .hero-conteudo p {
+    color: #E5EFF7 !important;
+}
+
+.pagina-inicial .hero-etiqueta {
+    color: #FFFFFF !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.pagina-inicial .hero-indicador {
+    z-index: 2 !important;
+}
+
+/* Mantém os acessos destacados */
+.pagina-inicial .acesso-aluno {
+    background: #E5EDFF !important;
+}
+
+.pagina-inicial .acesso-professor {
+    background: #FFF5D8 !important;
+}
+
+/* Ajustes para telas menores */
+@media (max-width: 750px) {
+    .pagina-inicial .inicio-hero {
+        min-height: 440px !important;
+        padding: 45px 7% !important;
+        background-position: center !important;
+    }
+}
+
+@media (max-width: 520px) {
+    .pagina-inicial .inicio-hero {
+        min-height: 470px !important;
+        padding: 42px 7% !important;
+    }
+}
+
+/* ==================================================
+   CIEPS INT - FINALIZAÇÃO DA PÁGINA INICIAL
+   Identidade visual: azul, branco, vermelho e amarelo
+   ================================================== */
+
+.pagina-inicial {
+    display: block !important;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: #F3F6FA;
+    color: #173B5B;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.pagina-inicial * {
+    box-sizing: border-box;
+}
+
+.pagina-inicial a {
+    text-decoration: none;
+}
+
+
+/* ------------------------------
+   CABEÇALHO
+   ------------------------------ */
+
+.pagina-inicial .inicio-topo {
+    width: 100%;
+    min-height: 86px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E7EDF3;
+}
+
+.pagina-inicial .inicio-marca {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #0877A8;
+}
+
+.pagina-inicial .inicio-logo {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #087EAD;
+    color: #FFFFFF;
+    font-size: 31px;
+}
+
+/* Quando a logo oficial estiver pronta, ela poderá
+   ocupar este espaço sem alterar o restante do cabeçalho. */
+
+.pagina-inicial .inicio-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.pagina-inicial .inicio-marca-texto h1 {
+    margin: 0;
+    color: #0877A8;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.pagina-inicial .inicio-marca-texto h1 span,
+.pagina-inicial .rodape-identidade strong span {
+    color: #D64B48;
+}
+
+.pagina-inicial .inicio-marca-texto small {
+    display: block;
+    margin-top: 4px;
+    color: #718399;
+    font-size: 10px;
+    letter-spacing: 1.3px;
+}
+
+.pagina-inicial .inicio-menu {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.pagina-inicial .inicio-menu a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #17476D;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.pagina-inicial .inicio-menu a:hover {
+    color: #0785B8;
+}
+
+.pagina-inicial .inicio-menu .menu-icone {
+    font-size: 19px;
+}
+
+.pagina-inicial .inicio-menu .botao-entrar {
+    min-width: 135px;
+    min-height: 48px;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    border-radius: 11px;
+    background: #0877A8;
+    color: #FFFFFF;
+    box-shadow: 0 5px 15px rgba(8, 119, 168, 0.20);
+}
+
+.pagina-inicial .inicio-menu .botao-entrar:hover {
+    background: #075E87;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+
+/* ------------------------------
+   BANNER PRINCIPAL
+   ------------------------------ */
+
+.pagina-inicial .inicio-hero {
+    position: relative;
+    width: 100%;
+    min-height: 465px;
+    padding: 55px 8%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    background-color: #073B61 !important;
+
+        background-image:
+        linear-gradient(
+            90deg,
+            rgba(3, 25, 65, 0.96) 0%,
+            rgba(5, 45, 90, 0.88) 38%,
+            rgba(12, 75, 120, 0.68) 70%,
+            rgba(20, 90, 135, 0.40) 100%
+        ),
+        url("../img/banner-escola.png") !important;
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.pagina-inicial .hero-conteudo {
+    position: relative;
+    z-index: 2;
+    max-width: 530px;
+    color: #FFFFFF;
+}
+
+.pagina-inicial .hero-etiqueta {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 19px;
+    padding: 9px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.27);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.pagina-inicial .hero-etiqueta span {
+    font-size: 18px;
+}
+
+.pagina-inicial .hero-conteudo h2 {
+    max-width: 520px;
+    margin: 0;
+    color: #FFFFFF !important;
+    font-size: clamp(40px, 5vw, 55px);
+    line-height: 1.06;
+    font-weight: 800;
+    letter-spacing: -1.7px;
+}
+
+.pagina-inicial .hero-conteudo p {
+    max-width: 430px;
+    margin: 19px 0 25px;
+    color: #E5EFF7 !important;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.pagina-inicial .hero-botao {
+    min-height: 45px;
+    padding: 0 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    border-radius: 10px;
+    background: #FFBF24;
+    color: #173B5B;
+    font-size: 13px;
+    font-weight: 800;
+    transition: 0.2s ease;
+}
+
+.pagina-inicial .hero-botao:hover {
+    background: #F5AC00;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.15);
+}
+
+.pagina-inicial .hero-botao span {
+    font-size: 21px;
+}
+
+.pagina-inicial .hero-indicador {
+    position: absolute;
+    right: 7%;
+    bottom: 35px;
+    z-index: 2;
+    min-width: 175px;
+    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 9px 25px rgba(0, 0, 0, 0.15);
+}
+
+.pagina-inicial .indicador-icone {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #E5F4F8;
+    color: #0877A8;
+    font-size: 21px;
+}
+
+.pagina-inicial .hero-indicador div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.pagina-inicial .hero-indicador strong {
+    color: #07517B;
+    font-size: 17px;
+}
+
+.pagina-inicial .hero-indicador span {
+    color: #718399;
+    font-size: 10px;
+}
+
+.pagina-inicial .hero-identificacao {
+    position: absolute;
+    right: 8%;
+    top: 28px;
+    color: rgba(255, 255, 255, 0.30);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+
+/* ------------------------------
+   ÁREAS DE ACESSO
+   ------------------------------ */
+
+.pagina-inicial .inicio-acessos {
+    padding: 58px 8% 68px;
+    background: #FFFFFF;
+}
+
+.pagina-inicial .acessos-introducao {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.pagina-inicial .secao-etiqueta {
+    color: #0877A8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.pagina-inicial .acessos-introducao h2 {
+    margin: 10px 0 9px;
+    color: #173B5B;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.pagina-inicial .acessos-introducao p {
+    max-width: 480px;
+    margin: 0 auto;
+    color: #718399;
+    font-size: 14px;
+    line-height: 1.7;
+}
+.pagina-inicial .acessos-cartoes {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.pagina-inicial .acesso-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 245px;
+    height: 100%;
+    padding: 25px 24px 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid transparent;
+    border-radius: 18px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pagina-inicial .acesso-aluno {
+    background: #E5EDFF !important;
+    border-color: #D5E1FF;
+}
+
+.pagina-inicial .acesso-professor {
+    background: #FFF5D8 !important;
+    border-color: #F8EAC0;
+}
+
+.pagina-inicial .acesso-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 28px rgba(28, 64, 103, 0.12);
+}
+
+.pagina-inicial .acesso-card-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pagina-inicial .acesso-icone {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.80);
+    font-size: 23px;
+}
+
+.pagina-inicial .acesso-seta {
+    color: #0877A8;
+    font-size: 24px;
+    font-weight: 700;
+    transition: transform 0.2s;
+}
+
+.pagina-inicial .acesso-card:hover .acesso-seta {
+    transform: translate(3px, -3px);
+}
+
+.pagina-inicial .acesso-texto {
+    margin: 17px 0;
+}
+
+.pagina-inicial .acesso-categoria {
+    color: #66819A;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+
+.pagina-inicial .acesso-texto h3 {
+    margin: 8px 0;
+    color: #07517B;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.pagina-inicial .acesso-texto p {
+    max-width: 360px;
+    margin: 0;
+    color: #365B79;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.pagina-inicial .acesso-card-rodape {
+    padding-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(45, 89, 128, 0.13);
+    color: #07517B;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pagina-inicial .acesso-card-rodape span:last-child {
+    font-size: 19px;
+}
+
+
+/* ------------------------------
+   RODAPÉ
+   ------------------------------ */
+
+.pagina-inicial .inicio-rodape {
+    width: 100%;
+    padding: 27px 8%;
+    background: #073B61;
+    color: #FFFFFF;
+}
+
+.pagina-inicial .rodape-conteudo {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.pagina-inicial .rodape-identidade {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #FFFFFF;
+}
+
+.pagina-inicial .rodape-logo {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #087EAD;
+    color: #FFFFFF;
+    font-size: 24px;
+}
+
+.pagina-inicial .rodape-identidade strong {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.pagina-inicial .rodape-identidade p {
+    margin: 4px 0 0;
+    color: #B9D0E0;
+    font-size: 11px;
+}
+
+.pagina-inicial .rodape-frase {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+}
+
+.pagina-inicial .rodape-frase strong {
+    color: #FFFFFF;
+    font-size: 13px;
+}
+
+.pagina-inicial .rodape-frase span {
+    color: #B9D0E0;
+    font-size: 11px;
+}
+
+.pagina-inicial .rodape-direitos {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: right;
+}
+
+.pagina-inicial .rodape-direitos span {
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pagina-inicial .rodape-direitos small {
+    color: #B9D0E0;
+    font-size: 10px;
+}
+
+
+/* ------------------------------
+   TABLETS
+   ------------------------------ */
+
+@media (max-width: 850px) {
+
+    .pagina-inicial .inicio-topo {
+        padding: 0 5%;
+    }
+
+    .pagina-inicial .inicio-menu {
+        gap: 20px;
+    }
+
+    .pagina-inicial .inicio-hero {
+        padding: 48px 7%;
+        background-position: 58% center;
+    }
+
+    .pagina-inicial .inicio-acessos {
+        padding-right: 6%;
+        padding-left: 6%;
+    }
+
+    .pagina-inicial .acessos-cartoes {
+        gap: 18px;
+    }
+
+    .pagina-inicial .acesso-card {
+        padding: 23px;
+    }
+
+    .pagina-inicial .rodape-conteudo {
+        flex-wrap: wrap;
+    }
+    .pagina-inicial .acessos-cartoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ------------------------------
+   CELULARES
+   ------------------------------ */
+
+@media (max-width: 600px) {
+
+    .pagina-inicial .inicio-topo {
+        padding: 13px 5%;
+        flex-wrap: wrap;
+        gap: 13px;
+    }
+
+    .pagina-inicial .inicio-logo {
+        width: 45px;
+        height: 45px;
+    }
+
+    .pagina-inicial .inicio-marca-texto h1 {
+        font-size: 21px;
+    }
+
+    .pagina-inicial .inicio-menu {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 12px;
+        border-top: 1px solid #EDF0F4;
+    }
+
+    .pagina-inicial .inicio-menu a {
+        font-size: 12px;
+    }
+
+    .pagina-inicial .inicio-menu .botao-entrar {
+        min-width: 105px;
+        min-height: 40px;
+        padding: 0 13px;
+    }
+
+    .pagina-inicial .inicio-hero {
+        min-height: 475px;
+        padding: 42px 7%;
+        background-position: 60% center;
+    }
+
+    .pagina-inicial .hero-conteudo {
+        max-width: 100%;
+    }
+
+    .pagina-inicial .hero-conteudo h2 {
+        font-size: clamp(37px, 10vw, 46px);
+        letter-spacing: -1.2px;
+    }
+
+    .pagina-inicial .hero-conteudo p {
+        max-width: 340px;
+        font-size: 14px;
+    }
+
+    .pagina-inicial .hero-indicador,
+    .pagina-inicial .hero-identificacao {
+        display: none;
+    }
+
+    .pagina-inicial .inicio-acessos {
+        padding: 42px 6% 48px;
+    }
+
+    .pagina-inicial .acessos-introducao h2 {
+        font-size: 25px;
+    }
+
+    .pagina-inicial .acessos-cartoes {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .pagina-inicial .acesso-card {
+        min-height: 225px;
+    }
+
+    .pagina-inicial .inicio-rodape {
+        padding: 25px 6%;
+    }
+
+    .pagina-inicial .rodape-conteudo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .pagina-inicial .rodape-frase {
+        text-align: left;
+    }
+
+    .pagina-inicial .rodape-direitos {
+        text-align: left;
+    }
+}
+
+/* ==================================================
+   CIEPS INT — AJUSTES FINAIS DA PÁGINA INICIAL
+   Correções de layout e tamanho das logos
+   ================================================== */
+
+/* ORGANIZAÇÃO GERAL */
+
+body.pagina-inicial {
+    display: block !important;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+.pagina-inicial main {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.pagina-inicial .inicio-topo,
+.pagina-inicial .inicio-hero,
+.pagina-inicial .inicio-acessos,
+.pagina-inicial .inicio-rodape {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* LOGO DO CABEÇALHO */
+
+.pagina-inicial .inicio-logo {
+    width: 64px !important;
+    height: 64px !important;
+    min-width: 64px;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    overflow: visible !important;
+}
+
+.pagina-inicial .inicio-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+}
+
+
+/* LOGO DO RODAPÉ */
+
+.pagina-inicial .rodape-logo {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    overflow: hidden;
+}
+
+.pagina-inicial .rodape-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent;
+    border: none;
+}
+
+
+/* ALINHAMENTO DO CABEÇALHO */
+
+.pagina-inicial .inicio-marca {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.pagina-inicial .inicio-marca-texto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+/* ALINHAMENTO DO RODAPÉ */
+
+.pagina-inicial .rodape-identidade {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pagina-inicial .rodape-conteudo {
+    width: 100%;
+}
+
+
+/* RESPONSIVIDADE DAS LOGOS */
+
+@media (max-width: 600px) {
+
+    .pagina-inicial .inicio-logo {
+        width: 52px !important;
+        height: 52px !important;
+        min-width: 52px;
+    }
+
+    .pagina-inicial .rodape-logo {
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px;
+    }
+}
+
+/* ==================================================
+   BANNER EM TELA INTEIRA — CIEPS INT
+   ================================================== */
+
+/* Cabeçalho */
+
+.pagina-inicial .inicio-topo {
+    height: 86px;
+    min-height: 86px;
+    flex-shrink: 0;
+}
+
+/* Banner ocupa o restante da tela */
+
+.pagina-inicial .inicio-hero {
+    width: 100%;
+    height: calc(100vh - 86px);
+    min-height: 0;
+    padding: 55px 8%;
+
+    display: flex;
+    align-items: center;
+
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Conteúdo do banner */
+
+.pagina-inicial .hero-conteudo {
+    max-width: 570px;
+}
+
+.pagina-inicial .hero-conteudo h2 {
+    font-size: clamp(44px, 5.5vw, 66px);
+    line-height: 1.08;
+}
+
+/* Área de acesso fica abaixo do banner */
+
+.pagina-inicial .inicio-acessos {
+    position: relative;
+    width: 100%;
+}
+
+/* Ajustes para celulares */
+
+@media (max-width: 600px) {
+
+    .pagina-inicial .inicio-topo {
+        height: auto;
+        min-height: 0;
+    }
+
+    .pagina-inicial .inicio-hero {
+        height: auto;
+        min-height: calc(100svh - 145px);
+        padding: 45px 7%;
+
+        background-position: center center !important;
+    }
+
+    .pagina-inicial .hero-conteudo h2 {
+        font-size: clamp(38px, 10vw, 48px);
+    }
+}
+
+/* ==================================================
+   CIEPS INT — QUALIDADE DA IMAGEM E NOVO DEGRADÊ
+   ================================================== */
+
+.pagina-inicial .inicio-hero {
+    background-color: #062D4B !important;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(3, 31, 57, 0.96) 0%,
+            rgba(4, 43, 73, 0.88) 25%,
+            rgba(5, 61, 96, 0.66) 48%,
+            rgba(5, 61, 96, 0.30) 72%,
+            rgba(5, 61, 96, 0.12) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(3, 31, 57, 0.30) 0%,
+            transparent 35%
+        ),
+        url("../img/banner-escola.png") !important;
+
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+/* =====================================================
+   LOGIN - CIEPS INT
+   ===================================================== */
+
+body.tela-login {
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(0, 122, 204, 0.22),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #06172e 0%,
+            #082d4b 55%,
+            #06456b 100%
+        );
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.tela-login .login-container {
+    width: 100%;
+    max-width: 440px;
+    box-sizing: border-box;
+    padding: 45px 42px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.97);
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.30),
+        0 0 35px rgba(0, 122, 204, 0.12);
+}
+
+/* Marca */
+
+.tela-login .login-marca {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.tela-login .login-logo {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+    background: linear-gradient(135deg, #007acc, #004b83);
+
+    color: white;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    box-shadow: 0 8px 22px rgba(0, 122, 204, 0.25);
+}
+
+.tela-login .login-marca h1 {
+    margin: 0;
+    color: #082d4b;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.tela-login .login-marca h1 span {
+    color: #007acc;
+}
+
+.tela-login .login-marca p {
+    margin: 9px 0 0;
+    color: #718096;
+    font-size: 14px;
+}
+
+/* Título */
+
+.tela-login .login-container h2 {
+    margin: 0 0 25px;
+    color: #082d4b;
+    font-size: 23px;
+    text-align: center;
+}
+
+/* Formulário */
+
+.tela-login .login-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tela-login .login-container label {
+    margin-top: 8px;
+    color: #29445d;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.tela-login .login-container input:not([type="hidden"]) {
+    width: 100%;
+    height: 49px;
+    box-sizing: border-box;
+    padding: 0 15px;
+
+    border: 1px solid #d7e0e9;
+    border-radius: 10px;
+    outline: none;
+
+    background: #f8fafc;
+    color: #18354e;
+    font-size: 14px;
+
+    transition: 0.2s ease;
+}
+
+.tela-login .login-container input:focus {
+    border-color: #007acc;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.12);
+}
+
+.tela-login .login-container input::placeholder {
+    color: #9aa9b8;
+}
+
+/* Botão */
+
+.tela-login .login-container button {
+    height: 51px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(135deg, #007acc, #005b9e);
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+
+    box-shadow: 0 8px 18px rgba(0, 122, 204, 0.22);
+    transition: 0.25s ease;
+}
+
+.tela-login .login-container button:hover {
+    background: linear-gradient(135deg, #006bb5, #004b83);
+    transform: translateY(-2px);
+    box-shadow: 0 11px 23px rgba(0, 122, 204, 0.30);
+}
+
+/* Mensagem de erro */
+
+.tela-login .login-erro {
+    padding: 12px 14px;
+    margin: 0 0 18px;
+    border: 1px solid #f3b7b7;
+    border-radius: 9px;
+
+    background: #fff0f0;
+    color: #b42318;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Celulares */
+
+@media (max-width: 480px) {
+    body.tela-login {
+        padding: 20px 15px;
+    }
+
+    .tela-login .login-container {
+        padding: 35px 24px;
+        border-radius: 17px;
+    }
+
+    .tela-login .login-marca h1 {
+        font-size: 25px;
+    }
+}
+
+/* =====================================================
+   CIEPS INT - NOVO VISUAL DO LOGIN
+   ===================================================== */
+
+body.tela-login {
+    min-height: 100vh;
+    margin: 0;
+    padding: 35px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(18, 97, 173, 0.13),
+            transparent 35%
+        ),
+        #f0f4fa;
+}
+
+/* Estrutura principal */
+
+.tela-login .login-container {
+    position: relative;
+    width: 100%;
+    max-width: 1120px;
+    min-height: 630px;
+    padding: 65px 6%;
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: center;
+    align-items: center;
+    column-gap: 8%;
+
+    overflow: hidden;
+    border-radius: 20px;
+    background: #ffffff;
+
+    box-shadow: 0 18px 55px rgba(13, 43, 77, 0.13);
+}
+
+/* Painel institucional esquerdo */
+
+.tela-login .login-container::before {
+    content:
+        "CIEPS INT\A\A"
+        "Educação conectada com o futuro.\A\A"
+        "Tecnologia, conhecimento e oportunidades para transformar a experiência escolar.";
+
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 48%;
+    padding: 70px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    white-space: pre-line;
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.8;
+
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(255, 255, 255, 0.13),
+            transparent 30%
+        ),
+        linear-gradient(
+            145deg,
+            #062b55 0%,
+            #073e78 55%,
+            #1261ad 100%
+        );
+}
+
+/* Detalhes decorativos */
+
+.tela-login .login-container::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    left: 30%;
+    bottom: -145px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Conteúdo do formulário à direita */
+
+.tela-login .login-marca,
+.tela-login .login-container h2,
+.tela-login .login-container form,
+.tela-login .login-erro {
+    grid-column: 2;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Marca */
+
+.tela-login .login-marca {
+    margin-bottom: 35px;
+    text-align: left;
+}
+
+.tela-login .login-logo {
+    width: 55px;
+    height: 55px;
+    margin: 0 0 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+    background: linear-gradient(135deg, #1261ad, #073477);
+
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.tela-login .login-marca h1 {
+    margin: 0;
+    color: #073477;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.tela-login .login-marca h1 span {
+    color: #1261ad;
+}
+
+.tela-login .login-marca p {
+    margin: 8px 0 0;
+    color: #718096;
+    font-size: 14px;
+}
+
+/* Saudação */
+
+.tela-login .login-container h2 {
+    margin: 0 0 25px;
+    color: #12365d;
+    font-size: 25px;
+    font-weight: 700;
+    text-align: left;
+}
+
+/* Formulário */
+
+.tela-login .login-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.tela-login .login-container label {
+    margin-top: 9px;
+    color: #29445d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tela-login .login-container input:not([type="hidden"]) {
+    width: 100%;
+    height: 51px;
+    padding: 0 16px;
+    box-sizing: border-box;
+
+    border: 1px solid #dce5ef;
+    border-radius: 9px;
+    outline: none;
+
+    background: #f7f9fc;
+    color: #173b60;
+    font-family: inherit;
+    font-size: 14px;
+
+    transition: 0.2s ease;
+}
+
+.tela-login .login-container input:focus {
+    border-color: #1261ad;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(18, 97, 173, 0.10);
+}
+
+.tela-login .login-container input::placeholder {
+    color: #9aa9b8;
+}
+
+/* Botão */
+
+.tela-login .login-container button {
+    width: 100%;
+    height: 51px;
+    margin-top: 20px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: linear-gradient(110deg, #073477, #1261ad);
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+
+    box-shadow: 0 7px 17px rgba(7, 52, 119, 0.18);
+    transition: 0.25s ease;
+}
+
+.tela-login .login-container button:hover {
+    background: linear-gradient(110deg, #05285e, #0d5297);
+    transform: translateY(-2px);
+}
+
+/* Erro */
+
+.tela-login .login-erro {
+    padding: 12px;
+    margin: 0 0 15px;
+
+    border: 1px solid #f0caca;
+    border-radius: 8px;
+
+    background: #fff2f2;
+    color: #b42318;
+    font-size: 13px;
+}
+
+/* Responsividade */
+
+@media (max-width: 760px) {
+    body.tela-login {
+        padding: 18px;
+    }
+
+    .tela-login .login-container {
+        max-width: 480px;
+        min-height: auto;
+        padding: 35px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .tela-login .login-container::before {
+        position: relative;
+        width: calc(100% + 56px);
+        min-height: 175px;
+        margin: -35px -28px 35px;
+        padding: 28px;
+
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .tela-login .login-container::after {
+        display: none;
+    }
+
+    .tela-login .login-marca,
+    .tela-login .login-container h2,
+    .tela-login .login-container form,
+    .tela-login .login-erro {
+        width: 100%;
+    }
+
+    .tela-login .login-marca {
+        margin-bottom: 25px;
+    }
+}
+
+
+/* =====================================================
+   CIEPS INT - LOGIN INSTITUCIONAL
+   ===================================================== */
+
+body.tela-login {
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 18px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(35, 105, 170, 0.25),
+            transparent 35%
+        ),
+        linear-gradient(135deg, #061c38, #082f58 65%, #073477);
+}
+
+/* Painel de acesso */
+
+.tela-login .login-container {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    min-height: auto;
+
+    padding: 48px 45px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    overflow: hidden;
+
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 16px;
+
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* Remove os elementos decorativos anteriores */
+
+.tela-login .login-container::before,
+.tela-login .login-container::after {
+    display: none;
+    content: none;
+}
+
+/* Marca */
+
+.tela-login .login-marca {
+    width: 100%;
+    margin: 0 0 32px;
+    text-align: center;
+}
+
+.tela-login .login-logo {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+    background: linear-gradient(145deg, #1261ad, #073477);
+
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    box-shadow: 0 6px 16px rgba(7, 52, 119, 0.18);
+}
+
+.tela-login .login-marca h1 {
+    margin: 0;
+    color: #073477;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.tela-login .login-marca h1 span {
+    color: #1261ad;
+}
+
+.tela-login .login-marca p {
+    display: none;
+}
+
+/* Título de acesso */
+
+.tela-login .login-container h2 {
+    width: 100%;
+    margin: 0 0 27px;
+
+    color: #173b60;
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Formulário */
+
+.tela-login .login-container form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tela-login .login-container label {
+    margin-top: 10px;
+
+    color: #29445d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tela-login .login-container input:not([type="hidden"]) {
+    width: 100%;
+    height: 49px;
+    padding: 0 15px;
+    box-sizing: border-box;
+
+    border: 1px solid #d8e1eb;
+    border-radius: 8px;
+
+    background: #f7f9fc;
+    color: #173b60;
+
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+.tela-login .login-container input:focus {
+    border-color: #1261ad;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(18, 97, 173, 0.10);
+}
+
+.tela-login .login-container input::placeholder {
+    color: #9aa9b8;
+}
+
+/* Botão de entrada */
+
+.tela-login .login-container button {
+    width: 100%;
+    height: 49px;
+    margin-top: 22px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #073477;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.tela-login .login-container button:hover {
+    background: #1261ad;
+    box-shadow: 0 6px 15px rgba(18, 97, 173, 0.20);
+}
+
+/* Erro de autenticação */
+
+.tela-login .login-erro {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 15px;
+    padding: 12px;
+
+    border: 1px solid #f0caca;
+    border-radius: 8px;
+
+    background: #fff2f2;
+    color: #b42318;
+
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Adaptação para celular */
+
+@media (max-width: 520px) {
+    body.tela-login {
+        padding: 18px;
+    }
+
+    .tela-login .login-container {
+        padding: 38px 25px;
+        border-radius: 13px;
+    }
+
+    .tela-login .login-marca h1 {
+        font-size: 25px;
+    }
+}
+
+
+/* =====================================================
+   CIEPS INT - IDENTIDADE AZUL-TURQUESA NO LOGIN
+   ===================================================== */
+
+/* Fundo da página */
+
+body.tela-login {
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(65, 205, 207, 0.25),
+            transparent 38%
+        ),
+        linear-gradient(
+            135deg,
+            #dff8f7 0%,
+            #eaf7fc 50%,
+            #d6eff8 100%
+        ) !important;
+}
+
+/* Painel principal */
+
+.tela-login .login-container {
+    background: #ffffff !important;
+    border: 1px solid rgba(65, 190, 195, 0.20) !important;
+    box-shadow: 0 20px 55px rgba(38, 119, 139, 0.13) !important;
+}
+
+/* Logo institucional */
+
+.tela-login .login-logo {
+    width: 115px !important;
+    height: 95px !important;
+    margin: 0 auto 18px !important;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+.tela-login .login-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Nome da plataforma */
+
+.tela-login .login-marca h1 {
+    color: #236b80 !important;
+}
+
+.tela-login .login-marca h1 span {
+    color: #35b9bd !important;
+}
+
+/* Título de acesso */
+
+.tela-login .login-container h2 {
+    color: #28677d !important;
+}
+
+/* Campos */
+
+.tela-login .login-container label {
+    color: #426b7b !important;
+}
+
+.tela-login .login-container input:not([type="hidden"]) {
+    background: #f5fbfc !important;
+    border: 1px solid #d6e9ed !important;
+    color: #31596b !important;
+}
+
+.tela-login .login-container input:focus {
+    background: #ffffff !important;
+    border-color: #43bec1 !important;
+    box-shadow: 0 0 0 3px rgba(67, 190, 193, 0.13) !important;
+}
+
+/* Botão */
+
+.tela-login .login-container button {
+    background: linear-gradient(
+        110deg,
+        #36b8bc,
+        #249baF
+    ) !important;
+
+    color: #ffffff !important;
+    box-shadow: 0 7px 17px rgba(48, 174, 180, 0.20) !important;
+}
+
+.tela-login .login-container button:hover {
+    background: linear-gradient(
+        110deg,
+        #269fa8,
+        #218b9d
+    ) !important;
+}
+
+/* Responsividade da logo */
+
+@media (max-width: 520px) {
+    .tela-login .login-logo {
+        width: 100px !important;
+        height: 85px !important;
+    }
+}
+
+/* =====================================================
+   CIEPS INT - IDENTIDADE VISUAL DA PÁGINA INICIAL
+   ===================================================== */
+
+.pagina-inicial {
+    --cieps-turquesa: #35B9BD;
+    --cieps-agua: #DFF8F7;
+    --cieps-azul-claro: #D6EFF8;
+    --cieps-azul: #28677D;
+    --cieps-vermelho: #E94B4B;
+    --cieps-amarelo: #F5C542;
+    --cieps-laranja: #F28B45;
+    --cieps-branco: #FFFFFF;
+}
+
+/* Cabeçalho */
+
+.pagina-inicial .inicio-topo {
+    background: rgba(255, 255, 255, 0.97) !important;
+    border-bottom: 1px solid #D6EFF8;
+    box-shadow: 0 3px 15px rgba(40, 103, 125, 0.08);
+}
+
+.pagina-inicial .inicio-logo {
+    color: #28677D !important;
+}
+
+.pagina-inicial .inicio-topo a {
+    transition: color 0.2s ease;
+}
+
+.pagina-inicial .inicio-topo a:hover {
+    color: #35B9BD !important;
+}
+
+/* Imagem principal e degradê */
+
+.pagina-inicial .inicio-hero {
+    background-color: #28677D !important;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(23, 105, 119, 0.88) 0%,
+            rgba(35, 145, 153, 0.72) 32%,
+            rgba(53, 185, 189, 0.42) 62%,
+            rgba(214, 239, 248, 0.12) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(40, 103, 125, 0.25),
+            transparent 40%
+        ),
+        url("../img/banner-escola.png") !important;
+
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Textos da imagem principal */
+
+.pagina-inicial .inicio-hero h1,
+.pagina-inicial .inicio-hero p {
+    color: #FFFFFF;
+    text-shadow: 0 2px 8px rgba(20, 65, 80, 0.18);
+}
+
+/* Links e botões da área principal */
+
+.pagina-inicial .inicio-hero a {
+    background: #35B9BD;
+    color: #FFFFFF;
+    border-color: #35B9BD;
+    transition: 0.25s ease;
+}
+
+.pagina-inicial .inicio-hero a:hover {
+    background: #269FA8;
+    border-color: #269FA8;
+    transform: translateY(-2px);
+}
+
+/* Cards de acesso */
+
+.pagina-inicial .acesso-card {
+    background: #FFFFFF;
+    border: 1px solid #D6EFF8;
+    border-radius: 14px;
+    box-shadow: 0 7px 22px rgba(40, 103, 125, 0.09);
+    transition: 0.25s ease;
+}
+
+.pagina-inicial .acesso-card:hover {
+    border-color: #35B9BD;
+    box-shadow: 0 12px 28px rgba(40, 103, 125, 0.15);
+    transform: translateY(-4px);
+}
+
+.pagina-inicial .acesso-aluno {
+    border-top: 4px solid #35B9BD;
+}
+
+.pagina-inicial .acesso-professor {
+    border-top: 4px solid #F5C542;
+}
+
+/* Destaques dos acessos */
+
+.pagina-inicial .acesso-card h2,
+.pagina-inicial .acesso-card h3 {
+    color: #28677D;
+}
+
+.pagina-inicial .acesso-card a {
+    color: #269FA8;
+}
+
+.pagina-inicial .acesso-card a:hover {
+    color: #E94B4B;
+}
+
+/* Rodapé */
+
+.pagina-inicial .inicio-rodape {
+    background: #28677D !important;
+    color: #FFFFFF;
+}
+
+.pagina-inicial .inicio-rodape a {
+    color: #F5C542;
+}
+
+.pagina-inicial .inicio-rodape a:hover {
+    color: #FFFFFF;
+}
+
+/* =====================================================
+   LOGIN - ESPAÇO FIXO PARA MENSAGEM DE ERRO
+   ===================================================== */
+
+.tela-login .login-erro {
+    min-height: 22px;
+    margin: 10px 0;
+    line-height: 22px;
+    text-align: center;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* =====================================================
+   CIEPS INT - AJUSTE DEFINITIVO DO CARTÃO DE LOGIN
+   ===================================================== */
+
+/* Página inteira sem rolagem */
+body.tela-login {
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    height: 100vh !important;
+    height: 100svh !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    overflow: hidden !important;
+}
+
+/* Cartão com tamanho fixo */
+.tela-login .login-container {
+    width: 100% !important;
+    max-width: 420px !important;
+
+    height: 680px !important;
+    max-height: calc(100svh - 24px) !important;
+    min-height: 0 !important;
+
+    box-sizing: border-box !important;
+    margin: 0 auto !important;
+    padding: 24px 32px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+
+    overflow: hidden !important;
+}
+
+/* Espaço reservado para o erro */
+.tela-login .login-erro {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    flex: 0 0 44px !important;
+
+    box-sizing: border-box !important;
+    margin: 8px 0 !important;
+    padding: 0 4px !important;
+
+    line-height: 18px !important;
+    text-align: center !important;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    overflow: hidden !important;
+}
+
+/* Ajuste para telas menores */
+@media (max-width: 520px) {
+    .tela-login .login-container {
+        max-width: 400px !important;
+        padding: 20px 24px !important;
+    }
+}
+@media (max-width: 900px) {
+    .acessos-cartoes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .acessos-cartoes {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   FORMULÁRIOS DE SUGESTÕES — CIEPS INT
+========================================== */
+
+.conteudo .formulario-sugestao {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 9px;
+    width: 100%;
+    max-width: 680px;
+    margin-top: 22px;
+}
+
+.conteudo .formulario-sugestao label {
+    display: block !important;
+    margin: 5px 0 2px;
+    color: #26354A;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.conteudo .formulario-sugestao input,
+.conteudo .formulario-sugestao textarea {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 46px;
+    padding: 13px 15px;
+    border: 1px solid #D6E1EF;
+    border-radius: 10px;
+    background: #FAFCFF;
+    color: #26354A;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.conteudo .formulario-sugestao textarea {
+    min-height: 125px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.conteudo .formulario-sugestao input:focus,
+.conteudo .formulario-sugestao textarea:focus {
+    background: #FFFFFF;
+    border-color: #218DB7;
+    box-shadow: 0 0 0 3px rgba(33, 141, 183, 0.12);
+    outline: none;
+}
+
+.conteudo .formulario-sugestao button {
+    align-self: flex-start;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 11px 23px;
+    border-radius: 9px;
+    background: #218DB7;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.conteudo .formulario-sugestao button:hover {
+    background: #07518A;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 650px) {
+    .conteudo .formulario-sugestao {
+        max-width: 100%;
+    }
+
+    .conteudo .formulario-sugestao button {
+        width: 100%;
+    }
+}
+
+
+/* =====================================================
+   PADRONIZACAO FINAL DOS PAINEIS — CIEPS INT
+   Aplicada sobre os estilos existentes para preservar
+   os componentes e funcionalidades ja implementados.
+===================================================== */
+:root {
+    --azul-escuro: #073477;
+    --azul-principal: #1261ad;
+    --azul-claro: #eaf2fc;
+    --azul-hover: #174f91;
+    --laranja: #f28b45;
+    --fundo: #f4f7fc;
+    --branco: #ffffff;
+    --texto: #26354a;
+    --texto-suave: #748197;
+    --borda: #e5eaf2;
+    --sombra: 0 4px 18px rgba(22, 49, 88, .07);
+    --raio: 13px;
+}
+
+body.painel-aluno, body.painel-professor, body.painel-admin {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Todos os paineis usam a mesma estrutura de cabecalho */
+.topo-painel {
+    height: 75px; min-height: 75px; padding: 0 32px;
+    background: #fff; border-bottom: 1px solid var(--borda);
+    box-shadow: 0 2px 10px rgba(20,45,80,.05);
+}
+.marca h2, .marca h2 span { color: var(--azul-escuro); }
+.marca h2 span { color: var(--laranja); }
+.logo-cieps {
+    width: 48px; height: 48px; border-radius: 0;
+    background: transparent url("../img/logo-cieps.png") center/contain no-repeat;
+    color: transparent; font-size: 0;
+}
+.menu-superior a { color: var(--texto); font-weight: 600; }
+.menu-superior a:hover, .menu-superior a.ativo {
+    color: var(--azul-principal); background: var(--azul-claro);
+}
+
+/* Barra lateral e navegacao */
+.sidebar {
+    background: var(--azul-escuro); color: #fff;
+    border-right: 0; box-shadow: 2px 0 14px rgba(7,52,119,.10);
+}
+.sidebar h2, .identificacao-sidebar h2 { color: #fff; }
+.sidebar .tipo, .identificacao-sidebar p { color: #cbdaf0; }
+.sidebar nav a, .sidebar .sair { color: #e5eefb; }
+.sidebar nav a:hover, .sidebar .sair:hover {
+    background: rgba(255,255,255,.12); color: #fff;
+}
+.sidebar nav a.ativo {
+    background: var(--azul-principal); color: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,.13);
+}
+.sidebar .sair { border-top-color: rgba(255,255,255,.16); }
+
+/* Cartoes, formularios e tabelas com o mesmo acabamento */
+.conteudo > .area, .conteudo > .boas-vindas {
+    border: 1px solid var(--borda); border-radius: var(--raio);
+    box-shadow: var(--sombra); background: #fff;
+}
+.conteudo h1, .conteudo h2, .conteudo h3,
+.cabecalho-area h1, .titulo-secao { color: var(--azul-escuro); }
+.conteudo form:not(.inline-form) { gap: 12px; }
+.conteudo label { color: var(--texto); font-weight: 600; }
+.conteudo input:not([type="checkbox"]):not([type="radio"]),
+.conteudo select, .conteudo textarea {
+    min-height: 43px; padding: 10px 12px;
+    border: 1px solid #d6e1ef; border-radius: 9px;
+    background: #fbfdff; color: var(--texto);
+    max-width: 100%;
+}
+.conteudo input:focus, .conteudo select:focus, .conteudo textarea:focus {
+    outline: none; border-color: var(--azul-principal);
+    box-shadow: 0 0 0 3px rgba(18,97,173,.12);
+}
+.conteudo button, .conteudo input[type="submit"] {
+    border: 0; border-radius: 9px; padding: 11px 18px;
+    background: var(--azul-principal); color: #fff;
+    font-weight: 700; cursor: pointer; transition: .2s ease;
+}
+.conteudo button:hover, .conteudo input[type="submit"]:hover {
+    background: var(--azul-hover); transform: translateY(-1px);
+}
+.conteudo table { width: 100%; border-collapse: collapse; }
+.conteudo th { background: var(--azul-claro); color: var(--azul-escuro); }
+.conteudo th, .conteudo td { padding: 11px 12px; border-bottom: 1px solid var(--borda); text-align: left; }
+.conteudo .banner-boas-vindas { background: linear-gradient(115deg, #073477, #1768b5); }
+
+/* Administrador passa a compartilhar o cabecalho dos demais */
+.painel-admin { display: block !important; padding-top: 75px; }
+.painel-admin .topo-painel { position: fixed; top: 0; left: 0; right: 0; z-index: 30; }
+.painel-admin .sidebar { top: 75px; height: calc(100vh - 75px); }
+.painel-admin .conteudo { margin-left: 255px; width: calc(100% - 255px); padding-top: 30px; }
+
+@media (max-width: 900px) {
+    .painel-admin .sidebar { width: 220px; min-width: 220px; }
+    .painel-admin .conteudo { width: calc(100% - 220px); margin-left: 220px; }
+}
+@media (max-width: 650px) {
+    .painel-admin { padding-top: 0; }
+    .painel-admin .topo-painel { position: relative; height: auto; min-height: 70px; padding: 12px 16px; flex-wrap: wrap; }
+    .painel-admin .sidebar { position: relative; top: auto; width: 100%; min-width: 0; height: auto; }
+    .painel-admin .conteudo { width: 100%; margin-left: 0; padding: 18px 13px; }
+    .conteudo > .area, .conteudo > .boas-vindas { padding: 18px; }
+    .conteudo table { display: block; overflow-x: auto; white-space: nowrap; }
+}
+
+/* =====================================================
+   AJUSTES VISUAIS SOLICITADOS — CIEPS INT
+   ===================================================== */
+
+/* Marca: CIEPS azul e INT vermelho */
+.marca h2 {
+    color: #073477 !important;
+}
+
+.marca h2 span {
+    color: #d93636 !important;
+}
+
+/* Barra superior branca; item selecionado em azul-claro */
+.topo-painel {
+    background: #ffffff !important;
+}
+
+.menu-superior {
+    background: #ffffff;
+}
+
+.menu-superior a {
+    background: transparent;
+    color: #26354a;
+    border-radius: 9px;
+}
+
+.menu-superior a:hover,
+.menu-superior a.ativo {
+    background: #eaf2fc !important;
+    color: #1261ad !important;
+}
+
+/* Menu lateral branco em todos os painéis */
+.sidebar {
+    background: #ffffff !important;
+    border-right: 1px solid #e5eaf2 !important;
+    box-shadow: 2px 0 12px rgba(22, 49, 88, 0.05) !important;
+}
+
+.sidebar h2,
+.identificacao-sidebar h2 {
+    color: #073477 !important;
+}
+
+.sidebar .tipo,
+.identificacao-sidebar p {
+    color: #748197 !important;
+}
+
+.sidebar nav a,
+.sidebar .sair {
+    color: #26354a !important;
+    background: transparent;
+}
+
+.sidebar nav a:hover,
+.sidebar .sair:hover {
+    color: #1261ad !important;
+    background: #f3f7fc !important;
+}
+
+.sidebar nav a.ativo {
+    color: #1261ad !important;
+    background: #eaf2fc !important;
+    box-shadow: none !important;
+    font-weight: 700;
+}
+
+.sidebar .sair {
+    border-top-color: #e5eaf2 !important;
+    color: #d93636 !important;
+}
+
+/* Cores das áreas na tela inicial: esporte, cultura, biblioteca,
+   cantina e ciência */
+.card-esporte {
+    background: #e3f0ff !important;
+    color: #17599b !important;
+    border-top: 4px solid #2878c8 !important;
+}
+
+.card-cultura {
+    background: #fde8e8 !important;
+    color: #ad3434 !important;
+    border-top: 4px solid #d94a4a !important;
+}
+
+.card-biblioteca {
+    background: #fff0e2 !important;
+    color: #a85a19 !important;
+    border-top: 4px solid #ed9845 !important;
+}
+
+.card-cantina {
+    background: #fff7d8 !important;
+    color: #8a6a0a !important;
+    border-top: 4px solid #e5bd32 !important;
+}
+
+.card-ciencia {
+    background: #efe8fc !important;
+    color: #6746a5 !important;
+    border-top: 4px solid #8b68c9 !important;
+}
+
+.card-atividade h3,
+.card-atividade p {
+    color: inherit !important;
+}
+
+/* O bloco de saudação permanece neutro, sem fundo azul */
+.conteudo .banner-boas-vindas {
+    background: #f7f9fc !important;
+    color: #26354a !important;
+    border: 1px solid #e5eaf2;
+    box-shadow: none;
+}
+
+.conteudo .banner-boas-vindas h1,
+.conteudo .banner-boas-vindas h2 {
+    color: #073477 !important;
+}
+
+.conteudo .banner-boas-vindas p {
+    color: #748197 !important;
+}
+
+.conteudo .banner-boas-vindas::after {
+    border-color: rgba(7, 52, 119, 0.06);
+}
+
+/* O cabeçalho fixo não pode cobrir o topo do menu do professor */
+.painel-professor {
+    display: block !important;
+    padding-top: 75px;
+}
+
+.painel-professor .topo-painel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+}
+
+.painel-professor .sidebar {
+    top: 75px;
+    height: calc(100vh - 75px);
+}
+
+.painel-professor .conteudo {
+    width: calc(100% - 255px);
+    margin-left: 255px;
+    padding-top: 30px;
+}
+
+@media (max-width: 900px) {
+    .painel-professor .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .painel-professor .conteudo {
+        width: calc(100% - 220px);
+        margin-left: 220px;
+    }
+}
+
+@media (max-width: 650px) {
+    .painel-professor {
+        padding-top: 0;
+    }
+
+    .painel-professor .topo-painel {
+        position: relative;
+        height: auto;
+        min-height: 70px;
+        padding: 12px 16px;
+        flex-wrap: wrap;
+    }
+
+    .painel-professor .sidebar {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+    }
+
+    .painel-professor .conteudo {
+        width: 100%;
+        margin-left: 0;
+        padding: 18px 13px;
+    }
+}
+
+
+/* =====================================================
+   AJUSTES DE IDENTIDADE — CABEÇALHO E FAIXAS DAS ÁREAS
+===================================================== */
+.painel-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    min-height: 76px;
+    height: 76px;
+    padding: 0 5.5%;
+    background: #fff;
+    border-bottom: 1px solid #e8edf3;
+    box-shadow: 0 2px 10px rgba(23, 55, 88, .05);
+}
+.painel-header .inicio-marca { text-decoration: none; }
+.painel-header .inicio-logo {
+    width: 46px;
+    height: 46px;
+    padding: 3px;
+    background: transparent;
+    border-radius: 0;
+}
+.painel-header .inicio-logo img {
+    width: 100%; height: 100%; object-fit: contain; display: block;
+}
+.painel-header .inicio-marca-texto h1 {
+    margin: 0; color: #0877a8; font-size: 21px; font-weight: 800;
+}
+.painel-header .inicio-marca-texto h1 span { color: #d64b48; }
+.painel-header .inicio-marca-texto small {
+    display: block; margin-top: 3px; color: #718399;
+    font-size: 9px; letter-spacing: 1px;
+}
+.painel-header .painel-menu-superior { gap: 30px; }
+.painel-header .painel-menu-superior a {
+    color: #17476d; text-decoration: none; font-weight: 600;
+    padding: 10px 13px; border-radius: 9px;
+}
+.painel-header .painel-menu-superior a:hover,
+.painel-header .painel-menu-superior a.ativo {
+    color: #0877a8; background: #eaf2fc;
+}
+.painel-aluno, .painel-professor, .painel-admin {
+    padding-top: 76px !important;
+}
+.painel-aluno .sidebar, .painel-professor .sidebar, .painel-admin .sidebar {
+    top: 76px !important; height: calc(100vh - 76px) !important;
+}
+.painel-aluno .conteudo, .painel-professor .conteudo, .painel-admin .conteudo {
+    padding-top: 28px;
+}
+
+/* Retângulo de identificação da área: título, frase e cor temática */
+.conteudo .cabecalho-area {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 112px;
+    margin: 0 0 25px;
+    padding: 22px 26px;
+    border: 0;
+    border-left: 6px solid var(--cor-area, #2878c8);
+    border-radius: 12px;
+    background: var(--fundo-area, #e3f0ff);
+    box-shadow: 0 4px 14px rgba(22, 49, 88, .045);
+}
+.conteudo .cabecalho-area h1,
+.conteudo .cabecalho-area h2 {
+    margin: 0 0 5px;
+    color: var(--texto-area, #17599b);
+    font-size: 25px;
+    font-weight: 800;
+}
+.conteudo .cabecalho-area p {
+    margin: 0;
+    color: #53657b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.conteudo .cabecalho-area .icone-cabecalho {
+    display: flex; align-items: center; justify-content: center;
+    flex: 0 0 54px; width: 54px; height: 54px;
+    border-radius: 12px; background: rgba(255,255,255,.75);
+    font-size: 27px;
+}
+.area#esporte .cabecalho-area, .area#turmas .cabecalho-area {
+    --cor-area:#2878c8; --fundo-area:#e3f0ff; --texto-area:#17599b;
+}
+.area#cultura .cabecalho-area, .area#materias .cabecalho-area {
+    --cor-area:#d94a4a; --fundo-area:#fde8e8; --texto-area:#ad3434;
+}
+.area#biblioteca .cabecalho-area, .area#perfil .cabecalho-area {
+    --cor-area:#ed9845; --fundo-area:#fff0e2; --texto-area:#a85a19;
+}
+.area#cantina .cabecalho-area, .area#agendamentos .cabecalho-area {
+    --cor-area:#e5bd32; --fundo-area:#fff7d8; --texto-area:#8a6a0a;
+}
+.area#ciencia .cabecalho-area {
+    --cor-area:#8b68c9; --fundo-area:#efe8fc; --texto-area:#6746a5;
+}
+
+/* Início administrativo: painel de gerenciamento em cartões coloridos */
+.painel-admin .painel-inicio { margin-top: 25px; }
+.painel-admin .painel-inicio .titulo-secao {
+    margin: 0 0 7px; color: #073477; font-size: 24px;
+}
+.painel-admin .descricao-painel {
+    margin: 0 0 22px; color: #748197; line-height: 1.55;
+}
+.painel-admin .grade-atividades {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+.painel-admin .card-atividade {
+    min-height: 150px; padding: 20px; border-radius: 13px;
+    text-decoration: none; border: 1px solid rgba(20,45,80,.06);
+    box-shadow: 0 4px 14px rgba(22,49,88,.045);
+}
+.painel-admin .card-atividade:hover { transform: translateY(-3px); }
+.painel-admin .resumo-gerencial {
+    display: grid; grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 14px; margin-top: 23px;
+}
+.painel-admin .resumo-gerencial > div {
+    display: flex; flex-direction: column; gap: 5px;
+    padding: 17px 19px; background: #fff; border: 1px solid #e5eaf2;
+    border-radius: 11px;
+}
+.painel-admin .resumo-gerencial strong { color: #073477; font-size: 25px; }
+.painel-admin .resumo-gerencial span { color: #748197; font-size: 12px; }
+
+@media (max-width: 900px) {
+    .painel-admin .grade-atividades { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .painel-admin .resumo-gerencial { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 650px) {
+    .painel-header {
+        position: relative; height: auto; min-height: 76px;
+        padding: 12px 16px; flex-wrap: wrap;
+    }
+    .painel-aluno, .painel-professor, .painel-admin { padding-top: 0 !important; }
+    .painel-aluno .sidebar, .painel-professor .sidebar, .painel-admin .sidebar {
+        top: auto !important; height: auto !important;
+    }
+    .painel-header .painel-menu-superior { gap: 6px; }
+    .painel-header .painel-menu-superior a { padding: 8px; font-size: 13px; }
+    .conteudo .cabecalho-area { padding: 17px; min-height: 95px; }
+    .conteudo .cabecalho-area h1 { font-size: 21px; }
+    .painel-admin .grade-atividades,
+    .painel-admin .resumo-gerencial { grid-template-columns: 1fr; }
+}
+
+
+/* ==========================================
+   AJUSTES FINAIS — AVISOS E PERMISSÕES
+========================================== */
+
+.titulo-permissoes {
+    margin-top: 42px !important;
+    padding-top: 8px;
+}
+
+.lista-professores-permissoes {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.professor-permissao-item {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.8fr) minmax(0, 2fr);
+    align-items: center;
+    gap: 16px;
+    padding: 12px 15px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.professor-permissao-identificacao {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.professor-permissao-identificacao strong {
+    color: var(--azul-escuro);
+    font-size: 14px;
+}
+
+.professor-permissao-identificacao span {
+    color: var(--texto-suave);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.form-permissoes-compacto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 !important;
+}
+
+.opcoes-permissoes-compactas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px 13px;
+}
+
+.opcoes-permissoes-compactas label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.opcoes-permissoes-compactas input {
+    margin: 0;
+}
+
+.form-permissoes-compacto button,
+.form-marcar-analisada button {
+    width: auto !important;
+    min-width: 88px;
+    padding: 8px 13px !important;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+
+.form-marcar-analisada {
+    margin-top: 14px !important;
+}
+
+.form-marcar-analisada button {
+    background: #eaf2fc !important;
+    color: var(--azul-escuro) !important;
+    border: 1px solid #cbdcf2 !important;
+}
+
+.painel-avisos-aluno {
+    margin-top: 28px;
+    padding: 24px;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    background: #fff;
+}
+
+.titulo-avisos-aluno {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.titulo-avisos-aluno h2 {
+    margin: 5px 0 3px;
+}
+
+.titulo-avisos-aluno p {
+    margin: 0;
+}
+
+.etiqueta-avisos {
+    color: var(--azul-principal);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.icone-avisos-aluno {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--azul-claro);
+    font-size: 25px;
+}
+
+.lista-avisos-aluno {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+}
+
+.aviso-aluno {
+    padding: 16px;
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--azul-principal);
+    border-radius: 10px;
+    background: #fbfdff;
+}
+
+.aviso-aluno h3 {
+    margin: 10px 0 5px;
+}
+
+.aviso-aluno p {
+    margin: 0;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.aviso-aluno-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.aviso-aluno-topo time {
+    color: var(--texto-suave);
+    font-size: 11px;
+}
+
+.aviso-area {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: var(--azul-claro);
+    color: var(--azul-escuro);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.aviso-area-esporte { background: #e5f0ff; color: #1261ad; }
+.aviso-area-cultura { background: #fdeaea; color: #bd3434; }
+.aviso-area-biblioteca { background: #fff0e2; color: #b96719; }
+.aviso-area-cantina { background: #fff8d9; color: #8b7011; }
+.aviso-area-ciencia { background: #f0eaff; color: #704bb0; }
+.aviso-area-ensino { background: #e8f3ee; color: #28744f; }
+
+.sem-avisos-aluno {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 17px;
+    border-radius: 10px;
+    background: #f7f9fc;
+}
+
+.sem-avisos-aluno span { font-size: 25px; }
+.sem-avisos-aluno p { margin: 0; }
+
+@media (max-width: 850px) {
+    .professor-permissao-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .form-permissoes-compacto {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* =====================================================
+   AVISOS DO ALUNO — PROPORCOES DO PROTOTIPO (PAGINA 2)
+===================================================== */
+.painel-aluno .painel-avisos-aluno {
+    margin-top: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.painel-aluno .titulo-avisos-aluno {
+    margin: 0 0 17px;
+    padding: 0 3px;
+    align-items: flex-end;
+}
+
+.painel-aluno .titulo-avisos-aluno h2 {
+    margin: 0;
+    color: #17476d;
+    font-size: clamp(20px, 2vw, 25px);
+    font-weight: 800;
+}
+
+.painel-aluno .titulo-avisos-aluno p {
+    margin: 4px 0 0;
+    color: #637b94;
+    font-size: 14px;
+}
+
+.painel-aluno .etiqueta-avisos {
+    display: none;
+}
+
+.painel-aluno .icone-avisos-aluno {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #eaf0ff;
+    color: #145783;
+    font-size: 21px;
+}
+
+.painel-aluno .lista-avisos-aluno {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+.painel-aluno .aviso-aluno {
+    min-width: 0;
+    min-height: 160px;
+    padding: 17px 18px 19px;
+    border: 0;
+    border-left: 0;
+    border-radius: 20px;
+    background: #dfe7fb;
+    box-shadow: 0 3px 10px rgba(31, 69, 120, .06);
+    display: flex;
+    flex-direction: column;
+}
+
+.painel-aluno .aviso-aluno:nth-child(3n + 2) { background: #e9edfb; }
+.painel-aluno .aviso-aluno:nth-child(3n + 3) { background: #fff4d6; }
+
+.painel-aluno .aviso-aluno-topo {
+    margin-bottom: 9px;
+    flex-wrap: wrap;
+}
+
+.painel-aluno .aviso-area {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    letter-spacing: .2px;
+    text-transform: uppercase;
+}
+
+.painel-aluno .aviso-aluno-topo time {
+    color: #61758f;
+    font-size: 11px;
+}
+
+.painel-aluno .aviso-aluno h3 {
+    margin: 0 0 8px;
+    color: #17476d;
+    font-size: 17px;
+    line-height: 1.35;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.painel-aluno .aviso-aluno p {
+    margin: 0;
+    color: #365b7d;
+    font-size: 14px;
+    line-height: 1.55;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.painel-aluno .sem-avisos-aluno {
+    padding: 22px 24px;
+    border: 0;
+    border-radius: 18px;
+    background: #e8eefc;
+    color: #17476d;
+}
+
+.painel-aluno .sem-avisos-aluno p { color: #365b7d; }
+
+/* Aviso de sucesso no painel administrativo: discreto e temporario. */
+.painel-admin #mensagens-globais {
+    position: relative;
+    z-index: 5;
+    margin: 0 0 18px;
+    padding: 0;
+}
+
+.painel-admin #mensagens-globais .mensagem {
+    margin: 0 0 8px;
+    padding: 12px 17px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(25, 55, 90, .07);
+    font-size: 14px;
+}
+
+.painel-admin #mensagens-globais.mensagens-ocultando {
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: opacity .35s ease, transform .35s ease;
+}
+
+@media (max-width: 1050px) {
+    .painel-aluno .lista-avisos-aluno { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+    .painel-aluno .lista-avisos-aluno { grid-template-columns: 1fr; gap: 12px; }
+    .painel-aluno .aviso-aluno { min-height: 0; padding: 16px; }
+    .painel-aluno .titulo-avisos-aluno { align-items: center; }
+}
+
+/* Agendamentos do professor: formulário e lista no padrão dos cartões do CIEPS */
+.painel-professor #agendamentos .formulario-sugestao {
+    max-width: 760px;
+    margin: 20px 0 30px;
+    padding: 24px;
+    background: #f3f6ff;
+    border: 1px solid #dce5fb;
+    border-radius: 22px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+}
+.painel-professor #agendamentos .formulario-sugestao h3,
+.painel-professor #agendamentos .formulario-sugestao textarea,
+.painel-professor #agendamentos .formulario-sugestao button,
+.painel-professor #agendamentos .formulario-sugestao p {
+    grid-column: 1 / -1;
+}
+.painel-professor #agendamentos .formulario-sugestao label {
+    color: #073477;
+    font-weight: 700;
+    align-self: end;
+}
+.painel-professor #agendamentos .formulario-sugestao input,
+.painel-professor #agendamentos .formulario-sugestao textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #cbd8f3;
+    border-radius: 12px;
+    background: #fff;
+    color: #173f70;
+    font: inherit;
+}
+.painel-professor #agendamentos .formulario-sugestao button {
+    justify-self: start;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 24px;
+    background: #087c91;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.painel-professor #agendamentos .tabela-responsiva {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 16px;
+}
+.painel-professor #agendamentos .tabela-painel {
+    width: 100%;
+    border-collapse: collapse;
+    background: #f3f6ff;
+    color: #073477;
+}
+.painel-professor #agendamentos .tabela-painel th,
+.painel-professor #agendamentos .tabela-painel td {
+    padding: 13px 15px;
+    border-bottom: 1px solid #dce5fb;
+    text-align: left;
+}
+.painel-professor #agendamentos .tabela-painel th {
+    background: #dce6ff;
+}
+@media (max-width: 650px) {
+    .painel-professor #agendamentos .formulario-sugestao {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+    .painel-professor #agendamentos .formulario-sugestao > * {
+        grid-column: 1;
+    }
+}
+
+/* =========================================================
+   AJUSTES VISUAIS — IDENTIDADE CIEPS INT
+========================================================= */
+
+/* Cabeçalho da página inicial fixo */
+.pagina-inicial .inicio-topo {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100%;
+    height: 86px !important;
+    min-height: 86px !important;
+    z-index: 1000 !important;
+    box-shadow: 0 3px 14px rgba(7, 52, 119, .10);
+}
+
+.pagina-inicial {
+    padding-top: 86px !important;
+}
+
+/* Logo do rodapé: CIEPS azul e INT vermelho */
+.pagina-inicial .rodape-identidade strong {
+    color: #0877A8 !important;
+}
+
+.pagina-inicial .rodape-identidade strong span {
+    color: #D64040 !important;
+}
+
+/* Botão Acessar vermelho */
+.pagina-inicial .inicio-menu .botao-entrar {
+    background: #D64040 !important;
+    border: 1px solid #D64040 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 5px 14px rgba(214, 64, 64, .20);
+}
+
+.pagina-inicial .inicio-menu .botao-entrar:hover {
+    background: #B92F35 !important;
+    border-color: #B92F35 !important;
+    color: #FFFFFF !important;
+}
+
+/* Degradê azul da página inicial */
+.pagina-inicial .inicio-hero {
+    background-color: #073477 !important;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(3, 25, 66, .97) 0%,
+            rgba(5, 47, 111, .90) 34%,
+            rgba(9, 75, 151, .68) 66%,
+            rgba(12, 91, 174, .24) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(3, 25, 66, .28) 0%,
+            transparent 45%
+        ),
+        url("../img/banner-escola.png") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Cabeçalhos dos painéis com a mesma altura da página inicial */
+.painel-aluno .painel-header,
+.painel-professor .painel-header,
+.painel-admin .painel-header {
+    height: 86px !important;
+    min-height: 86px !important;
+    padding: 0 8% !important;
+}
+
+.painel-aluno,
+.painel-professor,
+.painel-admin {
+    padding-top: 86px !important;
+}
+
+.painel-aluno .sidebar,
+.painel-professor .sidebar,
+.painel-admin .sidebar {
+    top: 86px !important;
+    height: calc(100vh - 86px) !important;
+}
+
+.painel-header .inicio-logo {
+    width: 48px !important;
+    height: 48px !important;
+}
+
+.painel-header .inicio-marca-texto h1 {
+    font-size: 22px !important;
+}
+
+.painel-header .painel-menu-superior a {
+    font-size: 15px !important;
+}
+
+/* Transição dos itens selecionados */
+.sidebar nav a.ativo {
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+/* Esporte — azul */
+.painel-aluno .sidebar nav a[data-area="esporte"].ativo,
+.painel-professor .sidebar nav a[data-area="esporte"].ativo,
+.painel-admin .sidebar nav a[data-area="esporte"].ativo {
+    background: #E3F0FF !important;
+    color: #17599B !important;
+    border-left: 4px solid #2878C8 !important;
+}
+
+/* Cultura — vermelho */
+.painel-aluno .sidebar nav a[data-area="cultura"].ativo,
+.painel-admin .sidebar nav a[data-area="cultura"].ativo {
+    background: #FDE8E8 !important;
+    color: #AD3434 !important;
+    border-left: 4px solid #D94A4A !important;
+}
+
+/* Biblioteca — laranja */
+.painel-aluno .sidebar nav a[data-area="biblioteca"].ativo,
+.painel-admin .sidebar nav a[data-area="biblioteca"].ativo {
+    background: #FFF0E2 !important;
+    color: #A85A19 !important;
+    border-left: 4px solid #ED9845 !important;
+}
+
+/* Cantina — amarelo */
+.painel-aluno .sidebar nav a[data-area="cantina"].ativo,
+.painel-admin .sidebar nav a[data-area="cantina"].ativo {
+    background: #FFF7D8 !important;
+    color: #8A6A0A !important;
+    border-left: 4px solid #E5BD32 !important;
+}
+
+/* Ciência — roxo */
+.painel-aluno .sidebar nav a[data-area="ciencia"].ativo,
+.painel-admin .sidebar nav a[data-area="ciencia"].ativo {
+    background: #EFE8FC !important;
+    color: #6746A5 !important;
+    border-left: 4px solid #8B68C9 !important;
+}
+
+/* Outras opções selecionadas — azul institucional */
+.sidebar nav a.ativo:not([data-area="esporte"]):not([data-area="cultura"]):not([data-area="biblioteca"]):not([data-area="cantina"]):not([data-area="ciencia"]) {
+    background: #EAF2FC !important;
+    color: #073477 !important;
+    border-left: 4px solid #1261AD !important;
+}
+
+/* =====================================================
+   AJUSTES FINAIS — PADRONIZAÇÃO VISUAL CIEPS INT
+===================================================== */
+
+/* 1. Cabeçalhos dos painéis iguais ao cabeçalho inicial */
+.painel-header {
+    height: 86px !important;
+    min-height: 86px !important;
+    padding: 0 7% !important;
+}
+
+.painel-header .inicio-marca {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+}
+
+.painel-header .inicio-logo {
+    width: 64px !important;
+    height: 64px !important;
+    min-width: 64px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.painel-header .inicio-logo img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+}
+
+.painel-header .inicio-marca-texto h1 {
+    margin: 0 !important;
+    font-size: 25px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.8px !important;
+    color: #0877A8 !important;
+}
+
+.painel-header .inicio-marca-texto h1 span {
+    color: #D64B48 !important;
+}
+
+.painel-header .inicio-marca-texto small {
+    display: block !important;
+    margin-top: 4px !important;
+    font-size: 10px !important;
+    letter-spacing: 1.3px !important;
+    color: #718399 !important;
+}
+
+.painel-aluno,
+.painel-professor,
+.painel-admin {
+    padding-top: 86px !important;
+}
+
+.painel-aluno .sidebar,
+.painel-professor .sidebar,
+.painel-admin .sidebar {
+    top: 86px !important;
+    height: calc(100vh - 86px) !important;
+}
+
+/* 2. Degradê da página inicial: azul mais claro */
+.pagina-inicial .inicio-hero {
+    background-color: #2878B8 !important;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(7, 52, 119, .76) 0%,
+            rgba(13, 83, 153, .57) 35%,
+            rgba(37, 119, 185, .34) 68%,
+            rgba(75, 153, 207, .12) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(7, 52, 119, .16),
+            transparent 45%
+        ),
+        url("../img/banner-escola.png") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Mantém a logo oficial visível no cabeçalho */
+.pagina-inicial .inicio-logo {
+    width: 64px !important;
+    height: 64px !important;
+    min-width: 64px !important;
+    background: transparent !important;
+}
+
+/* 3. Rodapé amarelo suave */
+.pagina-inicial .inicio-rodape {
+    background: #FFF3C4 !important;
+    color: #073477 !important;
+    border-top: 1px solid #F0D98B;
+}
+
+.pagina-inicial .inicio-rodape h2,
+.pagina-inicial .inicio-rodape p,
+.pagina-inicial .inicio-rodape strong {
+    color: #073477 !important;
+}
+
+.pagina-inicial .inicio-rodape a {
+    color: #A66B12 !important;
+}
+
+.pagina-inicial .inicio-rodape a:hover {
+    color: #073477 !important;
+}
+
+/* 4. Avisos na página inicial do aluno */
+.painel-aluno .painel-avisos-aluno {
+    margin-top: 32px !important;
+}
+
+.painel-aluno .lista-avisos-aluno {
+    gap: 20px !important;
+}
+
+.painel-aluno .aviso-aluno {
+    position: relative;
+    min-height: 170px !important;
+    padding: 21px !important;
+    border: 1px solid #DCE7F5 !important;
+    border-left: 5px solid #2878C8 !important;
+    border-radius: 14px !important;
+    background: linear-gradient(135deg, #FFFFFF, #F0F6FF) !important;
+    box-shadow: 0 5px 16px rgba(7, 52, 119, .07) !important;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.painel-aluno .aviso-aluno:nth-child(3n + 2) {
+    background: linear-gradient(135deg, #FFFFFF, #FFF4E9) !important;
+    border-left-color: #ED9845 !important;
+}
+
+.painel-aluno .aviso-aluno:nth-child(3n + 3) {
+    background: linear-gradient(135deg, #FFFFFF, #FFF9E5) !important;
+    border-left-color: #E5BD32 !important;
+}
+
+.painel-aluno .aviso-aluno:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(7, 52, 119, .11) !important;
+}
+
+.painel-aluno .aviso-aluno h3 {
+    color: #073477 !important;
+    font-size: 17px !important;
+}
+
+.painel-aluno .aviso-aluno p {
+    color: #435D7A !important;
+    line-height: 1.6 !important;
+}
+
+/* 5. Sugestões da Biblioteca e da Cantina ocupam o espaço disponível */
+.painel-aluno #biblioteca .formulario-sugestao,
+.painel-aluno #cantina .formulario-sugestao {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+}
+
+.painel-aluno #biblioteca .formulario-sugestao input,
+.painel-aluno #biblioteca .formulario-sugestao textarea,
+.painel-aluno #cantina .formulario-sugestao input,
+.painel-aluno #cantina .formulario-sugestao textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.painel-aluno #biblioteca .cartao-conteudo,
+.painel-aluno #cantina .cartao-conteudo {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* 6. Cores dos itens Início e Meus dados na barra lateral */
+.painel-aluno .sidebar nav a[data-area="inicio"].ativo,
+.painel-professor .sidebar nav a[data-area="inicio"].ativo,
+.painel-admin .sidebar nav a[data-area="inicio"].ativo {
+    background: #EAF2FC !important;
+    color: #073477 !important;
+    border-left: 4px solid #1261AD !important;
+}
+
+.painel-aluno .sidebar nav a[data-area="meus-dados"].ativo,
+.painel-professor .sidebar nav a[data-area="meus-dados"].ativo,
+.painel-admin .sidebar nav a[data-area="meus-dados"].ativo {
+    background: #EAF2FC !important;
+    color: #073477 !important;
+    border-left: 4px solid #1261AD !important;
+}
+
+/* Rodapé em lilás */
+.pagina-inicial .inicio-rodape {
+    background: #C9B5E8 !important;
+    color: #30204D !important;
+    border-top: 1px solid #B59AD9 !important;
+}
+
+.pagina-inicial .inicio-rodape h2,
+.pagina-inicial .inicio-rodape p,
+.pagina-inicial .inicio-rodape strong {
+    color: #30204D !important;
+}
+
+.pagina-inicial .inicio-rodape a {
+    color: #49316F !important;
+}
+
+.pagina-inicial .inicio-rodape a:hover {
+    color: #073477 !important;
+}
+
+/* RODAPÉ — ROXO ESCURO */
+.pagina-inicial .inicio-rodape {
+    background: #594078 !important;
+    color: #FFFFFF !important;
+    border-top: 1px solid #493263 !important;
+}
+
+.pagina-inicial .inicio-rodape h2,
+.pagina-inicial .inicio-rodape h3,
+.pagina-inicial .inicio-rodape p,
+.pagina-inicial .inicio-rodape strong {
+    color: #FFFFFF !important;
+}
+
+.pagina-inicial .inicio-rodape a {
+    color: #F0DFFF !important;
+    font-weight: 600;
+}
+
+.pagina-inicial .inicio-rodape a:hover {
+    color: #FFFFFF !important;
+    text-decoration: underline;
+}
+
+/* =====================================================
+   BARRA LATERAL — TODOS OS PAINÉIS
+===================================================== */
+
+/* Fundo da barra lateral */
+.painel-aluno .sidebar,
+.painel-professor .sidebar,
+.painel-admin .sidebar {
+    background: #F0F5FC !important;
+    border-right: 1px solid #DCE7F5 !important;
+}
+
+/* Itens do menu */
+.painel-aluno .sidebar nav a,
+.painel-professor .sidebar nav a,
+.painel-admin .sidebar nav a {
+    color: #35516F !important;
+    border-left: 4px solid transparent !important;
+    border-radius: 0 9px 9px 0 !important;
+    transition: .2s ease !important;
+}
+
+/* Ao passar o mouse */
+.painel-aluno .sidebar nav a:hover,
+.painel-professor .sidebar nav a:hover,
+.painel-admin .sidebar nav a:hover {
+    background: #E1EBF8 !important;
+    color: #073477 !important;
+}
+
+/* Início — azul */
+.painel-aluno .sidebar nav a[data-area="inicio"].ativo,
+.painel-professor .sidebar nav a[data-area="inicio"].ativo,
+.painel-admin .sidebar nav a[data-area="inicio"].ativo {
+    background: #DCEBFC !important;
+    color: #073477 !important;
+    border-left-color: #1261AD !important;
+}
+
+/* Meus dados — azul */
+.painel-aluno .sidebar nav a[data-area="meus-dados"].ativo,
+.painel-professor .sidebar nav a[data-area="meus-dados"].ativo,
+.painel-admin .sidebar nav a[data-area="meus-dados"].ativo {
+    background: #DCEBFC !important;
+    color: #073477 !important;
+    border-left-color: #1261AD !important;
+}
+
+/* Esporte — azul */
+.sidebar nav a[data-area="esporte"].ativo {
+    background: #DCEBFC !important;
+    color: #17599B !important;
+    border-left-color: #2878C8 !important;
+}
+
+/* Cultura — vermelho */
+.sidebar nav a[data-area="cultura"].ativo {
+    background: #FDE4E4 !important;
+    color: #963333 !important;
+    border-left-color: #D94A4A !important;
+}
+
+/* Biblioteca — laranja */
+.sidebar nav a[data-area="biblioteca"].ativo {
+    background: #FFEAD8 !important;
+    color: #914A13 !important;
+    border-left-color: #ED9845 !important;
+}
+
+/* Cantina — amarelo */
+.sidebar nav a[data-area="cantina"].ativo {
+    background: #FFF2C4 !important;
+    color: #795B08 !important;
+    border-left-color: #D5A91D !important;
+}
+
+/* Ciência — roxo */
+.sidebar nav a[data-area="ciencia"].ativo {
+    background: #E9DDF8 !important;
+    color: #563783 !important;
+    border-left-color: #8055B5 !important;
+}
+
+/* Demais áreas administrativas e do professor — azul */
+.painel-aluno .sidebar nav a.ativo:not([data-area="inicio"]):not([data-area="meus-dados"]):not([data-area="esporte"]):not([data-area="cultura"]):not([data-area="biblioteca"]):not([data-area="cantina"]):not([data-area="ciencia"]),
+.painel-professor .sidebar nav a.ativo:not([data-area="inicio"]):not([data-area="meus-dados"]):not([data-area="esporte"]):not([data-area="cultura"]):not([data-area="biblioteca"]):not([data-area="cantina"]):not([data-area="ciencia"]),
+.painel-admin .sidebar nav a.ativo:not([data-area="inicio"]):not([data-area="meus-dados"]):not([data-area="esporte"]):not([data-area="cultura"]):not([data-area="biblioteca"]):not([data-area="cantina"]):not([data-area="ciencia"]) {
+    background: #DCEBFC !important;
+    color: #073477 !important;
+    border-left-color: #1261AD !important;
+}
+
+/* INÍCIO — CINZA */
+.painel-aluno .sidebar nav a.ativo[data-area="inicio"],
+.painel-professor .sidebar nav a.ativo[data-area="inicio"],
+.painel-admin .sidebar nav a.ativo[data-area="inicio"] {
+    background: #E8E8E8 !important;
+    color: #454545 !important;
+    border-left: 4px solid #929292 !important;
+}
+
+/* DADOS / MEU PERFIL — VERDE */
+.painel-aluno .sidebar nav a.ativo[data-area="dados"],
+.painel-professor .sidebar nav a.ativo[data-area="dados"],
+.painel-admin .sidebar nav a.ativo[data-area="dados"],
+.painel-aluno .sidebar nav a.ativo[data-area="meus-dados"],
+.painel-professor .sidebar nav a.ativo[data-area="meus-dados"],
+.painel-admin .sidebar nav a.ativo[data-area="meus-dados"],
+.painel-aluno .sidebar nav a.ativo[data-area="perfil"],
+.painel-professor .sidebar nav a.ativo[data-area="perfil"],
+.painel-admin .sidebar nav a.ativo[data-area="perfil"] {
+    background: #E1F1E5 !important;
+    color: #28643B !important;
+    border-left: 4px solid #55A66B !important;
+}
+
+/* =====================================================
+   CORES DOS MENUS LATERAIS — TRÊS PAINÉIS
+===================================================== */
+
+/* INÍCIO — CINZA */
+body.painel-aluno .sidebar nav a[data-area="inicio"].ativo,
+body.painel-professor .sidebar nav a[data-area="inicio"].ativo,
+body.painel-admin .sidebar nav a[data-area="inicio"].ativo {
+    background: #E8E8E8 !important;
+    color: #454545 !important;
+    border-left: 4px solid #929292 !important;
+    box-shadow: none !important;
+}
+
+/* DADOS DO ALUNO — VERDE */
+body.painel-aluno .sidebar nav a[data-area="meus-dados"].ativo {
+    background: #E1F1E5 !important;
+    color: #28643B !important;
+    border-left: 4px solid #55A66B !important;
+    box-shadow: none !important;
+}
+
+/* PERFIL DO PROFESSOR — VERDE */
+body.painel-professor .sidebar nav a[data-area="perfil"].ativo {
+    background: #E1F1E5 !important;
+    color: #28643B !important;
+    border-left: 4px solid #55A66B !important;
+    box-shadow: none !important;
+}
+
+/* PERFIL DO ADMINISTRADOR — VERDE */
+body.painel-admin .sidebar nav a[data-area="meu-perfil"].ativo {
+    background: #E1F1E5 !important;
+    color: #28643B !important;
+    border-left: 4px solid #55A66B !important;
+    box-shadow: none !important;
+}
+
+/* ÍCONES ACOMPANHAM A COR DO TEXTO */
+.painel-aluno .sidebar nav a.ativo span,
+.painel-professor .sidebar nav a.ativo span,
+.painel-admin .sidebar nav a.ativo span {
+    color: inherit !important;
+}
+

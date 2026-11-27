@@ -1,0 +1,774 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel do Aluno | CIEPS INT</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/painel.css') }}">
+</head>
+
+<body class="painel-aluno">
+
+    <!-- CABEÇALHO SUPERIOR -->
+    <header class="inicio-topo painel-header">
+        <a href="{{ url_for('inicio') }}" class="inicio-marca">
+            <div class="inicio-logo">
+                <img src="{{ url_for('static', filename='img/logo-cieps.png') }}" alt="Logo CIEPS INT">
+            </div>
+            <div class="inicio-marca-texto">
+                <h1>CIEPS <span>INT</span></h1>
+                <small>PLATAFORMA EDUCACIONAL</small>
+            </div>
+        </a>
+        <nav class="inicio-menu painel-menu-superior">
+            <a href="#inicio" data-area="inicio"><span>⌂</span> Início</a>
+            <a href="#meus-dados" data-area="meus-dados"><span>♙</span> Meu perfil</a>
+        </nav>
+    </header>
+
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+
+        <div class="identificacao-sidebar">
+            <h2>Área do aluno</h2>
+            <p class="tipo">Bem-vindo ao CIEPS INT</p>
+        </div>
+
+        <nav>
+
+            <a href="#inicio" data-area="inicio" class="ativo">
+                <span class="icone-menu">⌂</span>
+                Início
+            </a>
+
+            <a href="#meus-dados" data-area="meus-dados">
+                <span class="icone-menu">♙</span>
+                Meus dados
+            </a>
+
+            <a href="#esporte" data-area="esporte">
+                <span class="icone-menu">⚽</span>
+                Esporte
+            </a>
+
+            <a href="#cultura" data-area="cultura">
+                <span class="icone-menu">♬</span>
+                Cultura
+            </a>
+
+            <a href="#biblioteca" data-area="biblioteca">
+                <span class="icone-menu">▤</span>
+                Biblioteca
+            </a>
+
+            <a href="#cantina" data-area="cantina">
+                <span class="icone-menu">♨</span>
+                Cantina
+            </a>
+
+            <a href="#ciencia" data-area="ciencia">
+                <span class="icone-menu">⚛</span>
+                Ciência
+            </a>
+
+        </nav>
+
+        <a class="sair" href="{{ url_for('sair') }}">
+            <span class="icone-menu">⇥</span>
+            Sair
+        </a>
+
+    </aside>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo">
+
+        <!-- INÍCIO -->
+        <section id="inicio" class="boas-vindas">
+
+            <div class="banner-boas-vindas">
+                <div>
+                    <h1>Olá, {{ aluno.nome }}!</h1>
+                    <h2>Que bom te ver por aqui!</h2>
+                    <p>
+                        Explore as áreas disponíveis e aproveite
+                        os recursos oferecidos pela sua escola.
+                    </p>
+                </div>
+            </div>
+
+            <div class="painel-inicio">
+
+                <h2 class="titulo-secao">Minhas atividades</h2>
+
+                <div class="grade-atividades">
+
+                    <a href="#esporte" data-area="esporte" class="card-atividade card-esporte">
+                        <span class="icone-atividade">🏃</span>
+                        <h3>Esporte</h3>
+                        <p>Atividades esportivas</p>
+                    </a>
+
+                    <a href="#cultura" data-area="cultura" class="card-atividade card-cultura">
+                        <span class="icone-atividade">🎭</span>
+                        <h3>Cultura</h3>
+                        <p>Arte e cultura escolar</p>
+                    </a>
+
+                    <a href="#biblioteca" data-area="biblioteca" class="card-atividade card-biblioteca">
+                        <span class="icone-atividade">📖</span>
+                        <h3>Biblioteca</h3>
+                        <p>Livros e empréstimos</p>
+                    </a>
+
+                    <a href="#ciencia" data-area="ciencia" class="card-atividade card-ciencia">
+                        <span class="icone-atividade">⚛</span>
+                        <h3>Ciência</h3>
+                        <p>Projetos científicos</p>
+                    </a>
+
+                    <a href="#cantina" data-area="cantina" class="card-atividade card-cantina">
+                        <span class="icone-atividade">🍎</span>
+                        <h3>Cantina</h3>
+                        <p>Produtos disponíveis</p>
+                    </a>
+
+                </div>
+
+                <section class="painel-avisos-aluno">
+                    <div class="titulo-avisos-aluno">
+                        <div>
+                            <span class="etiqueta-avisos">FIQUE POR DENTRO</span>
+                            <h2>Notícias e avisos</h2>
+                            <p>Confira os comunicados e as novidades da escola.</p>
+                        </div>
+                        <span class="icone-avisos-aluno">📢</span>
+                    </div>
+
+                    {% if avisos_aluno %}
+                        <div class="lista-avisos-aluno">
+                            {% for aviso in avisos_aluno %}
+                                <article class="aviso-aluno">
+                                    <div class="aviso-aluno-topo">
+                                        <span class="aviso-area aviso-area-{{ aviso.area }}">{{ aviso.area|capitalize }}</span>
+                                        <time>{{ aviso.data_publicacao.strftime('%d/%m/%Y') if aviso.data_publicacao else '' }}</time>
+                                    </div>
+                                    <h3>{{ aviso.titulo }}</h3>
+                                    <p>{{ aviso.mensagem }}</p>
+                                </article>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="sem-avisos-aluno">
+                            <span>📭</span>
+                            <p>Não há avisos publicados no momento. Quando a escola publicar novidades, elas aparecerão aqui.</p>
+                        </div>
+                    {% endif %}
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- MEUS DADOS -->
+        <section id="meus-dados" class="area">
+
+            <div class="cabecalho-area">
+                <span class="icone-cabecalho">♙</span>
+                <div>
+                    <h1>Meus dados</h1>
+                    <p>Consulte suas informações pessoais.</p>
+                </div>
+            </div>
+
+            <div class="cartao-conteudo">
+
+                <h2>Informações pessoais</h2>
+
+                <div class="grade-dados">
+
+                    <div class="item-dado">
+                        <span>Nome completo</span>
+                        <strong>{{ aluno.nome }}</strong>
+                    </div>
+
+                    <div class="item-dado">
+                        <span>E-mail</span>
+                        <strong>{{ aluno.email }}</strong>
+                    </div>
+
+                    <div class="item-dado">
+                        <span>Tipo de usuário</span>
+                        <strong>{{ aluno.tipo|capitalize }}</strong>
+                    </div>
+
+                    <div class="item-dado">
+                        <span>Código do usuário</span>
+                        <strong>{{ aluno.id }}</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ESPORTE -->
+        <section id="esporte" class="area">
+
+            <div class="cabecalho-area">
+                <span class="icone-cabecalho">⚽</span>
+                <div>
+                    <h1>Esporte</h1>
+                    <p>Acompanhe seu desempenho e fique por dentro dos próximos eventos.</p>
+                </div>
+            </div>
+
+            <!-- MEU DESEMPENHO -->
+            <div class="cartao-conteudo">
+
+                <h2>Meu desempenho</h2>
+
+                <p>
+                    Consulte seus resultados e acompanhe sua evolução nas atividades esportivas.
+                </p>
+
+                {% if desempenho_esportivo %}
+
+                    <div class="grade-espacos">
+
+                        {% for registro in desempenho_esportivo %}
+
+                            <article class="espaco-esportivo">
+
+                                <div class="icone-espaco">🏅</div>
+
+                                <span class="texto-apoio">
+                                    {{ registro.modalidade }}
+                                </span>
+
+                                <h3>{{ registro.atividade }}</h3>
+
+                                {% if registro.resultado %}
+                                    <p>
+                                        <strong>Resultado:</strong>
+                                        {{ registro.resultado }}
+                                    </p>
+                                {% endif %}
+
+                                {% if registro.observacoes %}
+                                    <p>{{ registro.observacoes }}</p>
+                                {% endif %}
+
+                                <p>
+                                    <strong>Data:</strong>
+                                    {{ registro.data_registro.strftime('%d/%m/%Y') if registro.data_registro else '—' }}
+                                </p>
+
+                                {% if registro.professor %}
+                                    <p>
+                                        <strong>Professor:</strong>
+                                        {{ registro.professor }}
+                                    </p>
+                                {% endif %}
+
+                            </article>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="mensagem-vazia">
+                        <span>📊</span>
+                        <h3>Nenhum desempenho registrado</h3>
+                        <p>
+                            Quando seus professores registrarem seus resultados,
+                            eles aparecerão aqui.
+                        </p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- PRÓXIMOS EVENTOS -->
+            <div class="cartao-conteudo">
+
+                <h2>Próximos eventos</h2>
+
+                <p>
+                    Confira os eventos esportivos programados pela escola.
+                </p>
+
+                {% if eventos_esportivos %}
+
+                    <div class="grade-espacos">
+
+                        {% for evento in eventos_esportivos %}
+
+                            <article class="espaco-esportivo">
+
+                                <div class="icone-espaco">🏆</div>
+
+                                <h3>{{ evento.titulo }}</h3>
+
+                                {% if evento.descricao %}
+                                    <p>{{ evento.descricao }}</p>
+                                {% endif %}
+
+                                <p>
+                                    <strong>Data:</strong>
+                                    {{ evento.data_evento.strftime('%d/%m/%Y') if evento.data_evento else '—' }}
+                                </p>
+
+                                {% if evento.horario %}
+                                    <p>
+                                        <strong>Horário:</strong>
+                                        {{ evento.horario }}
+                                    </p>
+                                {% endif %}
+
+                                <p>
+                                    <strong>Local:</strong>
+                                    {{ evento.local }}
+                                </p>
+
+                            </article>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="mensagem-vazia">
+                        <span>📅</span>
+                        <h3>Nenhum evento programado</h3>
+                        <p>
+                            Quando a escola cadastrar novos eventos esportivos,
+                            eles aparecerão aqui.
+                        </p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- ESPAÇOS ESPORTIVOS -->
+            <div class="cartao-conteudo">
+
+                <h2>Espaços esportivos</h2>
+
+                {% if espacos %}
+
+                    <div class="grade-espacos">
+
+                        {% for espaco in espacos %}
+
+                            <div class="espaco-esportivo">
+
+                                <div class="icone-espaco">🏟️</div>
+
+                                <h3>{{ espaco.nome }}</h3>
+
+                                <p>
+                                    <strong>Tipo:</strong>
+                                    {{ espaco.tipo }}
+                                </p>
+
+                                {% if espaco.descricao %}
+                                    <p>{{ espaco.descricao }}</p>
+                                {% endif %}
+
+                                {% if espaco.capacidade %}
+                                    <p>
+                                        <strong>Capacidade:</strong>
+                                        {{ espaco.capacidade }} pessoas
+                                    </p>
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="mensagem-vazia">
+                        <span>🏟️</span>
+                        <h3>Nenhum espaço disponível</h3>
+                        <p>Os espaços esportivos cadastrados pela escola aparecerão aqui.</p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- CULTURA -->
+        <section id="cultura" class="area">
+
+            <div class="cabecalho-area">
+                <span class="icone-cabecalho">🎭</span>
+                <div>
+                    <h1>Cultura</h1>
+                    <p>Descubra atividades e produções culturais.</p>
+                </div>
+            </div>
+
+            <div class="cartao-conteudo">
+
+                <h2>Área cultural</h2>
+
+                <div class="mensagem-vazia">
+                    <span>🎨</span>
+                    <h3>Explore a cultura escolar</h3>
+                    <p>
+                        Aqui ficarão disponíveis as atividades,
+                        publicações e projetos culturais da escola.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BIBLIOTECA -->
+        <section id="biblioteca" class="area">
+
+            <div class="cabecalho-area">
+                <span class="icone-cabecalho">📚</span>
+                <div>
+                    <h1>Biblioteca</h1>
+                    <p>Consulte seus empréstimos e conheça os livros disponíveis.</p>
+                </div>
+            </div>
+
+            <!-- MEUS EMPRÉSTIMOS -->
+            <div class="cartao-conteudo">
+
+                <h2>Meus empréstimos</h2>
+
+                {% if emprestimos %}
+
+                    <div class="grade-espacos">
+
+                        {% for item in emprestimos %}
+
+                            <div class="espaco-esportivo">
+
+                                <h3>{{ item.livro }}</h3>
+
+                                <p>
+                                    <strong>Retirada:</strong>
+                                    {{ item.data_emprestimo.strftime('%d/%m/%Y') if item.data_emprestimo else '—' }}
+                                </p>
+
+                                <p>
+                                    <strong>Devolução prevista:</strong>
+                                    {{ item.data_devolucao_prevista.strftime('%d/%m/%Y') if item.data_devolucao_prevista else '—' }}
+                                </p>
+
+                                <p>
+                                    <strong>Status:</strong>
+                                    {{ item.status|capitalize }}
+                                </p>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="mensagem-vazia">
+                        <span>📖</span>
+                        <h3>Você não possui empréstimos</h3>
+                        <p>Quando retirar um livro, as informações aparecerão aqui.</p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- LIVROS DISPONÍVEIS -->
+            <div class="cartao-conteudo">
+
+                <h2>Livros disponíveis</h2>
+
+                {% if livros %}
+
+                    <div class="grade-espacos">
+
+                        {% for livro in livros %}
+
+                            <div class="espaco-esportivo">
+
+                                <h3>{{ livro.titulo }}</h3>
+
+                                <p><strong>Autor:</strong> {{ livro.autor or 'Não informado' }}</p>
+
+                                <p><strong>Categoria:</strong> {{ livro.categoria or 'Geral' }}</p>
+
+                                <p><strong>Exemplares disponíveis:</strong> {{ livro.disponiveis }}</p>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="mensagem-vazia">
+                        <span>📚</span>
+                        <h3>Acervo em atualização</h3>
+                        <p>Os livros disponíveis serão exibidos aqui.</p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- SUGESTÃO DE LIVROS -->
+            <div class="cartao-conteudo">
+
+                <h2>Sugerir um livro</h2>
+
+                <p>
+                    Gostaria que a biblioteca tivesse algum livro?
+                    Envie sua sugestão para a escola.
+                </p>
+
+                <form
+                    class="formulario-area formulario-sugestao"
+                    action="{{ url_for('sugerir_livro') }}"
+                    method="POST"
+                >
+
+                    <label for="titulo_livro">Título do livro *</label>
+
+                    <input
+                        type="text"
+                        id="titulo_livro"
+                        name="titulo_livro"
+                        maxlength="180"
+                        placeholder="Digite o título do livro"
+                        required
+                    >
+
+                    <label for="autor_livro">Autor</label>
+
+                    <input
+                        type="text"
+                        id="autor_livro"
+                        name="autor"
+                        maxlength="150"
+                        placeholder="Nome do autor"
+                    >
+
+                    <label for="justificativa_livro">Justificativa</label>
+
+                    <textarea
+                        id="justificativa_livro"
+                        name="justificativa"
+                        rows="3"
+                        placeholder="Conte por que gostaria desse livro na biblioteca."
+                    ></textarea>
+
+                    <button type="submit">Enviar sugestão</button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- CANTINA -->
+        <section id="cantina" class="area">
+
+            <div class="cabecalho-area">
+                <span class="icone-cabecalho">🍎</span>
+                <div>
+                    <h1>Cantina</h1>
+                    <p>Confira o cardápio e os produtos disponíveis.</p>
+                </div>
+            </div>
+
+            <!-- CARDÁPIO SEMANAL -->
+           <div class="cartao-conteudo">
+                <h2>Cardápio semanal</h2>
+
+                {% if cardapio_semanal %}
+                    <div class="calendario-semanal">
+
+                        {% for dia in cardapio_semanal %}
+                            <article class="dia-cardapio">
+
+                                <div class="dia-cardapio-cabecalho">
+                                    <strong>
+                                        {{ ['Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira'][dia.data_cardapio.weekday()] }}
+                                    </strong>
+
+                                    <time>
+                                        {{ dia.data_cardapio.strftime('%d/%m/%Y') }}
+                                    </time>
+                                </div>
+
+                                <p>{{ dia.descricao }}</p>
+
+                            </article>
+                        {% endfor %}
+
+                    </div>
+                {% else %}
+                    <div class="mensagem-vazia">
+                        <span>🍎</span>
+                        <h3>Cardápio em atualização</h3>
+                        <p>O cardápio desta semana ainda não foi publicado.</p>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <!-- PRODUTOS DISPONÍVEIS -->
+            <div class="cartao-conteudo">
+
+                <h2>Produtos disponíveis</h2>
+
+                {% if produtos_cantina %}
+
+                    <div class="grade-espacos">
+
+                        {% for produto in produtos_cantina %}
+
+                            <article class="espaco-esportivo">
+
+                                <div class="icone-espaco">🍎</div>
+
+                                <h3>{{ produto.nome }}</h3>
+
+                                {% if produto.descricao %}
+                                    <p>{{ produto.descricao }}</p>
+                                {% endif %}
+
+                                <p>
+                                    <strong>Preço:</strong>
+                                    R$ {{ '%.2f'|format(produto.preco)|replace('.', ',') }}
+                                </p>
+
+                                <p>
+                                    <strong>Disponíveis:</strong>
+                                    {{ produto.quantidade }}
+                                </p>
+
+                            </article>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="mensagem-vazia">
+                        <span>🍎</span>
+                        <h3>Nenhum produto disponível</h3>
+                        <p>Os produtos cadastrados pela escola aparecerão aqui.</p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <!-- SUGESTÕES PARA A CANTINA -->
+            <div class="cartao-conteudo">
+
+                <h2>Sugestões para a cantina</h2>
+
+                <p>
+                    Compartilhe uma ideia para melhorar a alimentação escolar.
+                </p>
+
+                <form
+                    class="formulario-area formulario-sugestao"
+                    action="{{ url_for('sugerir_cantina') }}"
+                    method="POST"
+                >
+
+                    <label for="sugestao_cantina">Sua sugestão</label>
+
+                    <textarea
+                        id="sugestao_cantina"
+                        name="mensagem"
+                        rows="4"
+                        maxlength="2000"
+                        placeholder="Escreva sua sugestão para a cantina..."
+                        required
+                    ></textarea>
+
+                    <button type="submit">Enviar sugestão</button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- CIÊNCIA -->
+        <section id="ciencia" class="area">
+
+            <div class="cabecalho-area">
+                <span class="icone-cabecalho">⚛</span>
+                <div>
+                    <h1>Ciência</h1>
+                    <p>Conheça projetos e iniciativas científicas.</p>
+                </div>
+            </div>
+
+            <div class="cartao-conteudo">
+
+                <h2>Projetos científicos</h2>
+
+                <div class="mensagem-vazia">
+                    <span>🔬</span>
+                    <h3>Descubra novos projetos</h3>
+                    <p>
+                        Aqui ficarão disponíveis os projetos científicos
+                        desenvolvidos pelos alunos.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="rodape-painel">
+            <p>CIEPS INT — Educação, tecnologia e inovação.</p>
+        </footer>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/painel.js') }}"></script>
+
+</body>
+</html>
