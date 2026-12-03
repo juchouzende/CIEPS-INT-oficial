@@ -6,6 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Painel do Aluno | CIEPS INT</title>
+    <link
+    rel="icon"
+    type="image/png"
+    href="{{ url_for('static', filename='img/logo-cieps.png') }}"
+>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/painel.css') }}">
 </head>
@@ -77,7 +82,11 @@
 
         </nav>
 
-        <a class="sair" href="{{ url_for('sair') }}">
+        <a
+        class="sair"
+        href="{{ url_for('sair') }}"
+        onclick="return confirm('Deseja realmente sair da sua conta?');"
+        >
             <span class="icone-menu">⇥</span>
             Sair
         </a>
@@ -135,7 +144,7 @@
                     <a href="#cantina" data-area="cantina" class="card-atividade card-cantina">
                         <span class="icone-atividade">🍎</span>
                         <h3>Cantina</h3>
-                        <p>Produtos disponíveis</p>
+                        <p>Cardápio semanal</p>
                     </a>
 
                 </div>
@@ -159,6 +168,13 @@
                                         <time>{{ aviso.data_publicacao.strftime('%d/%m/%Y') if aviso.data_publicacao else '' }}</time>
                                     </div>
                                     <h3>{{ aviso.titulo }}</h3>
+                                    {% if aviso.imagem_url %}
+                                    <img
+                                        src="{{ url_for('static', filename=aviso.imagem_url) }}"
+                                        alt="Imagem da notícia"
+                                        class="imagem-aviso-aluno"
+                                    >
+                                    {% endif %}
                                     <p>{{ aviso.mensagem }}</p>
                                 </article>
                             {% endfor %}
@@ -418,7 +434,6 @@
 
         </section>
 
-
         <!-- CULTURA -->
         <section id="cultura" class="area">
 
@@ -426,24 +441,81 @@
                 <span class="icone-cabecalho">🎭</span>
                 <div>
                     <h1>Cultura</h1>
-                    <p>Descubra atividades e produções culturais.</p>
+                    <p>Descubra atividades e eventos culturais da escola.</p>
                 </div>
             </div>
 
             <div class="cartao-conteudo">
 
-                <h2>Área cultural</h2>
+                <h2>Próximos eventos culturais</h2>
 
-                <div class="mensagem-vazia">
-                    <span>🎨</span>
-                    <h3>Explore a cultura escolar</h3>
-                    <p>
-                        Aqui ficarão disponíveis as atividades,
-                        publicações e projetos culturais da escola.
-                    </p>
-                </div>
+                {% if eventos_culturais %}
+
+                    <div class="grade-espacos">
+
+                        {% for evento in eventos_culturais %}
+
+                            <article class="espaco-esportivo">
+
+                                <div class="icone-espaco">🎨</div>
+
+                                <span class="texto-apoio">
+                                    {{ evento.tipo|capitalize }}
+                                </span>
+
+                                <h3>{{ evento.titulo }}</h3>
+
+                                {% if evento.imagem_url %}
+                                    <img
+                                        src="{{ url_for('static', filename=evento.imagem_url) }}"
+                                        alt="Imagem do evento cultural"
+                                        class="imagem-evento-cultural"
+                                    >
+                                {% endif %}
+
+                                {% if evento.descricao %}
+                                    <p>{{ evento.descricao }}</p>
+                                {% endif %}
+
+                                <p>
+                                    <strong>Data:</strong>
+                                    {{ evento.data_evento.strftime('%d/%m/%Y') }}
+                                </p>
+
+                                {% if evento.horario %}
+                                    <p>
+                                        <strong>Horário:</strong>
+                                        {{ evento.horario }}
+                                    </p>
+                                {% endif %}
+
+                                <p>
+                                    <strong>Local:</strong>
+                                    {{ evento.local }}
+                                </p>
+
+                            </article>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="mensagem-vazia">
+                        <span>🎭</span>
+                        <h3>Nenhum evento cultural programado</h3>
+                        <p>
+                            Quando a escola cadastrar oficinas, apresentações
+                            e outros eventos, eles aparecerão aqui.
+                        </p>
+                    </div>
+
+                {% endif %}
 
             </div>
+
+        </section>
 
         </section>
 
@@ -602,7 +674,6 @@
 
         </section>
 
-
         <!-- CANTINA -->
         <section id="cantina" class="area">
 
@@ -610,97 +681,36 @@
                 <span class="icone-cabecalho">🍎</span>
                 <div>
                     <h1>Cantina</h1>
-                    <p>Confira o cardápio e os produtos disponíveis.</p>
+                    <p>Confira o cardápio semanal do lanche escolar.</p>
                 </div>
             </div>
 
             <!-- CARDÁPIO SEMANAL -->
-           <div class="cartao-conteudo">
-                <h2>Cardápio semanal</h2>
-
-                {% if cardapio_semanal %}
-                    <div class="calendario-semanal">
-
-                        {% for dia in cardapio_semanal %}
-                            <article class="dia-cardapio">
-
-                                <div class="dia-cardapio-cabecalho">
-                                    <strong>
-                                        {{ ['Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira'][dia.data_cardapio.weekday()] }}
-                                    </strong>
-
-                                    <time>
-                                        {{ dia.data_cardapio.strftime('%d/%m/%Y') }}
-                                    </time>
-                                </div>
-
-                                <p>{{ dia.descricao }}</p>
-
-                            </article>
-                        {% endfor %}
-
-                    </div>
-                {% else %}
-                    <div class="mensagem-vazia">
-                        <span>🍎</span>
-                        <h3>Cardápio em atualização</h3>
-                        <p>O cardápio desta semana ainda não foi publicado.</p>
-                    </div>
-                {% endif %}
-            </div>
-            
-            <!-- PRODUTOS DISPONÍVEIS -->
             <div class="cartao-conteudo">
+                <h2>Cardápio semanal</h2>
+                <p>Confira o lanche previsto para cada dia da semana.</p>
 
-                <h2>Produtos disponíveis</h2>
+                <div class="calendario-semanal">
+                    {% for dia in cardapio_semanal %}
+                        <article class="dia-cardapio">
+                            <div class="dia-cardapio-cabecalho">
+                                <strong>{{ dia.nome }}</strong>
+                            </div>
 
-                {% if produtos_cantina %}
-
-                    <div class="grade-espacos">
-
-                        {% for produto in produtos_cantina %}
-
-                            <article class="espaco-esportivo">
-
-                                <div class="icone-espaco">🍎</div>
-
-                                <h3>{{ produto.nome }}</h3>
-
-                                {% if produto.descricao %}
-                                    <p>{{ produto.descricao }}</p>
-                                {% endif %}
-
-                                <p>
-                                    <strong>Preço:</strong>
-                                    R$ {{ '%.2f'|format(produto.preco)|replace('.', ',') }}
+                            {% if dia.descricao %}
+                                <p>{{ dia.descricao }}</p>
+                            {% else %}
+                                <p class="cardapio-nao-publicado">
+                                    Cardápio em atualização.
                                 </p>
-
-                                <p>
-                                    <strong>Disponíveis:</strong>
-                                    {{ produto.quantidade }}
-                                </p>
-
-                            </article>
-
-                        {% endfor %}
-
-                    </div>
-
-                {% else %}
-
-                    <div class="mensagem-vazia">
-                        <span>🍎</span>
-                        <h3>Nenhum produto disponível</h3>
-                        <p>Os produtos cadastrados pela escola aparecerão aqui.</p>
-                    </div>
-
-                {% endif %}
-
+                            {% endif %}
+                        </article>
+                    {% endfor %}
+                </div>
             </div>
 
             <!-- SUGESTÕES PARA A CANTINA -->
             <div class="cartao-conteudo">
-
                 <h2>Sugestões para a cantina</h2>
 
                 <p>
@@ -712,7 +722,6 @@
                     action="{{ url_for('sugerir_cantina') }}"
                     method="POST"
                 >
-
                     <label for="sugestao_cantina">Sua sugestão</label>
 
                     <textarea
@@ -725,9 +734,7 @@
                     ></textarea>
 
                     <button type="submit">Enviar sugestão</button>
-
                 </form>
-
             </div>
 
         </section>
@@ -747,14 +754,65 @@
 
                 <h2>Projetos científicos</h2>
 
-                <div class="mensagem-vazia">
-                    <span>🔬</span>
-                    <h3>Descubra novos projetos</h3>
-                    <p>
-                        Aqui ficarão disponíveis os projetos científicos
-                        desenvolvidos pelos alunos.
-                    </p>
-                </div>
+                {% if projetos %}
+
+                    <div class="grade-espacos">
+
+                        {% for projeto in projetos %}
+
+                            <article class="espaco-esportivo">
+
+                                <div class="icone-espaco">🔬</div>
+
+                                <h3>{{ projeto.titulo }}</h3>
+                                {% if projeto.imagem_url %}
+                                    <img
+                                        src="{{ url_for('static', filename=projeto.imagem_url) }}"
+                                        alt="Imagem do projeto científico"
+                                        class="imagem-evento-cultural"
+                                    >
+                                {% endif %}
+
+                                {% if projeto.descricao %}
+                                    <p>{{ projeto.descricao }}</p>
+                                {% else %}
+                                    <p>Projeto científico desenvolvido na escola.</p>
+                                {% endif %}
+
+                                <p>
+                                    <strong>Situação:</strong>
+                                    {% if projeto.status == 'concluido' %}
+                                        Concluído
+                                    {% else %}
+                                        Em andamento
+                                    {% endif %}
+                                </p>
+
+                                {% if projeto.criado_em %}
+                                    <p>
+                                        <strong>Registrado em:</strong>
+                                        {{ projeto.criado_em.strftime('%d/%m/%Y') }}
+                                    </p>
+                                {% endif %}
+
+                            </article>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="mensagem-vazia">
+                        <span>🔬</span>
+                        <h3>Novos projetos em breve</h3>
+                        <p>
+                            Os projetos científicos cadastrados pela escola
+                            aparecerão aqui.
+                        </p>
+                    </div>
+
+                {% endif %}
 
             </div>
 

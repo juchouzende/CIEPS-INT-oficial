@@ -7,6 +7,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Painel do Professor | CIEPS INT</title>
+    <link
+    rel="icon"
+    type="image/png"
+    href="{{ url_for('static', filename='img/logo-cieps.png') }}"
+>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/painel.css') }}">
 </head>
@@ -82,9 +87,14 @@
 
         </nav>
 
-        <a href="{{ url_for('logout') }}" class="sair">
+      
+        <a
+            class="sair"
+            href="{{ url_for('sair') }}"
+            onclick="return confirm('Deseja realmente sair da sua conta?');"
+        >
             <span class="icone-menu">⇥</span>
-            Sair
+            <span>Sair</span>
         </a>
 
     </aside>
@@ -536,6 +546,15 @@
                             name="atividade"
                             id="atividade"
                             placeholder="Ex.: Corrida de 100 metros"
+                            required
+                        >
+                    </div>
+                    <div class="campo-formulario">
+                        <label for="data_registro">Data do registro</label>
+                        <input
+                            type="date"
+                            name="data_registro"
+                            id="data_registro"
                             required
                         >
                     </div>

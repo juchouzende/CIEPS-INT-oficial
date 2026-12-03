@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Painel Administrativo | CIEPS INT</title>
+    <link
+    rel="icon"
+    type="image/png"
+    href="{{ url_for('static', filename='img/logo-cieps.png') }}"
+>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/painel.css') }}">
 </head>
@@ -47,7 +52,15 @@
             <a href="#agendamentos" data-area="agendamentos">Agendamentos</a>
         </nav>
 
-        <a class="sair" href="{{ url_for('sair') }}">Sair</a>
+
+        <a
+            class="sair"
+            href="{{ url_for('sair') }}"
+            onclick="return confirm('Deseja realmente sair da sua conta?');"
+        >
+            <span class="icone-menu">⇥</span>
+            <span>Sair</span>
+        </a>
 
     </aside>
 
@@ -1087,6 +1100,99 @@
 
             {% endif %}
 
+            <hr>
+
+            <h2>Eventos esportivos</h2>
+
+            <p>
+                Cadastre eventos como interclasse, campeonatos e atividades esportivas.
+            </p>
+
+            <form
+                action="{{ url_for('cadastrar_evento_esportivo_admin') }}"
+                method="POST"
+            >
+                <label for="titulo_evento_admin">Nome do evento:</label>
+                <input
+                    type="text"
+                    id="titulo_evento_admin"
+                    name="titulo"
+                    maxlength="150"
+                    required
+                >
+
+                <br><br>
+
+                <label for="descricao_evento_admin">Descrição:</label>
+                <textarea
+                    id="descricao_evento_admin"
+                    name="descricao"
+                    rows="3"
+                ></textarea>
+
+                <br><br>
+
+                <label for="data_evento_admin">Data:</label>
+                <input
+                    type="date"
+                    id="data_evento_admin"
+                    name="data_evento"
+                    required
+                >
+
+                <br><br>
+
+                <label for="horario_evento_admin">Horário:</label>
+                <input
+                    type="time"
+                    id="horario_evento_admin"
+                    name="horario"
+                >
+
+                <br><br>
+
+                <label for="local_evento_admin">Local:</label>
+                <input
+                    type="text"
+                    id="local_evento_admin"
+                    name="local"
+                    maxlength="150"
+                    required
+                >
+
+                <br><br>
+
+                <button type="submit">Cadastrar evento esportivo</button>
+            </form>
+
+            <hr>
+
+            <h3>Eventos cadastrados</h3>
+
+            {% if eventos_esportivos_admin %}
+                {% for evento in eventos_esportivos_admin %}
+                    <article class="cartao-conteudo">
+                        <h3>{{ evento.titulo }}</h3>
+                        <p>{{ evento.descricao or 'Sem descrição.' }}</p>
+                        <p>
+                            <strong>Data:</strong>
+                            {{ evento.data_evento.strftime('%d/%m/%Y') }}
+                        </p>
+                        <p>
+                            <strong>Horário:</strong>
+                            {{ evento.horario or 'Não informado' }}
+                        </p>
+                        <p><strong>Local:</strong> {{ evento.local }}</p>
+                        <p>
+                            <strong>Situação:</strong>
+                            {{ 'Ativo' if evento.ativo else 'Inativo' }}
+                        </p>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <p>Nenhum evento esportivo cadastrado.</p>
+            {% endif %}
+
         </section>
 
 
@@ -1271,6 +1377,131 @@
 
                 <p>Nenhuma publicação cultural cadastrada.</p>
 
+            {% endif %}
+            <hr>
+
+            <h2>Eventos culturais</h2>
+
+            <p>
+                Cadastre oficinas, shows de talentos, apresentações e festivais escolares.
+            </p>
+
+            <form
+                action="{{ url_for('cadastrar_evento_cultural') }}"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+                <label for="titulo_evento_cultural">Nome do evento:</label>
+                <input
+                    type="text"
+                    id="titulo_evento_cultural"
+                    name="titulo"
+                    maxlength="150"
+                    required
+                >
+
+                <br><br>
+
+                <label for="tipo_evento_cultural">Tipo:</label>
+                <select id="tipo_evento_cultural" name="tipo" required>
+                    <option value="">Selecione</option>
+                    <option value="oficina">Oficina</option>
+                    <option value="show de talentos">Show de talentos</option>
+                    <option value="apresentação">Apresentação</option>
+                    <option value="festival">Festival</option>
+                    <option value="outro">Outro</option>
+                </select>
+
+                <br><br>
+
+                <label for="descricao_evento_cultural">Descrição:</label>
+                <textarea
+                    id="descricao_evento_cultural"
+                    name="descricao"
+                    rows="3"
+                ></textarea>
+
+                <br><br>
+
+                <label for="data_evento_cultural">Data:</label>
+                <input
+                    type="date"
+                    id="data_evento_cultural"
+                    name="data_evento"
+                    required
+                >
+
+                <br><br>
+
+                <label for="horario_evento_cultural">Horário:</label>
+                <input
+                    type="time"
+                    id="horario_evento_cultural"
+                    name="horario"
+                >
+
+                <br><br>
+
+                <label for="local_evento_cultural">Local:</label>
+                <input
+                    type="text"
+                    id="local_evento_cultural"
+                    name="local"
+                    maxlength="150"
+                    required
+
+                <label for="imagem_evento_cultural">Imagem do evento:</label>
+                <input
+                    type="file"
+                    id="imagem_evento_cultural"
+                    name="imagem"
+                    accept="image/png,image/jpeg,image/webp"
+                >
+
+                <br><br>
+
+                <button type="submit">Cadastrar evento cultural</button>
+            </form>
+
+            <hr>
+
+            <h3>Eventos culturais cadastrados</h3>
+
+            {% if eventos_culturais_admin %}
+                {% for evento in eventos_culturais_admin %}
+                    <article class="cartao-conteudo">
+                        <h3>{{ evento.titulo }}</h3>
+
+                        {% if evento.imagem_url %}
+                            <img
+                                src="{{ url_for('static', filename=evento.imagem_url) }}"
+                                alt="Imagem do evento cultural"
+                                class="imagem-evento-cultural"
+                            >
+                        {% endif %}
+                    
+                        <p><strong>Tipo:</strong> {{ evento.tipo|capitalize }}</p>
+                        <p>{{ evento.descricao or 'Sem descrição.' }}</p>
+                        <p>
+                            <strong>Data:</strong>
+                            {{ evento.data_evento.strftime('%d/%m/%Y') }}
+                        </p>
+                        <p><strong>Local:</strong> {{ evento.local }}</p>
+
+                        <form
+                            action="{{ url_for('desativar_evento_cultural', evento_id=evento.id) }}"
+                            method="POST"
+                        >
+                            {% if evento.ativo %}
+                                <button type="submit">Desativar evento</button>
+                            {% else %}
+                                <span>Evento desativado</span>
+                            {% endif %}
+                        </form>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <p>Nenhum evento cultural cadastrado.</p>
             {% endif %}
 
         </section>
@@ -1515,86 +1746,69 @@
         <section id="cantina" class="area">
             <div class="cabecalho-area faixa-cantina">
                 <span class="icone-cabecalho">🍎</span>
-                <div><h1>Cantina</h1><p>Organize os produtos disponíveis na cantina escolar.</p></div>
+                <div><h1>Cantina</h1><p>Organize o cardápio semanal do lanche escolar.</p></div>
             </div>
 
 <hr>
-            
-            <h2>Calendário semanal da cantina</h2>
+                        <h2>Cardápio semanal da cantina</h2>
 
             <p>
-                Organize o cardápio de cada dia da semana.
-                Você pode salvar como rascunho ou publicar para os alunos.
+                Cadastre o lanche de cada dia. O cardápio é fixo
+                e se repete toda semana, sem precisar informar datas.
             </p>
 
             <div class="cartao-conteudo">
+                <form
+                    action="{{ url_for('salvar_cardapio_semanal') }}"
+                    method="POST"
+                >
 
-                <h3>
-                    Semana de {{ inicio_semana.strftime('%d/%m/%Y') }}
-                    a {{ dias_cardapio[-1].data.strftime('%d/%m/%Y') }}
-                </h3>
+                    <div class="calendario-admin">
+                        {% for dia in dias_cardapio %}
+                            <article class="dia-admin-cardapio">
+                                <h3>{{ dia.nome }}</h3>
 
-                <form action="{{ url_for('salvar_cardapio_semanal') }}" method="POST">
+                                <label for="cardapio_{{ dia.chave }}">
+                                    Lanche do dia:
+                                </label>
 
-                    <input
-                        type="hidden"
-                        name="inicio_semana"
-                        value="{{ inicio_semana.isoformat() }}"
-                    >
+                                <textarea
+                                    id="cardapio_{{ dia.chave }}"
+                                    name="cardapio_{{ dia.chave }}"
+                                    rows="5"
+                                    maxlength="3000"
+                                    placeholder="Digite o lanche de {{ dia.nome.lower() }}..."
+                                >{{ dia.descricao }}</textarea>
 
-                    {% for dia in dias_cardapio %}
+                                <p class="situacao-cardapio">
+                                    {% if dia.publicado %}
+                                        Publicado
+                                    {% elif dia.descricao %}
+                                        Rascunho
+                                    {% else %}
+                                        Não preenchido
+                                    {% endif %}
+                                </p>
+                            </article>
+                        {% endfor %}
+                    </div>
 
-                        <div class="cartao-conteudo">
+                    <div class="acoes-cardapio">
+                        <button type="submit" name="acao" value="rascunho">
+                            Salvar rascunho
+                        </button>
 
-                            <h3>{{ dia.nome }}</h3>
-
-                            <p>
-                                Data: {{ dia.data.strftime('%d/%m/%Y') }}
-                            </p>
-
-                            <label for="cardapio_{{ dia.data.isoformat() }}">
-                                Cardápio do dia:
-                            </label>
-
-                            <textarea
-                                id="cardapio_{{ dia.data.isoformat() }}"
-                                name="cardapio_{{ dia.data.isoformat() }}"
-                                rows="3"
-                                maxlength="3000"
-                                placeholder="Digite as refeições deste dia..."
-                            >{{ dia.descricao }}</textarea>
-
-                            <p>
-                                Situação:
-                                {% if dia.publicado %}
-                                    Publicado
-                                {% elif dia.descricao %}
-                                    Rascunho
-                                {% else %}
-                                    Não preenchido
-                                {% endif %}
-                            </p>
-
-                        </div>
-
-                    {% endfor %}
-
-                    <button type="submit" name="acao" value="rascunho">
-                        Salvar rascunho
-                    </button>
-
-                    <button type="submit" name="acao" value="publicar">
-                        Publicar semana
-                    </button>
+                        <button type="submit" name="acao" value="publicar">
+                            Publicar cardápio
+                        </button>
+                    </div>
 
                 </form>
-
             </div>
 
-            
-            
-            
             <!-- SUGESTÕES DOS ALUNOS PARA A CANTINA -->
+
+                        <!-- SUGESTÕES DOS ALUNOS PARA A CANTINA -->
             <hr>
 
             <h3>🍎 Sugestões dos alunos</h3>
@@ -1663,7 +1877,11 @@
 
             <h3>Cadastrar projeto científico</h3>
 
-            <form action="{{ url_for('cadastrar_projeto') }}" method="POST">
+            <form 
+                action="{{ url_for('cadastrar_projeto') }}" 
+                method="POST"
+                enctype="multipart/form-data"
+            >
 
                 <label for="titulo_projeto">Título do projeto:</label>
                 <input
@@ -1697,6 +1915,14 @@
                     {% endfor %}
 
                 </select>
+                
+                <label for="imagem_projeto">Imagem do projeto:</label>
+                <input
+                    type="file"
+                    id="imagem_projeto"
+                    name="imagem"
+                    accept="image/png,image/jpeg,image/webp"
+                >
 
                 <br><br>
 
@@ -1733,7 +1959,18 @@
                                 <tr>
 
                                     <td>{{ projeto.id }}</td>
-                                    <td>{{ projeto.titulo }}</td>
+                                    <td>{{ projeto.titulo }}
+                                    <td>
+                                        {{ projeto.titulo }}
+
+                                        {% if projeto.imagem_url %}
+                                            <img
+                                                src="{{ url_for('static', filename=projeto.imagem_url) }}"
+                                                alt="Imagem do projeto científico"
+                                                class="imagem-evento-cultural"
+                                            >
+                                        {% endif %}
+                                    </td>
                                     <td>{{ projeto.autor or "Não informado" }}</td>
                                     <td>{{ projeto.turma or "Não definida" }}</td>
                                     <td>{{ projeto.descricao or "Sem descrição" }}</td>
@@ -1753,6 +1990,7 @@
                                             <form
                                                 action="{{ url_for('editar_projeto', projeto_id=projeto.id) }}"
                                                 method="POST"
+                                                enctype="multipart/form-data"
                                             >
 
                                                 <br>
@@ -1788,6 +2026,14 @@
                                                         Concluído
                                                     </option>
                                                 </select>
+
+                                                <br><br>
+                                                <label>Imagem do projeto:</label>
+                                                <input
+                                                    type="file"
+                                                    name="imagem"
+                                                    accept="image/png,image/jpeg,image/webp"
+                                                >
 
                                                 <br><br>
 
@@ -1831,7 +2077,7 @@
 
             <h3>Publicar novo aviso</h3>
 
-            <form action="{{ url_for('cadastrar_aviso') }}" method="POST">
+            <form action="{{ url_for('cadastrar_aviso') }}" method="POST" enctype="multipart/form-data">
 
                 <label for="titulo_aviso">Título:</label>
                 <input
@@ -1853,6 +2099,16 @@
                 ></textarea>
 
                 <br><br>
+                <br><br>
+
+                <label for="imagem_aviso">Imagem da notícia:</label>
+
+                <input
+                    type="file"
+                    id="imagem_aviso"
+                    name="imagem"
+                    accept="image/png,image/jpeg,image/webp"
+                >
 
                 <label for="publico_aviso">Público:</label>
 
@@ -1904,6 +2160,7 @@
                                 <th>Autor</th>
                                 <th>Data</th>
                                 <th>Ações</th>
+                                <th>Imagem</th>
                             </tr>
                         </thead>
 
@@ -1920,6 +2177,17 @@
                                     <td>{{ aviso.area|capitalize }}</td>
                                     <td>{{ aviso.autor or "Não informado" }}</td>
                                     <td>{{ aviso.data_publicacao }}</td>
+                                    <td>
+                                            {% if aviso.imagem_url %}
+                                            <img
+                                                src="{{ url_for('static', filename=aviso.imagem_url) }}"
+                                                alt="Imagem do aviso"
+                                                class="imagem-aviso"
+                                            >
+                                        {% else %}
+                                            Sem imagem
+                                        {% endif %}
+                                    </td>
 
                                     <td>
 

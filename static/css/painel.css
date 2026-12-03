@@ -6725,4 +6725,164 @@ body.painel-admin .sidebar nav a[data-area="meu-perfil"].ativo {
 .painel-admin .sidebar nav a.ativo span {
     color: inherit !important;
 }
+/* =========================================
+   CARDÁPIO SEMANAL DA CANTINA
+========================================= */
 
+.calendario-semanal {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    margin-top: 22px;
+    align-items: stretch;
+}
+
+.dia-cardapio {
+    min-width: 0;
+    padding: 18px 15px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: var(--sombra);
+}
+
+.dia-cardapio-cabecalho {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid var(--azul-claro);
+    text-align: center;
+}
+
+.dia-cardapio-cabecalho strong {
+    color: var(--azul-escuro);
+    font-size: 15px;
+}
+
+.dia-cardapio p {
+    color: var(--texto);
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.cardapio-nao-publicado {
+    color: var(--texto-suave) !important;
+    font-style: italic;
+}
+
+.calendario-admin {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    margin: 20px 0;
+    align-items: stretch;
+}
+
+.dia-admin-cardapio {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.dia-admin-cardapio h3 {
+    margin: 0 0 14px;
+    color: var(--azul-escuro);
+    text-align: center;
+}
+
+.dia-admin-cardapio label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.dia-admin-cardapio textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 10px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    resize: vertical;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.situacao-cardapio {
+    margin: 10px 0 0;
+    color: var(--texto-suave);
+    font-size: 12px;
+}
+
+.acoes-cardapio {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+/* Em telas menores, permite deslizar pelos dias sem quebrar o calendário. */
+@media (max-width: 900px) {
+    .calendario-semanal,
+    .calendario-admin {
+        grid-template-columns: repeat(5, minmax(180px, 1fr));
+        overflow-x: auto;
+        padding-bottom: 10px;
+    }
+}
+/* IMAGENS DOS AVISOS - PAINEL DO ALUNO */
+.imagem-aviso-aluno {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    margin: 10px 0;
+}
+/* =====================================================
+   IMAGENS DOS AVISOS — PAINEL DO ALUNO
+===================================================== */
+
+.painel-aluno .aviso-aluno img.imagem-aviso-aluno {
+    display: block !important;
+    width: 100% !important;
+    height: 220px !important;
+    min-height: 220px !important;
+    max-height: 220px !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border-radius: 12px !important;
+    margin: 12px 0 !important;
+    flex-shrink: 0 !important;
+}
+/* ALINHAMENTO DOS AVISOS DO ALUNO */
+.painel-aluno .aviso-aluno h3 {
+    min-height: 2.7em;
+    display: flex;
+    align-items: flex-start;
+}
+
+.painel-aluno .aviso-aluno img.imagem-aviso-aluno {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: center;
+    flex-shrink: 0;
+}
+/* IMAGENS DOS EVENTOS CULTURAIS */
+.imagem-evento-cultural {
+    width: 100%;
+    max-width: 500px;
+    height: 230px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: 12px;
+    margin: 12px 0;
+}

@@ -2,6 +2,10 @@
 import os
 import unicodedata
 
+from werkzeug.utils import secure_filename
+from uuid import uuid4
+from datetime import time as horario_validacao
+
 from datetime import date, timedelta
 from flask import (
     Flask, render_template, request, redirect,
@@ -14,7 +18,21 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+
 app = Flask(__name__)
+# CONFIGURAÇÃO DAS IMAGENS DOS AVISOS
+EXTENSOES_IMAGEM = {"png", "jpg", "jpeg", "webp"}
+
+PASTA_UPLOADS = os.path.join(
+    app.static_folder,
+    "uploads",
+    "avisos"
+)
+
+app.config["UPLOAD_FOLDER"] = PASTA_UPLOADS
+
+os.makedirs(PASTA_UPLOADS, exist_ok=True)
+
 # A chave precisa permanecer igual entre execuções do Flask.
 # Se houver FLASK_SECRET_KEY no .env, ela será usada; caso contrário,
 # usamos uma chave local fixa para não invalidar a sessão a cada reinício.
@@ -196,38 +214,40 @@ def garantir_coluna_analisada(cursor, tabela):
             f"ALTER TABLE `{tabela}` ADD COLUMN `analisada` TINYINT(1) NOT NULL DEFAULT 0"
         )
 
-
+   
 def professor_educacao_fisica_logado():
-    if not professor_logado() or not professor_tem_permissao("esporte"):
+
+    if not professor_logado():
         return False
 
     materias = executar_consulta(
         """
         SELECT DISTINCT m.nome
-        FROM turma_materias tm
-        INNER JOIN materias m
-            ON m.id = tm.materia_id
+        FROM materias m
+        INNER JOIN turma_materias tm
+            ON tm.materia_id = m.id
         INNER JOIN turmas t
             ON t.id = tm.turma_id
         WHERE tm.professor_id = %s
            OR t.professor_id = %s
         """,
-        (session["usuario_id"], session["usuario_id"]),
+        (
+            session["usuario_id"],
+            session["usuario_id"]
+        ),
         buscar=True,
         varios=True
     )
 
     for materia in materias:
         nome = unicodedata.normalize(
-            "NFKD", materia["nome"]
+            "NFKD", materia["nome"] or ""
         ).encode("ASCII", "ignore").decode("ASCII").strip().lower()
 
         if nome == "educacao fisica":
             return True
 
     return False
-
-
 
 def validar_id(valor):
     try:
@@ -461,7 +481,7 @@ def painel_aluno():
 
         publicacoes = cursor.fetchall()
 
-        # EMPRÉSTIMOS DO ALUNO
+                # EMPRÉSTIMOS DO ALUNO
         cursor.execute(
             """
             SELECT
@@ -481,6 +501,27 @@ def painel_aluno():
 
         emprestimos = cursor.fetchall()
 
+        # EVENTOS CULTURAIS
+        cursor.execute(
+            """
+            SELECT
+                id,
+                titulo,
+                tipo,
+                descricao,
+                data_evento,
+                horario,
+                local,
+                imagem_url
+            FROM eventos_culturais
+            WHERE ativo = TRUE
+                AND data_evento >= CURDATE()
+            ORDER BY data_evento, horario
+            """
+        )
+
+        eventos_culturais = cursor.fetchall()
+
         # LIVROS DISPONÍVEIS
         cursor.execute(
             """
@@ -493,22 +534,42 @@ def painel_aluno():
 
         livros = cursor.fetchall()
 
-        # CARDÁPIO SEMANAL PUBLICADO (SEGUNDA A SEXTA)
-        hoje = date.today()
-        inicio_semana_aluno = hoje - timedelta(days=hoje.weekday())
-        fim_semana_aluno = inicio_semana_aluno + timedelta(days=4)
-
+                # CARDÁPIO FIXO DA CANTINA (SEGUNDA A SEXTA)
         cursor.execute(
             """
-            SELECT data_cardapio, descricao
-            FROM cardapio_semanal
-            WHERE publicado = TRUE
-              AND data_cardapio BETWEEN %s AND %s
-            ORDER BY data_cardapio
-            """,
-            (inicio_semana_aluno, fim_semana_aluno)
+            SELECT dia_semana, descricao, publicado
+            FROM cardapio_cantina
+            """
         )
-        cardapio_semanal = cursor.fetchall()
+        registros_cardapio = cursor.fetchall()
+
+        cardapio_por_dia = {
+            registro["dia_semana"]: registro
+            for registro in registros_cardapio
+        }
+
+        dias_semana = [
+            ("segunda", "Segunda-feira"),
+            ("terca", "Terça-feira"),
+            ("quarta", "Quarta-feira"),
+            ("quinta", "Quinta-feira"),
+            ("sexta", "Sexta-feira")
+        ]
+
+        cardapio_semanal = []
+
+        for chave, nome in dias_semana:
+            registro = cardapio_por_dia.get(chave, {})
+
+            descricao = ""
+            if registro and registro.get("publicado"):
+                descricao = registro.get("descricao", "")
+
+            cardapio_semanal.append({
+                "dia_semana": chave,
+                "nome": nome,
+                "descricao": descricao
+            })
         
         # PROJETOS CIENTÍFICOS
         # Projetos sem turma são exibidos para todos os alunos.
@@ -520,7 +581,8 @@ def painel_aluno():
                 p.titulo,
                 p.descricao,
                 p.status,
-                p.criado_em
+                p.criado_em,
+                p.imagem_url
             FROM projetos_ciencia p
             WHERE p.turma_id IS NULL
                OR EXISTS (
@@ -536,10 +598,16 @@ def painel_aluno():
 
         projetos = cursor.fetchall()
 
-        # AVISOS DESTINADOS AOS ALUNOS OU A TODA A COMUNIDADE
+                # AVISOS DESTINADOS AOS ALUNOS OU A TODA A COMUNIDADE
         cursor.execute(
             """
-            SELECT id, titulo, mensagem, area, data_publicacao
+            SELECT
+                id,
+                titulo,
+                mensagem,
+                area,
+                imagem_url,
+                data_publicacao
             FROM avisos
             WHERE publico IN ('aluno', 'todos')
             ORDER BY data_publicacao DESC, id DESC
@@ -564,7 +632,8 @@ def painel_aluno():
         livros=livros,
         cardapio_semanal=cardapio_semanal,
         projetos=projetos,
-        avisos_aluno=avisos_aluno
+        avisos_aluno=avisos_aluno,
+        eventos_culturais=eventos_culturais,
     )
 
 # =====================================================
@@ -674,27 +743,13 @@ def painel_professor():
 
         materias = cursor.fetchall()
 
-        # VERIFICA SE O PROFESSOR LECIONA EDUCAÇÃO FÍSICA
-        professor_leciona_educacao_fisica = any(
+                # VERIFICA SE O PROFESSOR LECIONA EDUCAÇÃO FÍSICA
+        professor_educacao_fisica = any(
             unicodedata.normalize(
-                "NFKD", materia["nome"]
+                "NFKD", materia["nome"] or ""
             ).encode("ASCII", "ignore").decode("ASCII").strip().lower()
             == "educacao fisica"
             for materia in materias
-            if materia["nome"]
-        )
-
-        # VERIFICA SE O ADMINISTRADOR CONCEDEU A PERMISSÃO DE ESPORTE
-        professor_tem_permissao_esporte = any(
-            unicodedata.normalize("NFKD", permissao["area"] or "")
-            .encode("ASCII", "ignore").decode("ASCII").strip().lower() == "esporte"
-            for permissao in permissoes
-        )
-
-        # O ACESSO EXIGE A PERMISSÃO E O VÍNCULO COM EDUCAÇÃO FÍSICA
-        professor_educacao_fisica = (
-            professor_leciona_educacao_fisica
-            and professor_tem_permissao_esporte
         )
 
         # LISTAS ESPORTIVAS
@@ -911,10 +966,37 @@ def painel_administrador():
         )
         espacos = cursor.fetchall()
 
+                # EVENTOS ESPORTIVOS
         cursor.execute(
             """
-            SELECT a.id, a.titulo, a.mensagem, a.publico, a.area,
-                   a.data_publicacao, u.nome AS autor
+            SELECT
+                e.id,
+                e.titulo,
+                e.descricao,
+                e.data_evento,
+                e.horario,
+                e.local,
+                e.ativo,
+                u.nome AS responsavel
+            FROM eventos_esportivos e
+            LEFT JOIN usuarios u ON u.id = e.professor_id
+            ORDER BY e.data_evento, e.horario
+            """
+        )
+        eventos_esportivos_admin = cursor.fetchall()
+
+                # AVISOS
+        cursor.execute(
+            """
+            SELECT
+                a.id,
+                a.titulo,
+                a.mensagem,
+                a.publico,
+                a.area,
+                a.imagem_url,
+                a.data_publicacao,
+                u.nome AS autor
             FROM avisos a
             LEFT JOIN usuarios u ON u.id = a.autor_id
             ORDER BY a.data_publicacao DESC
@@ -936,6 +1018,7 @@ def painel_administrador():
             ORDER BY e.data_emprestimo DESC
             """
         )
+        
         emprestimos = cursor.fetchall()
 
         # SUGESTÕES DE LIVROS
@@ -976,40 +1059,34 @@ def painel_administrador():
         """)
         sugestoes_cantina = cursor.fetchall()
 
-        # CARDÁPIO SEMANAL: SEGUNDA A SEXTA
-        hoje = date.today()
-        inicio_semana = hoje - timedelta(days=hoje.weekday())
-        fim_semana = inicio_semana + timedelta(days=4)
-
+        # CARDÁPIO FIXO DA CANTINA: DIAS RECORRENTES, SEM DATAS
         cursor.execute(
             """
-            SELECT data_cardapio, descricao, publicado
-            FROM cardapio_semanal
-            WHERE data_cardapio BETWEEN %s AND %s
-            ORDER BY data_cardapio
-            """,
-            (inicio_semana, fim_semana)
+            SELECT dia_semana, descricao, publicado
+            FROM cardapio_cantina
+            """
         )
         registros_cardapio = cursor.fetchall()
 
-        cardapio_por_data = {
-            registro["data_cardapio"]: registro
+        cardapio_por_dia = {
+            registro["dia_semana"]: registro
             for registro in registros_cardapio
         }
 
-        nomes_dias = [
-            "Segunda-feira", "Terça-feira", "Quarta-feira",
-            "Quinta-feira", "Sexta-feira"
+        dias_semana = [
+            ("segunda", "Segunda-feira"),
+            ("terca", "Terça-feira"),
+            ("quarta", "Quarta-feira"),
+            ("quinta", "Quinta-feira"),
+            ("sexta", "Sexta-feira")
         ]
 
         dias_cardapio = []
-        for numero in range(5):
-            data_dia = inicio_semana + timedelta(days=numero)
-            registro = cardapio_por_data.get(data_dia, {})
+        for chave, nome in dias_semana:
+            registro = cardapio_por_dia.get(chave, {})
             dias_cardapio.append({
-                "numero": numero,
-                "data": data_dia,
-                "nome": nomes_dias[numero],
+                "chave": chave,
+                "nome": nome,
                 "descricao": registro.get("descricao", ""),
                 "publicado": bool(registro.get("publicado", False))
             })
@@ -1050,6 +1127,23 @@ def painel_administrador():
             """
         )
         agendamentos = cursor.fetchall()
+        # EVENTOS CULTURAIS
+        cursor.execute(
+            """
+            SELECT
+                id,
+                titulo,
+                tipo,
+                descricao,
+                data_evento,
+                horario,
+                local,
+                ativo
+            FROM eventos_culturais
+            ORDER BY data_evento DESC
+            """
+        )
+        eventos_culturais_admin = cursor.fetchall()
 
     finally:
         cursor.close()
@@ -1072,12 +1166,13 @@ def painel_administrador():
         livros=livros,
         emprestimos=emprestimos,
         dias_cardapio=dias_cardapio,
-        inicio_semana=inicio_semana,
         projetos=projetos,
         publicacoes=publicacoes,
         agendamentos=agendamentos,
         sugestoes_livros=sugestoes_livros,
-        sugestoes_cantina=sugestoes_cantina
+        sugestoes_cantina=sugestoes_cantina,
+        eventos_esportivos_admin=eventos_esportivos_admin,
+        eventos_culturais_admin=eventos_culturais_admin,
     )
 
 
@@ -1502,23 +1597,81 @@ def situacao_espaco(espaco_id):
         flash("Não foi possível alterar o espaço.", "erro")
     return voltar_admin("esporte")
 
+# =====================================================
+# ESPORTE - EVENTOS CADASTRADOS PELO ADMINISTRADOR
+# =====================================================
+
+@app.route("/admin/esporte/eventos/cadastrar", methods=["POST"])
+def cadastrar_evento_esportivo_admin():
+
+    if not administrador_logado():
+        return redirect(url_for("login"))
+
+    titulo = request.form.get("titulo", "").strip()
+    descricao = request.form.get("descricao", "").strip() or None
+    data_evento = request.form.get("data_evento", "").strip()
+    horario = request.form.get("horario", "").strip() or None
+    local = request.form.get("local", "").strip()
+
+    if not titulo or not data_evento or not local:
+        flash("Preencha o título, a data e o local do evento.", "erro")
+        return voltar_admin("esporte")
+
+    try:
+        data_validada = date.fromisoformat(data_evento)
+
+        if data_validada < date.today():
+            flash("A data do evento não pode estar no passado.", "erro")
+            return voltar_admin("esporte")
+
+        if horario:
+            horario_validacao.fromisoformat(horario)
+
+        executar_consulta(
+            """
+            INSERT INTO eventos_esportivos (
+                professor_id,
+                titulo,
+                descricao,
+                data_evento,
+                horario,
+                local,
+                ativo
+            )
+            VALUES (%s, %s, %s, %s, %s, %s, TRUE)
+            """,
+            (
+                session["usuario_id"],
+                titulo,
+                descricao,
+                data_evento,
+                horario,
+                local
+            )
+        )
+
+        flash("Evento esportivo cadastrado com sucesso!", "sucesso")
+
+    except ValueError:
+        flash("Informe uma data ou horário válido.", "erro")
+
+    except Exception:
+        current_app.logger.exception(
+            "Erro ao cadastrar evento esportivo pelo administrador"
+        )
+        flash("Não foi possível cadastrar o evento esportivo.", "erro")
+
+    return voltar_admin("esporte")
 
 # =====================================================
 # AVISOS
 # =====================================================
 
+
 @app.route("/admin/avisos/cadastrar", methods=["POST"])
 def cadastrar_aviso():
+
     if not administrador_logado():
-        current_app.logger.warning(
-            "Tentativa de publicar aviso sem sessao administrativa valida. "
-            "tipo_sessao=%r usuario_id=%r caminho=%s host=%s cookie_presente=%s",
-            session.get("tipo"),
-            session.get("usuario_id"),
-            request.path,
-            request.host,
-            bool(request.cookies.get(app.config["SESSION_COOKIE_NAME"]))
-        )
         return redirect(url_for("login"))
 
     titulo = request.form.get("titulo", "").strip()
@@ -1527,28 +1680,80 @@ def cadastrar_aviso():
     area = request.form.get("area", "").strip()
 
     publicos_validos = {"aluno", "professor", "todos"}
-    areas_validas = {"geral", "esporte", "cultura", "biblioteca", "cantina", "ciencia", "ensino"}
+    areas_validas = {
+        "geral", "esporte", "cultura", "biblioteca",
+        "cantina", "ciencia", "ensino"
+    }
 
-    if (not titulo or not mensagem or publico not in publicos_validos
-            or area not in areas_validas):
+    if (
+        not titulo
+        or not mensagem
+        or publico not in publicos_validos
+        or area not in areas_validas
+    ):
         flash("Preencha os dados do aviso corretamente.", "erro")
         return voltar_admin("avisos")
 
+    imagem = request.files.get("imagem")
+    imagem_url = None
+
     try:
+        if imagem and imagem.filename:
+
+            nome_original = secure_filename(imagem.filename)
+
+            if "." not in nome_original:
+                flash("Arquivo de imagem inválido.", "erro")
+                return voltar_admin("avisos")
+
+            extensao = nome_original.rsplit(".", 1)[1].lower()
+
+            if extensao not in EXTENSOES_IMAGEM:
+                flash("Use uma imagem PNG, JPG, JPEG ou WEBP.", "erro")
+                return voltar_admin("avisos")
+
+            pasta_upload = app.config["UPLOAD_FOLDER"]
+            os.makedirs(pasta_upload, exist_ok=True)
+
+            nome_arquivo = f"{uuid4().hex}.{extensao}"
+            caminho = os.path.join(pasta_upload, nome_arquivo)
+
+            imagem.save(caminho)
+
+            imagem_url = f"uploads/avisos/{nome_arquivo}"
+
         executar_consulta(
             """
-            INSERT INTO avisos (autor_id, titulo, mensagem, publico, area)
-            VALUES (%s, %s, %s, %s, %s)
+            INSERT INTO avisos (
+                autor_id,
+                titulo,
+                mensagem,
+                publico,
+                area,
+                imagem_url
+            )
+            VALUES (%s, %s, %s, %s, %s, %s)
             """,
-            (session["usuario_id"], titulo, mensagem, publico, area)
+            (
+                session["usuario_id"],
+                titulo,
+                mensagem,
+                publico,
+                area,
+                imagem_url
+            )
         )
-        flash("Aviso publicado!", "sucesso")
+
+        flash("Aviso publicado com sucesso!", "sucesso")
+
     except Exception:
-        current_app.logger.exception("Falha ao executar a operacao em %s", request.path)
-        # O erro completo fica no terminal do VS Code para identificar
-        # coluna, tabela, tipo ou relacionamento incompatível no MySQL.
-        current_app.logger.exception("Erro ao publicar aviso no banco de dados")
-        flash("Não foi possível publicar o aviso. Confira o erro no terminal do VS Code.", "erro")
+        current_app.logger.exception(
+            "Erro ao publicar aviso com imagem."
+        )
+        flash(
+            "Não foi possível publicar o aviso. Confira o terminal.",
+            "erro"
+        )
 
     return voltar_admin("avisos")
 
@@ -1754,7 +1959,7 @@ def devolver_emprestimo(emprestimo_id):
 
 
 # =====================================================
-# CANTINA - CARDÁPIO SEMANAL DE SEGUNDA A SEXTA
+# CANTINA - CARDÁPIO FIXO DE SEGUNDA A SEXTA
 # =====================================================
 
 @app.route("/admin/cantina/cardapio/salvar", methods=["POST"])
@@ -1766,33 +1971,28 @@ def salvar_cardapio_semanal():
     if acao not in {"rascunho", "publicar"}:
         return mensagem_erro("Ação inválida para o cardápio.", "cantina")
 
+    dias_validos = ["segunda", "terca", "quarta", "quinta", "sexta"]
     conexao = None
     cursor = None
     try:
-        inicio_semana = date.fromisoformat(request.form.get("inicio_semana", ""))
-        if inicio_semana.weekday() != 0:
-            return mensagem_erro("A semana selecionada é inválida.", "cantina")
-
         conexao = conectar()
         cursor = conexao.cursor()
         publicado = 1 if acao == "publicar" else 0
 
-        for numero in range(5):
-            data_dia = inicio_semana + timedelta(days=numero)
-            campo = "cardapio_" + data_dia.isoformat()
-            descricao = request.form.get(campo, "").strip()
+        for dia in dias_validos:
+            descricao = request.form.get("cardapio_" + dia, "").strip()
 
             if not descricao:
                 cursor.execute(
-                    "DELETE FROM cardapio_semanal WHERE data_cardapio = %s",
-                    (data_dia,)
+                    "DELETE FROM cardapio_cantina WHERE dia_semana = %s",
+                    (dia,)
                 )
                 continue
 
             cursor.execute(
                 """
-                INSERT INTO cardapio_semanal
-                    (data_cardapio, descricao, publicado, atualizado_por)
+                INSERT INTO cardapio_cantina
+                    (dia_semana, descricao, publicado, atualizado_por)
                 VALUES (%s, %s, %s, %s)
                 ON DUPLICATE KEY UPDATE
                     descricao = VALUES(descricao),
@@ -1800,23 +2000,19 @@ def salvar_cardapio_semanal():
                     atualizado_por = VALUES(atualizado_por),
                     atualizado_em = CURRENT_TIMESTAMP
                 """,
-                (data_dia, descricao, publicado, session["usuario_id"])
+                (dia, descricao, publicado, session["usuario_id"])
             )
 
         conexao.commit()
         if acao == "publicar":
-            flash("Cardápio semanal publicado para os alunos!", "sucesso")
+            flash("Cardápio fixo publicado para os alunos!", "sucesso")
         else:
             flash("Rascunho do cardápio salvo. Ainda não está visível para os alunos.", "sucesso")
 
-    except ValueError:
-        if conexao:
-            conexao.rollback()
-        flash("A data inicial da semana é inválida.", "erro")
     except Exception:
         if conexao:
             conexao.rollback()
-        current_app.logger.exception("Erro ao salvar o cardápio semanal")
+        current_app.logger.exception("Erro ao salvar o cardápio fixo da cantina")
         flash("Não foi possível salvar o cardápio. Confira o terminal.", "erro")
     finally:
         if cursor:
@@ -1826,6 +2022,145 @@ def salvar_cardapio_semanal():
 
     return voltar_admin("cantina")
 
+# =====================================================
+# CULTURA - CADASTRAR EVENTOS CULTURAIS
+# =====================================================
+
+@app.route("/admin/cultura/eventos/cadastrar", methods=["POST"])
+def cadastrar_evento_cultural():
+
+    if not administrador_logado():
+        return redirect(url_for("login"))
+
+    titulo = request.form.get("titulo", "").strip()
+    tipo = request.form.get("tipo", "").strip()
+    descricao = request.form.get("descricao", "").strip() or None
+    data_evento = request.form.get("data_evento", "").strip()
+    horario = request.form.get("horario", "").strip() or None
+    local = request.form.get("local", "").strip()
+
+    tipos_validos = {
+        "oficina",
+        "show de talentos",
+        "apresentação",
+        "festival",
+        "outro"
+    }
+
+    if (
+        not titulo
+        or tipo not in tipos_validos
+        or not data_evento
+        or not local
+    ):
+        flash("Preencha os dados do evento cultural corretamente.", "erro")
+        return voltar_admin("cultura")
+
+    imagem = request.files.get("imagem")
+    imagem_url = None
+
+    try:
+        data_validada = date.fromisoformat(data_evento)
+
+        if data_validada < date.today():
+            flash("A data do evento não pode estar no passado.", "erro")
+            return voltar_admin("cultura")
+
+        if horario:
+            horario_validacao.fromisoformat(horario)
+
+        if imagem and imagem.filename:
+
+            nome_original = secure_filename(imagem.filename)
+
+            if "." not in nome_original:
+                flash("Arquivo de imagem inválido.", "erro")
+                return voltar_admin("cultura")
+
+            extensao = nome_original.rsplit(".", 1)[1].lower()
+
+            if extensao not in EXTENSOES_IMAGEM:
+                flash("Use uma imagem PNG, JPG, JPEG ou WEBP.", "erro")
+                return voltar_admin("cultura")
+
+            pasta_upload = os.path.join(
+                app.static_folder,
+                "uploads",
+                "eventos_culturais"
+            )
+
+            os.makedirs(pasta_upload, exist_ok=True)
+
+            nome_arquivo = f"{uuid4().hex}.{extensao}"
+            caminho = os.path.join(pasta_upload, nome_arquivo)
+
+            imagem.save(caminho)
+
+            imagem_url = f"uploads/eventos_culturais/{nome_arquivo}"
+
+        executar_consulta(
+            """
+            INSERT INTO eventos_culturais (
+                titulo,
+                tipo,
+                descricao,
+                data_evento,
+                horario,
+                local,
+                criado_por,
+                imagem_url
+            )
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+            """,
+            (
+                titulo,
+                tipo,
+                descricao,
+                data_evento,
+                horario,
+                local,
+                session["usuario_id"],
+                imagem_url
+            )
+        )
+
+        flash("Evento cultural cadastrado com sucesso!", "sucesso")
+
+    except ValueError:
+        flash("Informe uma data ou horário válido.", "erro")
+
+    except Exception:
+        current_app.logger.exception(
+            "Erro ao cadastrar evento cultural"
+        )
+        flash("Não foi possível cadastrar o evento cultural.", "erro")
+
+    return voltar_admin("cultura")
+
+# =====================================================
+# CULTURA - DESATIVAR EVENTO
+# =====================================================
+
+@app.route(
+    "/admin/cultura/eventos/<int:evento_id>/desativar",
+    methods=["POST"]
+)
+def desativar_evento_cultural(evento_id):
+
+    if not administrador_logado():
+        return redirect(url_for("login"))
+
+    executar_consulta(
+        """
+        UPDATE eventos_culturais
+        SET ativo = FALSE
+        WHERE id = %s
+        """,
+        (evento_id,)
+    )
+
+    flash("Evento cultural desativado.", "sucesso")
+    return voltar_admin("cultura")
 
 # =====================================================
 # CIÊNCIA - PROJETOS
@@ -1843,20 +2178,70 @@ def cadastrar_projeto():
     if not titulo:
         return mensagem_erro("Informe o título do projeto.", "ciencia")
 
+    imagem = request.files.get("imagem")
+    imagem_url = None
+
     try:
+        if imagem and imagem.filename:
+
+            nome_original = secure_filename(imagem.filename)
+
+            if "." not in nome_original:
+                flash("Arquivo de imagem inválido.", "erro")
+                return voltar_admin("ciencia")
+
+            extensao = nome_original.rsplit(".", 1)[1].lower()
+
+            if extensao not in EXTENSOES_IMAGEM:
+                flash("Use uma imagem PNG, JPG, JPEG ou WEBP.", "erro")
+                return voltar_admin("ciencia")
+
+            pasta_upload = os.path.join(
+                app.static_folder,
+                "uploads",
+                "projetos_ciencia"
+            )
+
+            os.makedirs(pasta_upload, exist_ok=True)
+
+            nome_arquivo = f"{uuid4().hex}.{extensao}"
+            caminho = os.path.join(pasta_upload, nome_arquivo)
+
+            imagem.save(caminho)
+
+            imagem_url = f"uploads/projetos_ciencia/{nome_arquivo}"
+
         executar_consulta(
             """
-            INSERT INTO projetos_ciencia
-                (autor_id, turma_id, titulo, descricao, status)
-            VALUES (%s, %s, %s, %s, 'em_andamento')
+            INSERT INTO projetos_ciencia (
+                autor_id,
+                turma_id,
+                titulo,
+                descricao,
+                status,
+                imagem_url
+            )
+            VALUES (%s, %s, %s, %s, 'em_andamento', %s)
             """,
-            (session["usuario_id"], turma_id, titulo, descricao)
+            (
+                session["usuario_id"],
+                turma_id,
+                titulo,
+                descricao,
+                imagem_url
+            )
         )
+
         flash("Projeto científico cadastrado!", "sucesso")
+
     except Exception:
-        current_app.logger.exception("Falha ao executar a operacao em %s", request.path)
+        current_app.logger.exception(
+            "Erro ao cadastrar projeto científico."
+        )
         flash("Não foi possível cadastrar o projeto.", "erro")
+
     return voltar_admin("ciencia")
+
 
 
 @app.route("/admin/ciencia/projetos/<int:projeto_id>/editar", methods=["POST"])
@@ -1868,23 +2253,74 @@ def editar_projeto(projeto_id):
     descricao = request.form.get("descricao", "").strip() or None
     status = request.form.get("status", "").strip()
 
+    if not titulo:
+        return mensagem_erro("Informe o título do projeto.", "ciencia")
+
     if status not in ["em_andamento", "concluido"]:
         return mensagem_erro("Status inválido.", "ciencia")
 
-    try:
-        executar_consulta(
-            """
-            UPDATE projetos_ciencia SET titulo = %s, descricao = %s, status = %s
-            WHERE id = %s
-            """,
-            (titulo, descricao, status, projeto_id)
-        )
-        flash("Projeto atualizado!", "sucesso")
-    except Exception:
-        current_app.logger.exception("Falha ao executar a operacao em %s", request.path)
-        flash("Não foi possível editar o projeto.", "erro")
-    return voltar_admin("ciencia")
+    imagem = request.files.get("imagem")
+    imagem_url = None
 
+    try:
+        if imagem and imagem.filename:
+            nome_original = secure_filename(imagem.filename)
+
+            if "." not in nome_original:
+                flash("Arquivo de imagem inválido.", "erro")
+                return voltar_admin("ciencia")
+
+            extensao = nome_original.rsplit(".", 1)[1].lower()
+
+            if extensao not in EXTENSOES_IMAGEM:
+                flash("Use uma imagem PNG, JPG, JPEG ou WEBP.", "erro")
+                return voltar_admin("ciencia")
+
+            pasta_upload = os.path.join(
+                app.static_folder,
+                "uploads",
+                "projetos_ciencia"
+            )
+
+            os.makedirs(pasta_upload, exist_ok=True)
+
+            nome_arquivo = f"{uuid4().hex}.{extensao}"
+            caminho = os.path.join(pasta_upload, nome_arquivo)
+            imagem.save(caminho)
+
+            imagem_url = f"uploads/projetos_ciencia/{nome_arquivo}"
+
+            executar_consulta(
+                """
+                UPDATE projetos_ciencia
+                SET titulo = %s,
+                    descricao = %s,
+                    status = %s,
+                    imagem_url = %s
+                WHERE id = %s
+                """,
+                (titulo, descricao, status, imagem_url, projeto_id)
+            )
+
+        else:
+            executar_consulta(
+                """
+                UPDATE projetos_ciencia
+                SET titulo = %s,
+                    descricao = %s,
+                    status = %s
+                WHERE id = %s
+                """,
+                (titulo, descricao, status, projeto_id)
+            )
+
+        flash("Projeto atualizado com sucesso!", "sucesso")
+
+    except Exception:
+        current_app.logger.exception("Erro ao editar projeto científico.")
+        flash("Não foi possível editar o projeto.", "erro")
+
+    return voltar_admin("ciencia")
 
 # =====================================================
 # CULTURA - PUBLICAÇÕES
